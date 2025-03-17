@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class Walkable : MonoBehaviour
@@ -15,12 +16,13 @@ public class Walkable : MonoBehaviour
     public float sphereRadius;
 
 
-    public Vector3 GetWalkPoint(Vector3 axis) {
+    public Vector3? GetWalkPoint(Vector3 axis) {
         Vector3 currentPos = transform.position;
         Vector3 pointPos;
 
         pointPos = currentPos + axis * walkPointOffset;
-        // TODO: conditional return by detecting any objects connected to reference object
+        
+        if (isConnected(axis)) return null;
         return pointPos;
         
     }
@@ -37,15 +39,31 @@ public class Walkable : MonoBehaviour
         Vector3 neg_z = -transform.forward;
 
         Gizmos.color = Color.red;
-        Gizmos.DrawSphere(GetWalkPoint(x), .1f);
-        Gizmos.DrawSphere(GetWalkPoint(neg_x), .1f);
+        
+        List<Vector3> axis = new List<Vector3>
+        {
+            x,
+            neg_x,
+            y,
+            neg_y,
+            z,
+            neg_z,
+        };
+        
+        foreach (Vector3 ax in axis) {
+            if (GetWalkPoint(ax) != null) {
+                Gizmos.DrawSphere((Vector3) GetWalkPoint(ax), .1f);
+            }
+        }
+    }
 
-        Gizmos.color = Color.green;
-        Gizmos.DrawSphere(GetWalkPoint(y), .1f);
-        Gizmos.DrawSphere(GetWalkPoint(neg_y), .1f);
+    private bool isConnected(Vector3 axis) {
+        RaycastHit hit;
+        Vector3 currentpos = transform.position;
 
-        Gizmos.color = Color.blue;
-        Gizmos.DrawSphere(GetWalkPoint(z), .1f);
-        Gizmos.DrawSphere(GetWalkPoint(neg_z), .1f);
+        if (Physics.Raycast(currentpos, axis, out hit)) {
+            return true;
+        }
+        return false;
     }
 }
