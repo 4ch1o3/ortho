@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 public class Walkable : MonoBehaviour
@@ -15,16 +16,23 @@ public class Walkable : MonoBehaviour
     [Header("Detect overlapping")]
     public float sphereRadius;
 
+    [Header("Adjecent Nodes")]
+    public List<Walkable> adjecentNodes = new List<Walkable>();
 
-    public Vector3? GetWalkPoint(Vector3 axis) {
+
+    void Start()
+    {
+        makeLink();    
+    }
+    public Vector3? GetWalkPoint(Vector3? axis) {
         Vector3 currentPos = transform.position;
         Vector3 pointPos;
 
-        pointPos = currentPos + axis * walkPointOffset;
         
-        if (isConnected(axis)) return null;
+        pointPos = currentPos + (Vector3) axis * walkPointOffset;
+        if (isConnected((Vector3) axis)) return null;
+        
         return pointPos;
-        
     }
 
     private void OnDrawGizmos()
@@ -60,7 +68,7 @@ public class Walkable : MonoBehaviour
             if (GetWalkPoint(ax) != null) {
                 Gizmos.DrawSphere((Vector3) GetWalkPoint(ax), .1f);
             }
-        }
+        } 
     }
 
     /*
@@ -75,4 +83,32 @@ public class Walkable : MonoBehaviour
         }
         return false;
     }
+
+
+    // TODO: draw line between adjecent nodes
+    private void makeLink() {
+        Vector3 currentPos = transform.position;
+        Collider[] hitCollider;
+        hitCollider = Physics.OverlapSphere(currentPos, walkPointOffset);
+        
+        if (hitCollider != null) {
+            foreach (Collider hit in hitCollider) {
+                if (hit.name == gameObject.name) {
+                    continue;
+                }
+                else {
+                    adjecentNodes.Add(hit.GetComponent<Walkable>());
+                    // does it save GameObject itself?
+                }
+                // Debug.Log("object: " + gameObject.name + ", hit collider: " + hit.name);
+                // Debug.Log("adjecent node: " + adjecentNodes.First<Walkable>());
+            }
+        }
+
+        foreach (Walkable node in adjecentNodes) {
+            Vector3 nodePos = node.transform.position;
+            // Gizmos.DrawLine((Vector3) GetWalkPoint(currentPos), (Vector3) GetWalkPoint(nodePos));
+        }
+    }
+
 }
