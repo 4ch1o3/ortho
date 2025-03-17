@@ -50,13 +50,22 @@ public class Walkable : MonoBehaviour
             neg_z,
         };
         
+        // Draw Walk Point Gizmo
         foreach (Vector3 ax in axis) {
+            // Visual help
+            if (ax == x || ax == neg_x) Gizmos.color = new Color32(255, 86, 74, 255); 
+            else if (ax == y || ax == neg_y) Gizmos.color = new Color32(109, 189, 57, 255);
+            else if (ax == z || ax == neg_z) Gizmos.color = new Color32(67, 152, 217, 255);
+
             if (GetWalkPoint(ax) != null) {
                 Gizmos.DrawSphere((Vector3) GetWalkPoint(ax), .1f);
             }
         }
     }
 
+    /*
+    Detect object in the path of the ray, directed to each axis
+    */
     private bool isConnected(Vector3 axis) {
         RaycastHit hit;
         Vector3 currentpos = transform.position;
