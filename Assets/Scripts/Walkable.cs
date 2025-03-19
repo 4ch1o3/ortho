@@ -1,6 +1,7 @@
 using System.Collections.Generic;
-using UnityEditor.Experimental.GraphView;
+// using System.Numerics;
 using UnityEngine;
+using UnityEngine.Animations;
 
 public class Walkable : MonoBehaviour
 {
@@ -22,9 +23,9 @@ public class Walkable : MonoBehaviour
 
     void Start()
     {
-        makeLink();    
+    
     }
-    public Vector3? GetWalkPoint(Vector3? axis) {
+    public Vector3? GetWalkPoint(Vector3 axis) {
         Vector3 currentPos = transform.position;
         Vector3 pointPos;
 
@@ -79,36 +80,11 @@ public class Walkable : MonoBehaviour
         Vector3 currentpos = transform.position;
 
         if (Physics.Raycast(currentpos, axis, out hit)) {
+            Debug.Log("object " + gameObject.name + " hits collider: " + hit.collider);
+            Gizmos.DrawLine(currentpos, hit.collider.transform.position);
             return true;
         }
         return false;
-    }
-
-
-    // TODO: draw line between adjecent nodes
-    private void makeLink() {
-        Vector3 currentPos = transform.position;
-        Collider[] hitCollider;
-        hitCollider = Physics.OverlapSphere(currentPos, walkPointOffset);
-        
-        if (hitCollider != null) {
-            foreach (Collider hit in hitCollider) {
-                if (hit.name == gameObject.name) {
-                    continue;
-                }
-                else {
-                    adjecentNodes.Add(hit.GetComponent<Walkable>());
-                    // does it save GameObject itself?
-                }
-                // Debug.Log("object: " + gameObject.name + ", hit collider: " + hit.name);
-                // Debug.Log("adjecent node: " + adjecentNodes.First<Walkable>());
-            }
-        }
-
-        foreach (Walkable node in adjecentNodes) {
-            Vector3 nodePos = node.transform.position;
-            // Gizmos.DrawLine((Vector3) GetWalkPoint(currentPos), (Vector3) GetWalkPoint(nodePos));
-        }
     }
 
 }

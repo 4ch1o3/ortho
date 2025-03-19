@@ -4803,7 +4803,7 @@ MonoBehaviour:
   isStartNode: 0
   isEndNode: 0
   walkPointOffset: 0.5
-  sphereRadius: 0
+  sphereRadius: 1.2
   adjecentNodes: []
 --- !u!43 &1123266067
 Mesh:
