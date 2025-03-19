@@ -30,13 +30,16 @@ public class Walkable : MonoBehaviour
         Vector3 pointPos;
 
         
-        pointPos = currentPos + (Vector3) axis * walkPointOffset;
-        if (isConnected((Vector3) axis)) return null;
+        pointPos = currentPos + axis * walkPointOffset;
+        if (IsConnected(axis)) return null;
         
         return pointPos;
     }
 
-    private void OnDrawGizmos()
+    /*
+        Draw walkpoint gizmos and edge between adjecent nodes when object is selected.
+    */
+    private void OnDrawGizmosSelected()
     {
         Vector3 x = transform.right;
         Vector3 neg_x = -transform.right;
@@ -75,12 +78,11 @@ public class Walkable : MonoBehaviour
     /*
     Detect object in the path of the ray, directed to each axis
     */
-    private bool isConnected(Vector3 axis) {
-        RaycastHit hit;
+    private bool IsConnected(Vector3 axis) {
         Vector3 currentpos = transform.position;
 
-        if (Physics.Raycast(currentpos, axis, out hit)) {
-            Debug.Log("object " + gameObject.name + " hits collider: " + hit.collider);
+        if (Physics.Raycast(currentpos, axis, out RaycastHit hit)) {
+            Debug.Log("object " + gameObject.name + " hits collider: " + hit.collider + " at position: " + hit.distance);
             Gizmos.DrawLine(currentpos, hit.collider.transform.position);
             return true;
         }
