@@ -17,8 +17,8 @@ public class Walkable : MonoBehaviour
     [Header("Detect overlapping")]
     public float sphereRadius;
 
-    [Header("Adjecent Nodes")]
-    public List<Walkable> adjecentNodes = new List<Walkable>();
+    [Header("adjacent Nodes")]
+    public List<Walkable> adjacentNodes = new List<Walkable>();
 
 
     void Start()
@@ -37,7 +37,7 @@ public class Walkable : MonoBehaviour
     }
 
     /*
-        Draw walkpoint gizmos and edge between adjecent nodes when object is selected.
+        Draw walkpoint gizmos and edge between adjacent nodes when object is selected.
     */
     private void OnDrawGizmosSelected()
     {
