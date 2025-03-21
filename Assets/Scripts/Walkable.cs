@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 // using System.Numerics;
 using UnityEngine;
-using UnityEngine.Animations;
 
 public class Walkable : MonoBehaviour
 {
