@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Unity.Collections;
 using UnityEngine;
 
 public class Walkable : MonoBehaviour
@@ -21,12 +20,12 @@ public class Walkable : MonoBehaviour
 
     [Header("Walk Points")]
     // Pair by (axis, position)
-    public List<KeyValuePair<Vector3, Vector3>> walkPoints = new List<KeyValuePair<Vector3, Vector3>>();
+    public Dictionary<Vector3, Vector3> walkPoints = new Dictionary<Vector3, Vector3>();
 
 
     void Start()
     {
-        
+
     }
     private void SetWalkPoint(Vector3 axis) {
         Vector3 currentPos = transform.position;
@@ -35,14 +34,17 @@ public class Walkable : MonoBehaviour
         
         pointPos = currentPos + axis * walkPointOffset;
         if (!IsConnected(axis)) {
-            walkPoints.Add(new KeyValuePair<Vector3, Vector3>(axis, pointPos));
+            walkPoints.TryAdd(axis, pointPos);
         }
     }
 
+    public bool HasWalkPointOnAxis(Vector3 axis, out Vector3 position) {
+        return walkPoints.TryGetValue(axis, out position);
+    }
+
     public Vector3 GetWalkPoint(Vector3 axis) {
-        // return walkPoints.Find((point => point.Key == axis).Value);
-        
         // TODO: should return position(Vector3) which key is axis
+        return walkPoints[axis];
     }
 
     /*
@@ -79,10 +81,7 @@ public class Walkable : MonoBehaviour
             else if (ax == z || ax == neg_z) Gizmos.color = new Color32(67, 152, 217, 255);
 
             SetWalkPoint(ax); 
-    
-            if (GetWalkPoint(ax) != null) {
-                Gizmos.DrawSphere((Vector3) GetWalkPoint(ax), .1f);
-            }
+            
         } 
     }
 
