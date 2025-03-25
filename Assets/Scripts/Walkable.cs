@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.Animations;
 
 public class Walkable : MonoBehaviour
 {
@@ -16,17 +18,17 @@ public class Walkable : MonoBehaviour
     public float sphereRadius;
 
     [Header("adjacent Nodes")]
-    public List<Walkable> adjacentNodes = new List<Walkable>();
+    public List<Walkable> adjacentCubes = new List<Walkable>();
 
     [Header("Walk Points")]
     // Pair by (axis, position)
     public Dictionary<Vector3, Vector3> walkPoints = new Dictionary<Vector3, Vector3>();
 
-
     void Start()
     {
-
+        MakePath();
     }
+
     private void SetWalkPoint(Vector3 axis) {
         Vector3 currentPos = transform.position;
         Vector3 pointPos;
@@ -43,12 +45,11 @@ public class Walkable : MonoBehaviour
     }
 
     public Vector3 GetWalkPoint(Vector3 axis) {
-        // TODO: should return position(Vector3) which key is axis
         return walkPoints[axis];
     }
 
     /*
-        Draw walkpoint gizmos and edge between adjacent nodes when object is selected.
+        Draw walkpoint gizmos when selected
     */
     private void OnDrawGizmosSelected()
     {
@@ -81,6 +82,10 @@ public class Walkable : MonoBehaviour
             else if (ax == z || ax == neg_z) Gizmos.color = new Color32(67, 152, 217, 255);
 
             SetWalkPoint(ax); 
+
+            Vector3 pos;
+            if (HasWalkPointOnAxis(ax, out pos))
+                Gizmos.DrawSphere(pos, .1f);
             
         } 
     }
@@ -93,10 +98,51 @@ public class Walkable : MonoBehaviour
 
         if (Physics.Raycast(currentpos, axis, out RaycastHit hit)) {
             Debug.Log("object " + gameObject.name + " hits collider: " + hit.collider + " at position: " + hit.distance);
-            Gizmos.DrawLine(currentpos, hit.collider.transform.position);
+            // Gizmos.DrawLine(currentpos, hit.collider.transform.position);
             return true;
         }
+
         return false;
+    }
+
+    
+    // TODO: check if cubes are added properly in adjacentCubes
+    // TODO: get adjacent cube and get walkpoints
+    // TODO: connect two walkpoints if they are on the same axis
+    public void MakePath() {
+        Vector3 x = transform.right;
+        Vector3 neg_x = -transform.right;
+
+        Vector3 y = transform.up;
+        Vector3 neg_y = -transform.up;
+
+        Vector3 z = transform.forward;
+        Vector3 neg_z = -transform.forward;
+
+        Gizmos.color = Color.red;
+        
+        List<Vector3> axis = new List<Vector3>
+        {
+            x,
+            neg_x,
+            y,
+            neg_y,
+            z,
+            neg_z,
+        };
+        Debug.Log(adjacentCubes.Count);
+
+        foreach (Walkable cube in adjacentCubes) {
+            foreach (Vector3 ax in axis) {
+                Vector3 nextPoint;
+                if (HasWalkPointOnAxis(ax, out nextPoint)) {
+                    Debug.Log("this object has walk point on axis" + ax);
+                    Debug.Log("next point is" + nextPoint);
+                    Gizmos.DrawLine(walkPoints[ax], nextPoint);
+                }
+                Debug.Log("hi");
+            }
+        }
     }
 
 }
