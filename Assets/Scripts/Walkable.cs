@@ -1,12 +1,11 @@
 using System.Collections.Generic;
-using NUnit.Framework;
 using UnityEngine;
-using UnityEngine.Animations;
 
 public class Walkable : MonoBehaviour
 {
     [Header("Set Pivot")]
     public bool isPivot;
+
     [Header("Node type")]
     public bool isStartNode;
     public bool isEndNode;
@@ -17,7 +16,7 @@ public class Walkable : MonoBehaviour
     [Header("Detect overlapping")]
     public float sphereRadius;
 
-    [Header("adjacent Nodes")]
+    [Header("adjacent Cubes")]
     public List<Walkable> adjacentCubes = new List<Walkable>();
 
     [Header("Walk Points")]
@@ -29,10 +28,24 @@ public class Walkable : MonoBehaviour
         MakePath();
     }
 
+    /*
+    Detect object in the path of the ray, directed to each axis
+    */
+    private bool IsConnected(Vector3 axis) {
+        Vector3 currentpos = transform.position;
+
+        if (Physics.Raycast(currentpos, axis, out RaycastHit hit)) {
+            Debug.Log("object " + gameObject.name + " hits collider: " + hit.collider + " at position: " + hit.distance);
+            // Gizmos.DrawLine(currentpos, hit.collider.transform.position);
+            return true;
+        }
+
+        return false;
+    }
+
     private void SetWalkPoint(Vector3 axis) {
         Vector3 currentPos = transform.position;
         Vector3 pointPos;
-
         
         pointPos = currentPos + axis * walkPointOffset;
         if (!IsConnected(axis)) {
@@ -40,10 +53,9 @@ public class Walkable : MonoBehaviour
         }
     }
 
-    public bool HasWalkPointOnAxis(Vector3 axis, out Vector3 position) {
-        return walkPoints.TryGetValue(axis, out position);
-    }
-
+    /* 
+        Get walkpoint by its axis direction
+    */
     public Vector3 GetWalkPoint(Vector3 axis) {
         return walkPoints[axis];
     }
@@ -84,25 +96,10 @@ public class Walkable : MonoBehaviour
             SetWalkPoint(ax); 
 
             Vector3 pos;
-            if (HasWalkPointOnAxis(ax, out pos))
+            if (walkPoints.TryGetValue(ax, out pos))
                 Gizmos.DrawSphere(pos, .1f);
             
         } 
-    }
-
-    /*
-    Detect object in the path of the ray, directed to each axis
-    */
-    private bool IsConnected(Vector3 axis) {
-        Vector3 currentpos = transform.position;
-
-        if (Physics.Raycast(currentpos, axis, out RaycastHit hit)) {
-            Debug.Log("object " + gameObject.name + " hits collider: " + hit.collider + " at position: " + hit.distance);
-            // Gizmos.DrawLine(currentpos, hit.collider.transform.position);
-            return true;
-        }
-
-        return false;
     }
 
     
@@ -135,7 +132,7 @@ public class Walkable : MonoBehaviour
         foreach (Walkable cube in adjacentCubes) {
             foreach (Vector3 ax in axis) {
                 Vector3 nextPoint;
-                if (HasWalkPointOnAxis(ax, out nextPoint)) {
+                if (walkPoints.TryGetValue(ax, out nextPoint)) {
                     Debug.Log("this object has walk point on axis" + ax);
                     Debug.Log("next point is" + nextPoint);
                     Gizmos.DrawLine(walkPoints[ax], nextPoint);
