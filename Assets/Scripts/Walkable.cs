@@ -24,6 +24,15 @@ public class Walkable : MonoBehaviour
     // Pair by (axis, position)
     public Dictionary<Vector3, Vector3> walkPoints = new Dictionary<Vector3, Vector3>();
 
+    public int count = 0;
+
+    void Start()
+    {
+        foreach (Walkable neighbor in adjacentCubes) {
+            Vector3 axis = transform.position - neighbor.transform.position;
+            ConnectWalkPoints(neighbor, axis);    
+        }
+    }
     /*
     Detect object in the path of the ray, directed to each axis
     */
@@ -52,15 +61,29 @@ public class Walkable : MonoBehaviour
     /* 
         Get walkpoint by its axis direction
     */
-
     public Vector3 GetWalkPoint(Vector3 axis) {
         return walkPoints[axis];
+    }
+
+    void ConnectWalkPoints(Walkable neighbor, Vector3 axis) {
+        if (walkPoints.ContainsKey(axis) && neighbor.walkPoints.ContainsKey(axis)) {
+            Vector3 startWalkPoint = walkPoints[axis];
+            Vector3 endWalkPoint = neighbor.walkPoints[axis];
+
+            EdgeStatus edge = new EdgeStatus {
+                id = count,
+                axisDirection = axis.ToString(),
+                isActive = true
+            };
+
+            Gizmos.DrawLine(startWalkPoint, endWalkPoint);
+        }
     }
 
     /*
         Draw walkpoint gizmos when selected
     */
-    private void OnDrawGizmosSelected()
+    private void OnDrawGizmos()
     {
         Vector3 x = transform.right;
         Vector3 neg_x = -transform.right;
