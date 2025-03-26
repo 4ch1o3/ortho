@@ -1,12 +1,11 @@
 using System.Collections.Generic;
-using NUnit.Framework;
 using UnityEngine;
-using UnityEngine.Animations;
 
 public class Walkable : MonoBehaviour
 {
     [Header("Set Pivot")]
     public bool isPivot;
+
     [Header("Node type")]
     public bool isStartNode;
     public bool isEndNode;
@@ -17,6 +16,7 @@ public class Walkable : MonoBehaviour
     [Header("Detect overlapping")]
     public float sphereRadius;
 
+    [Header("Adjacent Cubes")]
     [Header("Adjacent Nodes")]
     public List<Walkable> adjacentCubes = new List<Walkable>();
 
@@ -42,13 +42,16 @@ public class Walkable : MonoBehaviour
     private void SetWalkPoint(Vector3 axis) {
         Vector3 currentPos = transform.position;
         Vector3 pointPos;
-
         
         pointPos = currentPos + axis * walkPointOffset;
         if (!IsConnected(axis)) {
             walkPoints.TryAdd(axis, pointPos);
         }
     }
+
+    /* 
+        Get walkpoint by its axis direction
+    */
 
     public Vector3 GetWalkPoint(Vector3 axis) {
         return walkPoints[axis];
@@ -90,6 +93,7 @@ public class Walkable : MonoBehaviour
             SetWalkPoint(ax); 
 
             Vector3 pos;
+            if (walkPoints.TryGetValue(ax, out pos))
             if (walkPoints.TryGetValue(ax, out pos))
                 Gizmos.DrawSphere(pos, .1f);
             
