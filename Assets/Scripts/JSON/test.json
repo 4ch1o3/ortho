@@ -1,25 +1,33 @@
 {
   "type": 1,
   "id": 1,
-  "edgeStatus": [
+  "edges": [
     {
       "id": 1,
       "axis": "x",
+      "isStart": true,
+      "isEnd": false,
       "status": 1
     },
     {
       "id": 2,
       "axis": "x",
+      "isStart": false,
+      "isEnd": false,
       "status": 1
     },
     {
       "id": 3,
       "axis": "x",
+      "isStart": false,
+      "isEnd": false,
       "status": 1
     },
     {
       "id": 4,
       "axis": "x",
+      "isStart": false,
+      "isEnd": false,
       "status": 1
     }
   ]
