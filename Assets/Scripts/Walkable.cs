@@ -13,16 +13,13 @@ public class Walkable : MonoBehaviour
     [Header("Offsets")]
     public float walkPointOffset = 0.5f;
 
-    [Header("Detect overlapping")]
-    public float sphereRadius;
-
     [Header("Adjacent Cubes")]
     [Header("Adjacent Nodes")]
     public List<Walkable> adjacentCubes = new List<Walkable>();
 
     [Header("Walk Points")]
     // Pair by (axis, position)
-    public Dictionary<Vector3, Vector3> walkPoints = new Dictionary<Vector3, Vector3>();
+    private Dictionary<Vector3, Vector3> walkPoints = new Dictionary<Vector3, Vector3>();
 
     static Vector3 x = Vector3.right;
     static Vector3 neg_x = -Vector3.right;
@@ -86,8 +83,6 @@ public class Walkable : MonoBehaviour
             Vector3 startWalkPoint = walkPoints[axis];
             Vector3 endWalkPoint = neighbor.walkPoints[axis];
 
-            // Gizmos.DrawLine(startWalkPoint, endWalkPoint);
-            Debug.Log("start: " + startWalkPoint + ", end:  " + endWalkPoint);
             edge = (startWalkPoint, endWalkPoint);
             return true;
         }
