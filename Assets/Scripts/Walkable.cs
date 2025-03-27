@@ -29,6 +29,7 @@ public class Walkable : MonoBehaviour
     void Start()
     {
         foreach (Walkable neighbor in adjacentCubes) {
+            Debug.Log(gameObject.name + "'s neighbor: " + neighbor.name + " at " + neighbor.transform.position);
             Vector3 axis = transform.position - neighbor.transform.position;
             ConnectWalkPoints(neighbor, axis);    
         }
@@ -40,11 +41,12 @@ public class Walkable : MonoBehaviour
         Vector3 currentpos = transform.position;
 
         if (Physics.Raycast(currentpos, axis, out RaycastHit hit)) {
-            // Debug.Log("object " + gameObject.name + " hits collider: " + hit.collider + " at position: " + hit.distance);
-            // Gizmos.DrawLine(currentpos, hit.collider.transform.position);
+            if (!adjacentCubes.Contains(hit.collider.GetComponent<Walkable>()) && hit.collider.GetComponent<Walkable>() != null) {
+                adjacentCubes.Add(hit.collider.GetComponent<Walkable>());
+            }
+            Gizmos.DrawLine(currentpos, hit.collider.transform.position);
             return true;
         }
-
         return false;
     }
 
