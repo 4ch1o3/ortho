@@ -10,6 +10,6 @@ public class EdgeManager : MonoBehaviour
         var loadedJson = Resources.Load<TextAsset>("test");
         EdgeStatus status = JsonUtility.FromJson<EdgeStatus>(loadedJson.ToString());
 
-        Debug.Log($"{status.id}, {status.axisDirection}, {status.isActive}");
+        // Debug.Log($"{status.id}, {status.axisDirection}, {status.isActive}");
     }
 }
