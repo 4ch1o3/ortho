@@ -24,8 +24,6 @@ public class Walkable : MonoBehaviour
     // Pair by (axis, position)
     public Dictionary<Vector3, Vector3> walkPoints = new Dictionary<Vector3, Vector3>();
 
-    public int count = 0;
-
     static Vector3 x = Vector3.right;
     static Vector3 neg_x = -Vector3.right;
 
@@ -48,7 +46,7 @@ public class Walkable : MonoBehaviour
     }
 
     /*
-    Detect object in the path of the ray, directed to each axis
+        Detect object in the path of the ray, directed to each axis
     */
     private bool IsConnected(Vector3 axis) {
         Vector3 currentpos = transform.position;
@@ -63,6 +61,9 @@ public class Walkable : MonoBehaviour
         return false;
     }
 
+    /*
+        Make Walkpoint if facing empty space
+    */
     private void SetWalkPoint(Vector3 axis) {
         Vector3 currentPos = transform.position;
         Vector3 pointPos;
@@ -85,12 +86,6 @@ public class Walkable : MonoBehaviour
             Vector3 startWalkPoint = walkPoints[axis];
             Vector3 endWalkPoint = neighbor.walkPoints[axis];
 
-            // EdgeStatus edge = new EdgeStatus {
-            //     id = count,
-            //     axisDirection = axis.ToString(),
-            //     isActive = true
-            // };
-
             // Gizmos.DrawLine(startWalkPoint, endWalkPoint);
             Debug.Log("start: " + startWalkPoint + ", end:  " + endWalkPoint);
             edge = (startWalkPoint, endWalkPoint);
@@ -101,7 +96,7 @@ public class Walkable : MonoBehaviour
     }
 
     /*
-        Draw walkpoint gizmos when selected
+        Draw gizmos
     */
     private void OnDrawGizmos()
     {
@@ -120,6 +115,7 @@ public class Walkable : MonoBehaviour
                 Gizmos.DrawSphere(pos, .1f);
             
 
+            // Draw Edge Gizmo between two adjacent walkpoints
             foreach (Walkable neighbor in adjacentCubes) {
                 (Vector3 start, Vector3 end) edge;
 
@@ -128,9 +124,5 @@ public class Walkable : MonoBehaviour
                 }
             }
         } 
-
     }
-
-    // Draw Edge Gizmo
-    
 }
