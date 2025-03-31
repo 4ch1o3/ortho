@@ -14,7 +14,6 @@ public class Walkable : MonoBehaviour
     public float walkPointOffset = 0.5f;
 
     [Header("Adjacent Cubes")]
-    [Header("Adjacent Nodes")]
     public List<Walkable> adjacentCubes = new List<Walkable>();
 
     [Header("Walk Points")]
@@ -29,12 +28,13 @@ public class Walkable : MonoBehaviour
 
     static Vector3 z = Vector3.forward;
     static Vector3 neg_z = -Vector3.forward;
-    List<Vector3> axes = new List<Vector3> {
+    public List<Vector3> axes = new List<Vector3> {
         x, neg_x,
         y, neg_y,
         z, neg_z
     };
 
+    public bool hasVisited = false;
     void Start()
     {
         foreach (Vector3 ax in axes) {

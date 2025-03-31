@@ -7,8 +7,9 @@ public class GameManager : MonoBehaviour
     public List<EdgeStatus> edges = new List<EdgeStatus>();
     public List<Walkable> cubes = new List<Walkable>();
 
+    private List<Walkable> path = new List<Walkable>();
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    // singleton gamemanager
     void Awake()
     {
         if (instance != null) {
@@ -18,4 +19,14 @@ public class GameManager : MonoBehaviour
         instance = this;
         DontDestroyOnLoad(gameObject);
     }
+
+    void Start()
+    {
+        BuildConnection();
+    }
+
+    void BuildConnection() {
+
+    }
+
 }
