@@ -1,7 +1,16 @@
 using System;
 using System.Collections.Generic;
-using System.Linq.Expressions;
+
 using UnityEngine;
+
+
+
+
+
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
+
 
 public class Walkable : MonoBehaviour
 {
@@ -31,17 +40,47 @@ public class Walkable : MonoBehaviour
     static Vector3 z = Vector3.forward;
     static Vector3 neg_z = -Vector3.forward;
     public List<Vector3> axes = new List<Vector3> {
-        x, neg_x,
-        y, neg_y,
-        z, neg_z
-    };
+        // x, neg_x,
+        // y, neg_y,
+        // z, neg_z
+    }; 
 
     public bool hasVisited = false;
+
+    private void ForceGizmoRefresh()
+    {
+    #if UNITY_EDITOR
+        SceneView.RepaintAll();
+    #endif
+    }
+
     void Start()
     {
+        SetAxes();
+    }
+    void Update()
+    {
+        Clear();
+        ForceGizmoRefresh();
         foreach (Vector3 ax in axes) {
             SetWalkPoint(ax);
         }
+    }
+
+    void SetAxes() {
+        Vector3 x = transform.right;
+        Vector3 neg_x = -transform.right;
+        Vector3 y = transform.up;
+        Vector3 neg_y = -transform.up;
+        Vector3 z = transform.forward;
+        Vector3 neg_z = -transform.forward;
+
+        axes.Add(x);
+        axes.Add(neg_x);
+        axes.Add(y);
+        axes.Add(neg_y);
+        axes.Add(z);
+        axes.Add(neg_z);
     }
 
     /*
@@ -49,10 +88,13 @@ public class Walkable : MonoBehaviour
     */
     private bool IsConnected(Vector3 axis) {
         Vector3 currentpos = transform.position;
+        Vector3 rayDirection = transform.TransformDirection(axis);
 
-        if (Physics.Raycast(currentpos, axis, out RaycastHit hit)) {
-            if (!adjacentCubes.Contains(hit.collider.GetComponent<Walkable>()) && hit.collider.GetComponent<Walkable>() != null) {
-                adjacentCubes.Add(hit.collider.GetComponent<Walkable>());
+        if (Physics.Raycast(currentpos, rayDirection, out RaycastHit hit, walkPointOffset * 2)) {
+            Walkable walkableHit = hit.collider.GetComponent<Walkable>();
+
+            if (!adjacentCubes.Contains(walkableHit) && walkableHit != null) {
+                adjacentCubes.Add(walkableHit);
             }
             return true;
         }
@@ -79,6 +121,9 @@ public class Walkable : MonoBehaviour
         return walkPoints[axis];
     }
 
+    /*
+        Return two walkpoint as starting and ending point
+    */ 
     public bool ConnectWalkPoints(Walkable neighbor, Vector3 axis, out (Vector3, Vector3) edge) {
         if (walkPoints == null || neighbor.walkPoints == null) {
             edge = default;
@@ -95,25 +140,28 @@ public class Walkable : MonoBehaviour
         return false;
     }
 
+    void Clear() {
+        walkPoints.Clear();
+        adjacentCubes.Clear();
+    }
+
     /*
         Draw gizmos
     */
     private void OnDrawGizmos()
     {
         // Draw Walk Point Gizmo
+        // should use world axis
         foreach (Vector3 ax in axes) {
             // Visual help
             if (ax == x || ax == neg_x) Gizmos.color = new Color32(255, 86, 74, 255); 
             else if (ax == y || ax == neg_y) Gizmos.color = new Color32(109, 189, 57, 255);
             else if (ax == z || ax == neg_z) Gizmos.color = new Color32(67, 152, 217, 255);
 
-            SetWalkPoint(ax); 
-
             Vector3 pos;
             if (walkPoints.TryGetValue(ax, out pos))
             if (walkPoints.TryGetValue(ax, out pos))
                 Gizmos.DrawSphere(pos, .1f);
-            
 
             // Draw Edge Gizmo between two adjacent walkpoints
             foreach (Walkable neighbor in adjacentCubes) {
