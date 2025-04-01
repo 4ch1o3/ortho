@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Linq.Expressions;
 using UnityEngine;
 
 public class Walkable : MonoBehaviour
@@ -52,7 +54,6 @@ public class Walkable : MonoBehaviour
             if (!adjacentCubes.Contains(hit.collider.GetComponent<Walkable>()) && hit.collider.GetComponent<Walkable>() != null) {
                 adjacentCubes.Add(hit.collider.GetComponent<Walkable>());
             }
-            // Gizmos.DrawLine(currentpos, hit.collider.transform.position);
             return true;
         }
         return false;
@@ -79,6 +80,10 @@ public class Walkable : MonoBehaviour
     }
 
     public bool ConnectWalkPoints(Walkable neighbor, Vector3 axis, out (Vector3, Vector3) edge) {
+        if (walkPoints == null || neighbor.walkPoints == null) {
+            edge = default;
+            return false;
+        }
         if (walkPoints.ContainsKey(axis) && neighbor.walkPoints.ContainsKey(axis)) {
             Vector3 startWalkPoint = walkPoints[axis];
             Vector3 endWalkPoint = neighbor.walkPoints[axis];
@@ -114,8 +119,11 @@ public class Walkable : MonoBehaviour
             foreach (Walkable neighbor in adjacentCubes) {
                 (Vector3 start, Vector3 end) edge;
 
-                if (ConnectWalkPoints(neighbor, ax, out edge)) {
+                try {
+                    ConnectWalkPoints(neighbor, ax, out edge); 
                     Gizmos.DrawLine(edge.start, edge.end);
+                } catch (NullReferenceException) {
+                    
                 }
             }
         } 

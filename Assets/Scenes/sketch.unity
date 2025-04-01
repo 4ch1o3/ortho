@@ -478,7 +478,7 @@ Transform:
   m_GameObject: {fileID: 119312390}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 3}
+  m_LocalPosition: {x: 0, y: 0, z: 1.0000001}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -571,14 +571,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 918c8df8a0f78421c84ca11beebaae71, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isPivot: 0
+  isPivot: 1
   isStartNode: 0
   isEndNode: 0
   walkPointOffset: 0.5
-  sphereRadius: 0
   adjacentCubes:
   - {fileID: 508601518}
   - {fileID: 494615494}
+  - {fileID: 2039310207}
 --- !u!43 &186558588
 Mesh:
   m_ObjectHideFlags: 0
@@ -773,7 +773,7 @@ Transform:
   m_GameObject: {fileID: 201190858}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1, y: 0, z: 0}
+  m_LocalPosition: {x: 1, y: 0, z: -1.9999999}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -870,10 +870,14 @@ MonoBehaviour:
   isStartNode: 0
   isEndNode: 0
   walkPointOffset: 0.5
-  sphereRadius: 0
   adjacentCubes:
   - {fileID: 1112321547}
   - {fileID: 1113626973}
+  - {fileID: 2021660306}
+  - {fileID: 1934228130}
+  - {fileID: 508601518}
+  - {fileID: 119312395}
+  - {fileID: 514732011}
 --- !u!1 &263250310
 GameObject:
   m_ObjectHideFlags: 0
@@ -902,7 +906,7 @@ Transform:
   m_GameObject: {fileID: 263250310}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4, y: 4.5, z: -1}
+  m_LocalPosition: {x: 4, y: 4.5, z: -3}
   m_LocalScale: {x: 0.1, y: 1, z: 0.1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -953,7 +957,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 22c3d93a5cd264f7389c70e760eb7e09, type: 2}
+  - {fileID: 2100000, guid: b1247d8ee579a43238bc23cc4ccae74c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1901,7 +1905,7 @@ Transform:
   m_GameObject: {fileID: 494615489}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 2}
+  m_LocalPosition: {x: 0, y: 0, z: 0.00000011920929}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1998,10 +2002,12 @@ MonoBehaviour:
   isStartNode: 0
   isEndNode: 0
   walkPointOffset: 0.5
-  sphereRadius: 0
   adjacentCubes:
   - {fileID: 119312395}
   - {fileID: 757927833}
+  - {fileID: 2039310207}
+  - {fileID: 683928773}
+  - {fileID: 1112321547}
 --- !u!1 &508601513
 GameObject:
   m_ObjectHideFlags: 0
@@ -2031,7 +2037,7 @@ Transform:
   m_GameObject: {fileID: 508601513}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 4}
+  m_LocalPosition: {x: 0, y: 0, z: 2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2128,7 +2134,6 @@ MonoBehaviour:
   isStartNode: 0
   isEndNode: 0
   walkPointOffset: 0.5
-  sphereRadius: 0
   adjacentCubes:
   - {fileID: 1934228130}
   - {fileID: 119312395}
@@ -2326,7 +2331,7 @@ Transform:
   m_GameObject: {fileID: 514732006}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 7}
+  m_LocalPosition: {x: 0, y: 0, z: 5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2423,7 +2428,6 @@ MonoBehaviour:
   isStartNode: 0
   isEndNode: 0
   walkPointOffset: 0.5
-  sphereRadius: 0
   adjacentCubes:
   - {fileID: 2021660306}
 --- !u!1 &573062617
@@ -2820,7 +2824,7 @@ Transform:
   m_GameObject: {fileID: 683928768}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3, y: 0, z: 0}
+  m_LocalPosition: {x: 3, y: 0, z: -1.9999999}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2917,7 +2921,6 @@ MonoBehaviour:
   isStartNode: 0
   isEndNode: 0
   walkPointOffset: 0.5
-  sphereRadius: 0
   adjacentCubes:
   - {fileID: 2039310207}
   - {fileID: 1112321547}
@@ -2950,7 +2953,7 @@ Transform:
   m_GameObject: {fileID: 731978724}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4, y: 1, z: 0}
+  m_LocalPosition: {x: 4, y: 1, z: -1.9999999}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3047,7 +3050,6 @@ MonoBehaviour:
   isStartNode: 0
   isEndNode: 0
   walkPointOffset: 0.5
-  sphereRadius: 0
   adjacentCubes:
   - {fileID: 1837500334}
   - {fileID: 2039310207}
@@ -3354,7 +3356,7 @@ Transform:
   m_GameObject: {fileID: 757927828}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -0.9999999}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3451,10 +3453,13 @@ MonoBehaviour:
   isStartNode: 0
   isEndNode: 0
   walkPointOffset: 0.5
-  sphereRadius: 0
   adjacentCubes:
   - {fileID: 494615494}
   - {fileID: 1113626973}
+  - {fileID: 683928773}
+  - {fileID: 1112321547}
+  - {fileID: 201190863}
+  - {fileID: 2039310207}
 --- !u!43 &959815339
 Mesh:
   m_ObjectHideFlags: 0
@@ -4281,7 +4286,7 @@ Transform:
   m_GameObject: {fileID: 1112321542}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 2, y: 0, z: 0}
+  m_LocalPosition: {x: 2, y: 0, z: -1.9999999}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4378,7 +4383,6 @@ MonoBehaviour:
   isStartNode: 0
   isEndNode: 0
   walkPointOffset: 0.5
-  sphereRadius: 0
   adjacentCubes:
   - {fileID: 683928773}
   - {fileID: 201190863}
@@ -4486,7 +4490,7 @@ Transform:
   m_GameObject: {fileID: 1113626967}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: -1.9999999}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4508,7 +4512,6 @@ MonoBehaviour:
   isStartNode: 0
   isEndNode: 0
   walkPointOffset: 0.5
-  sphereRadius: 0
   adjacentCubes:
   - {fileID: 201190863}
   - {fileID: 757927833}
@@ -4701,8 +4704,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1151473059}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: 0, y: 0.006283156, z: 0, w: 0.9999803}
+  m_LocalPosition: {x: 0, y: 0, z: 2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -4726,7 +4729,7 @@ Transform:
   - {fileID: 2104406065}
   - {fileID: 1797392264}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0.72, z: 0}
 --- !u!1 &1237289183
 GameObject:
   m_ObjectHideFlags: 0
@@ -4756,7 +4759,7 @@ Transform:
   m_GameObject: {fileID: 1237289183}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4, y: 3, z: 0}
+  m_LocalPosition: {x: 4, y: 3, z: -1.9999999}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4853,7 +4856,6 @@ MonoBehaviour:
   isStartNode: 0
   isEndNode: 0
   walkPointOffset: 0.5
-  sphereRadius: 0
   adjacentCubes:
   - {fileID: 1797392268}
   - {fileID: 1837500334}
@@ -5486,7 +5488,7 @@ Transform:
   m_GameObject: {fileID: 1738129280}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 2.97, y: 1.51, z: -0.62}
+  m_LocalPosition: {x: 2.97, y: 1.51, z: -2.62}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -5522,7 +5524,7 @@ Transform:
   m_GameObject: {fileID: 1797392263}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4, y: 4, z: 0}
+  m_LocalPosition: {x: 4, y: 4, z: -1.9999999}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5619,7 +5621,6 @@ MonoBehaviour:
   isStartNode: 0
   isEndNode: 0
   walkPointOffset: 0.5
-  sphereRadius: 0
   adjacentCubes:
   - {fileID: 1237289188}
 --- !u!1 &1837500329
@@ -5651,7 +5652,7 @@ Transform:
   m_GameObject: {fileID: 1837500329}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4, y: 2, z: 0}
+  m_LocalPosition: {x: 4, y: 2, z: -1.9999999}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5748,7 +5749,6 @@ MonoBehaviour:
   isStartNode: 0
   isEndNode: 0
   walkPointOffset: 0.5
-  sphereRadius: 0
   adjacentCubes:
   - {fileID: 1237289188}
   - {fileID: 731978729}
@@ -5890,7 +5890,7 @@ Transform:
   m_GameObject: {fileID: 1934228125}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 5}
+  m_LocalPosition: {x: 0, y: 0, z: 3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5987,7 +5987,6 @@ MonoBehaviour:
   isStartNode: 0
   isEndNode: 0
   walkPointOffset: 0.5
-  sphereRadius: 0
   adjacentCubes:
   - {fileID: 2021660306}
   - {fileID: 508601518}
@@ -6185,7 +6184,7 @@ Transform:
   m_GameObject: {fileID: 2021660301}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 6}
+  m_LocalPosition: {x: 0, y: 0, z: 4}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6282,10 +6281,10 @@ MonoBehaviour:
   isStartNode: 0
   isEndNode: 0
   walkPointOffset: 0.5
-  sphereRadius: 0
   adjacentCubes:
   - {fileID: 0}
   - {fileID: 1934228130}
+  - {fileID: 514732011}
 --- !u!1 &2039310202
 GameObject:
   m_ObjectHideFlags: 0
@@ -6315,7 +6314,7 @@ Transform:
   m_GameObject: {fileID: 2039310202}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4, y: 0, z: 0}
+  m_LocalPosition: {x: 4, y: 0, z: -1.9999999}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6412,7 +6411,6 @@ MonoBehaviour:
   isStartNode: 0
   isEndNode: 0
   walkPointOffset: 0.5
-  sphereRadius: 0
   adjacentCubes:
   - {fileID: 683928773}
   - {fileID: 731978729}
@@ -6553,7 +6551,7 @@ Transform:
   m_GameObject: {fileID: 2104406064}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0.7071068, w: 0.7071068}
-  m_LocalPosition: {x: 4.5, y: 4, z: -1}
+  m_LocalPosition: {x: 4.5, y: 4, z: -3}
   m_LocalScale: {x: 0.10000001, y: 1, z: 0.1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6604,7 +6602,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 22c3d93a5cd264f7389c70e760eb7e09, type: 2}
+  - {fileID: 2100000, guid: b1247d8ee579a43238bc23cc4ccae74c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
