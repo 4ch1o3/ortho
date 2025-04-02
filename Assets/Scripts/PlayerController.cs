@@ -97,48 +97,64 @@ public class PlayerController : MonoBehaviour {
     }
 
     // TODO: make bfs method with Vector3 params since it needs to search walkpoint not cube.
-    int Bfs(Vector3 start, Vector3 target)
+    int Bfs(Vector3 start, Vector3 target)  
     {
+        Debug.Log("currentWalkpoint is set to " + currentWalkpoint);
+        Debug.Log("start walkpoint at: " + start);
+        Debug.Log("target Walkpoint at:" + target);
+
         visited.Clear();
         predecessor.Clear();
         shortestPath.Clear();
 
-        Vector3 point;
+        Vector3 point; // temp value
         Queue<(Vector3, int)> q = new Queue<(Vector3, int)>(); // position, distance
 
         q.Enqueue((start, 0));
         visited.Add(start);
 
         while (q.Count != 0) {
-            Debug.Log("------Iteration------");
+            Debug.Log("queue has " + q.Count + " elements at the beginning of iteration");
             (point, dist) = q.Dequeue();
-            Debug.Log("poped: " + point);
+            Debug.Log("poped point: " + point + " distance: " + dist);
 
             if (point == target) {
+                Debug.Log($"arrived at target {target}");
                 shortestPath = BacktracePath();
+                
                 return dist;
             }
 
+            // problem: currentCube is not upadating
             foreach (Walkable adj in currentCube.adjacentCubes) {
+                Debug.Log($"now checking adjacent cube of {currentCube}: " + adj.name);
+
                 Vector3 adjPoint;
                 (Vector3, Vector3) edge;
                 
                 Debug.Log("current axis: " + currentAxis);
                 if (adj.GetWalkPoint(currentAxis, out adjPoint)) {
+                    Debug.Log($"{adj} has walkpoint at {adjPoint}");
                     
                     if (!visited.Contains(adjPoint)) {
-                        Debug.Log($"not visited {adjPoint} yet");
+                        Debug.Log($"{adjPoint} was not in the queue");
 
                         q.Enqueue((adjPoint, dist + 1));
+                        Debug.Log($"pushed {adjPoint} to queue");
                         visited.Add(adjPoint);
-                        Debug.Log("visited:" + visited.First());
+                        Debug.Log("pushed to visited, check: " + visited.First());
                         predecessor.TryAdd(adjPoint, currentWalkpoint);
+                        Debug.Log($"try adding {adjPoint} and {currentWalkpoint} to predecessor result: {predecessor.TryAdd(adjPoint, currentWalkpoint)}");
 
-                        Vector3 direction = currentWalkpoint - adjPoint;
-                        if (currentCube.ConnectWalkPoints(adj, direction, out edge)) {
-                            Debug.Log($"0: {edge.Item1}, 1: {edge.Item2}");
-                            shortestPath.Add(adjPoint);
-                        }
+                        // wrong. ConnectWalkpoints works with common axis, and receive "Walkable"
+                        // Vector3 direction = currentWalkpoint - adjPoint;
+                        
+                        
+                        // if (currentCube.ConnectWalkPoints(adj, currentAxis, out edge)) {
+                            // Debug.Log($"0: {edge.Item1}, 1: {edge.Item2}");
+                            // shortestPath.Add(adjPoint);
+                        // }
+
 
                     }
                 }
