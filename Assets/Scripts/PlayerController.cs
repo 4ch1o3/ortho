@@ -46,6 +46,11 @@ public class PlayerController : MonoBehaviour {
             }
         }
     }
+
+    void MovePlayer() {
+        transform.position = targetWalkpoint;
+    }
+
     /*
         Set Player's current position by world position
     */
@@ -71,13 +76,13 @@ public class PlayerController : MonoBehaviour {
     }
 
     // TODO: make bfs method with Vector3 params since it needs to search walkpoint not cube.
-    void Bfs()
+    void Bfs(Vector3 start, Vector3 end)
     {
-        
-    }
+        Queue<(Vector3, int)> q = new Queue<(Vector3, int)>(); // position, distance
 
-    void MovePlayer() {
-        transform.position = targetWalkpoint;
+        q.Enqueue((start, 0));
+        
+        
     }
 
     // TODO: make backtrace method with Vector3 params since it needs to build path with walkpoints not cubes.
