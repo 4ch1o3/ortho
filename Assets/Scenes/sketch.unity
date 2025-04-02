@@ -503,7 +503,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 110473814}
 --- !u!33 &119312393
@@ -578,7 +578,14 @@ MonoBehaviour:
   adjacentCubes:
   - {fileID: 508601518}
   - {fileID: 494615494}
-  - {fileID: 2039310207}
+  axes:
+  - {x: 1, y: 0, z: 0}
+  - {x: -1, y: -0, z: -0}
+  - {x: 0, y: 1, z: 0}
+  - {x: -0, y: -1, z: -0}
+  - {x: 0, y: 0, z: 1}
+  - {x: -0, y: -0, z: -1}
+  hasVisited: 0
 --- !u!43 &186558588
 Mesh:
   m_ObjectHideFlags: 0
@@ -873,11 +880,14 @@ MonoBehaviour:
   adjacentCubes:
   - {fileID: 1112321547}
   - {fileID: 1113626973}
-  - {fileID: 2021660306}
-  - {fileID: 1934228130}
-  - {fileID: 508601518}
-  - {fileID: 119312395}
-  - {fileID: 514732011}
+  axes:
+  - {x: 1, y: 0, z: 0}
+  - {x: -1, y: -0, z: -0}
+  - {x: 0, y: 1, z: 0}
+  - {x: -0, y: -1, z: -0}
+  - {x: 0, y: 0, z: 1}
+  - {x: -0, y: -0, z: -1}
+  hasVisited: 0
 --- !u!1 &263250310
 GameObject:
   m_ObjectHideFlags: 0
@@ -931,7 +941,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!23 &263250313
@@ -1253,8 +1263,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 356798388}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1930,7 +1940,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 1314011896}
 --- !u!33 &494615492
@@ -2005,9 +2015,14 @@ MonoBehaviour:
   adjacentCubes:
   - {fileID: 119312395}
   - {fileID: 757927833}
-  - {fileID: 2039310207}
-  - {fileID: 683928773}
-  - {fileID: 1112321547}
+  axes:
+  - {x: 1, y: 0, z: 0}
+  - {x: -1, y: -0, z: -0}
+  - {x: 0, y: 1, z: 0}
+  - {x: -0, y: -1, z: -0}
+  - {x: 0, y: 0, z: 1}
+  - {x: -0, y: -0, z: -1}
+  hasVisited: 0
 --- !u!1 &508601513
 GameObject:
   m_ObjectHideFlags: 0
@@ -2062,7 +2077,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 993855726}
 --- !u!33 &508601516
@@ -2137,6 +2152,14 @@ MonoBehaviour:
   adjacentCubes:
   - {fileID: 1934228130}
   - {fileID: 119312395}
+  axes:
+  - {x: 1, y: 0, z: 0}
+  - {x: -1, y: -0, z: -0}
+  - {x: 0, y: 1, z: 0}
+  - {x: -0, y: -1, z: -0}
+  - {x: 0, y: 0, z: 1}
+  - {x: -0, y: -0, z: -1}
+  hasVisited: 0
 --- !u!43 &510493062
 Mesh:
   m_ObjectHideFlags: 0
@@ -2356,7 +2379,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 959815339}
 --- !u!33 &514732009
@@ -2430,6 +2453,14 @@ MonoBehaviour:
   walkPointOffset: 0.5
   adjacentCubes:
   - {fileID: 2021660306}
+  axes:
+  - {x: 1, y: 0, z: 0}
+  - {x: -1, y: -0, z: -0}
+  - {x: 0, y: 1, z: 0}
+  - {x: -0, y: -1, z: -0}
+  - {x: 0, y: 0, z: 1}
+  - {x: -0, y: -0, z: -1}
+  hasVisited: 0
 --- !u!1 &573062617
 GameObject:
   m_ObjectHideFlags: 0
@@ -2849,7 +2880,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 1349035462}
 --- !u!33 &683928771
@@ -2924,6 +2955,14 @@ MonoBehaviour:
   adjacentCubes:
   - {fileID: 2039310207}
   - {fileID: 1112321547}
+  axes:
+  - {x: 1, y: 0, z: 0}
+  - {x: -1, y: -0, z: -0}
+  - {x: 0, y: 1, z: 0}
+  - {x: -0, y: -1, z: -0}
+  - {x: 0, y: 0, z: 1}
+  - {x: -0, y: -0, z: -1}
+  hasVisited: 0
 --- !u!1 &731978724
 GameObject:
   m_ObjectHideFlags: 0
@@ -2978,7 +3017,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 611026705}
 --- !u!33 &731978727
@@ -3053,6 +3092,14 @@ MonoBehaviour:
   adjacentCubes:
   - {fileID: 1837500334}
   - {fileID: 2039310207}
+  axes:
+  - {x: 1, y: 0, z: 0}
+  - {x: -1, y: -0, z: -0}
+  - {x: 0, y: 1, z: 0}
+  - {x: -0, y: -1, z: -0}
+  - {x: 0, y: 0, z: 1}
+  - {x: -0, y: -0, z: -1}
+  hasVisited: 0
 --- !u!1 &748193093
 GameObject:
   m_ObjectHideFlags: 0
@@ -3456,10 +3503,14 @@ MonoBehaviour:
   adjacentCubes:
   - {fileID: 494615494}
   - {fileID: 1113626973}
-  - {fileID: 683928773}
-  - {fileID: 1112321547}
-  - {fileID: 201190863}
-  - {fileID: 2039310207}
+  axes:
+  - {x: 1, y: 0, z: 0}
+  - {x: -1, y: -0, z: -0}
+  - {x: 0, y: 1, z: 0}
+  - {x: -0, y: -1, z: -0}
+  - {x: 0, y: 0, z: 1}
+  - {x: -0, y: -0, z: -1}
+  hasVisited: 0
 --- !u!43 &959815339
 Mesh:
   m_ObjectHideFlags: 0
@@ -4311,7 +4362,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 1022337915}
 --- !u!33 &1112321545
@@ -4386,6 +4437,14 @@ MonoBehaviour:
   adjacentCubes:
   - {fileID: 683928773}
   - {fileID: 201190863}
+  axes:
+  - {x: 1, y: 0, z: 0}
+  - {x: -1, y: -0, z: -0}
+  - {x: 0, y: 1, z: 0}
+  - {x: -0, y: -1, z: -0}
+  - {x: 0, y: 0, z: 1}
+  - {x: -0, y: -0, z: -1}
+  hasVisited: 0
 --- !u!1 &1113626967
 GameObject:
   m_ObjectHideFlags: 0
@@ -4425,7 +4484,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 100736869}
 --- !u!33 &1113626969
@@ -4515,6 +4574,14 @@ MonoBehaviour:
   adjacentCubes:
   - {fileID: 201190863}
   - {fileID: 757927833}
+  axes:
+  - {x: 1, y: 0, z: 0}
+  - {x: -1, y: -0, z: -0}
+  - {x: 0, y: 1, z: 0}
+  - {x: -0, y: -1, z: -0}
+  - {x: 0, y: 0, z: 1}
+  - {x: -0, y: -0, z: -1}
+  hasVisited: 0
 --- !u!43 &1123266067
 Mesh:
   m_ObjectHideFlags: 0
@@ -4704,12 +4771,11 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1151473059}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0.006283156, z: 0, w: 0.9999803}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1738129281}
   - {fileID: 1113626972}
   - {fileID: 757927829}
   - {fileID: 494615490}
@@ -4729,7 +4795,7 @@ Transform:
   - {fileID: 2104406065}
   - {fileID: 1797392264}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0.72, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1237289183
 GameObject:
   m_ObjectHideFlags: 0
@@ -4784,7 +4850,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 383984845}
 --- !u!33 &1237289186
@@ -4859,6 +4925,14 @@ MonoBehaviour:
   adjacentCubes:
   - {fileID: 1797392268}
   - {fileID: 1837500334}
+  axes:
+  - {x: 1, y: 0, z: 0}
+  - {x: -1, y: -0, z: -0}
+  - {x: 0, y: 1, z: 0}
+  - {x: -0, y: -1, z: -0}
+  - {x: 0, y: 0, z: 1}
+  - {x: -0, y: -0, z: -1}
+  hasVisited: 0
 --- !u!43 &1314011896
 Mesh:
   m_ObjectHideFlags: 0
@@ -5472,6 +5546,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1738129281}
+  - component: {fileID: 1738129282}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -5487,14 +5562,29 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1738129280}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 2.97, y: 1.51, z: -2.62}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 356798392}
-  m_Father: {fileID: 1151473060}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1738129282
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1738129280}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b399c121042be804987987b388683039, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetCube: {fileID: 0}
+  targetWalkpoint: {x: 0, y: 0, z: 0}
+  currentWalkpoint: {x: 0, y: 0, z: 0}
 --- !u!1 &1797392263
 GameObject:
   m_ObjectHideFlags: 0
@@ -5549,7 +5639,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 1954607884}
 --- !u!33 &1797392266
@@ -5623,6 +5713,14 @@ MonoBehaviour:
   walkPointOffset: 0.5
   adjacentCubes:
   - {fileID: 1237289188}
+  axes:
+  - {x: 1, y: 0, z: 0}
+  - {x: -1, y: -0, z: -0}
+  - {x: 0, y: 1, z: 0}
+  - {x: -0, y: -1, z: -0}
+  - {x: 0, y: 0, z: 1}
+  - {x: -0, y: -0, z: -1}
+  hasVisited: 0
 --- !u!1 &1837500329
 GameObject:
   m_ObjectHideFlags: 0
@@ -5677,7 +5775,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 510493062}
 --- !u!33 &1837500332
@@ -5752,6 +5850,14 @@ MonoBehaviour:
   adjacentCubes:
   - {fileID: 1237289188}
   - {fileID: 731978729}
+  axes:
+  - {x: 1, y: 0, z: 0}
+  - {x: -1, y: -0, z: -0}
+  - {x: 0, y: 1, z: 0}
+  - {x: -0, y: -1, z: -0}
+  - {x: 0, y: 0, z: 1}
+  - {x: -0, y: -0, z: -1}
+  hasVisited: 0
 --- !u!1 &1933678589
 GameObject:
   m_ObjectHideFlags: 0
@@ -5915,7 +6021,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 1713169049}
 --- !u!33 &1934228128
@@ -5990,6 +6096,14 @@ MonoBehaviour:
   adjacentCubes:
   - {fileID: 2021660306}
   - {fileID: 508601518}
+  axes:
+  - {x: 1, y: 0, z: 0}
+  - {x: -1, y: -0, z: -0}
+  - {x: 0, y: 1, z: 0}
+  - {x: -0, y: -1, z: -0}
+  - {x: 0, y: 0, z: 1}
+  - {x: -0, y: -0, z: -1}
+  hasVisited: 0
 --- !u!43 &1954607884
 Mesh:
   m_ObjectHideFlags: 0
@@ -6209,7 +6323,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 477575146}
 --- !u!33 &2021660304
@@ -6282,9 +6396,16 @@ MonoBehaviour:
   isEndNode: 0
   walkPointOffset: 0.5
   adjacentCubes:
-  - {fileID: 0}
-  - {fileID: 1934228130}
   - {fileID: 514732011}
+  - {fileID: 1934228130}
+  axes:
+  - {x: 1, y: 0, z: 0}
+  - {x: -1, y: -0, z: -0}
+  - {x: 0, y: 1, z: 0}
+  - {x: -0, y: -1, z: -0}
+  - {x: 0, y: 0, z: 1}
+  - {x: -0, y: -0, z: -1}
+  hasVisited: 0
 --- !u!1 &2039310202
 GameObject:
   m_ObjectHideFlags: 0
@@ -6339,7 +6460,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 186558588}
 --- !u!33 &2039310205
@@ -6414,6 +6535,14 @@ MonoBehaviour:
   adjacentCubes:
   - {fileID: 683928773}
   - {fileID: 731978729}
+  axes:
+  - {x: 1, y: 0, z: 0}
+  - {x: -1, y: -0, z: -0}
+  - {x: 0, y: 1, z: 0}
+  - {x: -0, y: -1, z: -0}
+  - {x: 0, y: 0, z: 1}
+  - {x: -0, y: -0, z: -1}
+  hasVisited: 0
 --- !u!1 &2078870348
 GameObject:
   m_ObjectHideFlags: 0
@@ -6576,7 +6705,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 0
+  m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!23 &2104406067
@@ -6640,3 +6769,4 @@ SceneRoots:
   - {fileID: 1151473060}
   - {fileID: 573062618}
   - {fileID: 445633638}
+  - {fileID: 1738129281}
