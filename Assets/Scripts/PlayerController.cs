@@ -70,43 +70,7 @@ public class PlayerController : MonoBehaviour {
         }
     }
 
-    // int Bfs(Walkable start, Walkable target, out List<Walkable> shortestPath) {
-    //     Vector3 currentPos = new Vector3();
-    //     Walkable cube;
-    //     Queue<(Walkable, int)> q = new Queue<(Walkable, int)>();
-
-    //     q.Enqueue((start, 0));
-    //     start.hasVisited = true;
-
-    //     while (q.Count != 0) { // !q.empty() 
-    //         (cube, dist) = q.Dequeue();
-    //         currentPos = cube.transform.position;
-
-    //         if (cube == target) {
-    //             shortestPath = BacktrackPath(start, target, predecessor);
-    //             return dist;
-    //         }
-
-    //         foreach (Walkable adj in cube.adjacentCubes) {
-    //             if (!adj.hasVisited) {
-    //                 q.Enqueue((adj, dist + 1));
-    //                 adj.hasVisited = true; // TODO: need to make false again before using in other process
-    //                 predecessor[adj] = cube;
-
-    //                 if (cube.ConnectWalkPoints(adj, adj.transform.position - cube.transform.position, out (Vector3, Vector3) edge)) {
-    //                     // path.Add();
-    //                     Debug.Log($"{edge.Item1}, {edge.Item2}"); // start, end
-
-    //                 }
-    //             }
-    //         }
-    //     }
-
-    //     // path not found
-    //     shortestPath = null;
-    //     return -1;
-    // }
-
+    // TODO: make bfs method with Vector3 params since it needs to search walkpoint not cube.
     void Bfs()
     {
         
@@ -116,18 +80,9 @@ public class PlayerController : MonoBehaviour {
         transform.position = targetWalkpoint;
     }
 
-    List<Walkable> BacktrackPath(Walkable start, Walkable end, Dictionary<Walkable, Walkable> predecessor) {
-        // List<Walkable> path = new List<Walkable>();
-        Walkable current = end;
-
-        while (current != start) {
-            path.Add(current);
-            if (!predecessor.ContainsKey(current)) return new List<Walkable>(); // empty list
-            current = predecessor[current];
-        }
-
-        path.Add(start);
-        path.Reverse();
-        return path;
+    // TODO: make backtrace method with Vector3 params since it needs to build path with walkpoints not cubes.
+    // return type would be List<Vector3> or List<Vector3, Vector3>
+    void BacktracePath() {
+        
     }
 }
