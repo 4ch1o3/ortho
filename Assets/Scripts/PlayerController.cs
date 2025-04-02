@@ -1,22 +1,23 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System.Linq;
 
 public class PlayerController : MonoBehaviour {
 
-    List<Vector3> shortestPath = new List<Vector3>();
+    public List<Vector3> shortestPath = new List<Vector3>();
     List<Vector3> path = new List<Vector3>();
-    int dist = 0;
+    public int dist = 0;
     
-    List<Vector3> visited = new List<Vector3>();
+    public List<Vector3> visited = new List<Vector3>();
     Dictionary<Vector3, Vector3> predecessor = new Dictionary<Vector3, Vector3>();
     // Transform targetTransform;
     public Walkable targetCube;
     public Vector3 targetWalkpoint;
     public Walkable currentCube;
     Vector3 currentAxis;
-    public Vector3 currentWalkpoint = new Vector3 (0, 0.5f, 0);
+    public Vector3 currentWalkpoint;
 
-    void Start()
+    void Awake()
     {
         RayCastDown();
     }
@@ -27,9 +28,9 @@ public class PlayerController : MonoBehaviour {
         RayCastDown();
 
         // TODO: make player as child of cube only when player is not allowed to move (rotating structure)
-        // if (currentCube != null) {
-        //     transform.parent = currentCube.transform;
-        // }
+        if (currentCube != null) {
+            transform.parent = currentCube.transform;
+        }
 
         if (Input.GetMouseButtonDown(0)) {
             Ray mouseRay = Camera.main.ScreenPointToRay(Input.mousePosition);
@@ -48,43 +49,51 @@ public class PlayerController : MonoBehaviour {
                     
                     Bfs(currentWalkpoint, targetWalkpoint);
                     
-                    MovePlayer();
+                    // MovePlayer();
                 }
             }
         }
     }
 
     // testing method
-    void MovePlayer() {
-        // transform.position = targetWalkpoint;
-        foreach (Vector3 node in shortestPath) {
-            transform.position = node;
-        }
-    }
+    // void MovePlayer() {
+    //     // transform.position = targetWalkpoint;
+    //     foreach (Vector3 node in shortestPath) {
+    //         transform.position = node;
+    //     }
+    // }
 
     /*
         Set Player's current position by world position
     */
     public void RayCastDown() {
         // Ray playerRay = new Ray(transform.position, -transform.up);
-        Vector3 currentPos = transform.position + 0.1f * transform.up;
+        Vector3 playerRayStart = transform.position + 0.1f * transform.up;
         Vector3 playerRayDirection = -transform.up;
+        Vector3 currentPos = transform.position;
 
-        Debug.DrawRay(currentPos, playerRayDirection);
+        // Debug.DrawRay(playerRayStart, playerRayDirection);
 
         RaycastHit playerHit;
 
-        if (Physics.Raycast(currentPos, playerRayDirection, out playerHit)) {
-            if (playerHit.transform.GetComponent<Walkable>() != null) {
-                currentCube = playerHit.transform.GetComponent<Walkable>();
 
-                currentAxis = (currentPos - currentCube.transform.position) * 2;
-                currentCube.GetWalkPoint(currentAxis, out currentWalkpoint);
-                Debug.Log(
-                currentCube.GetWalkPoint(currentAxis, out currentWalkpoint));
+        if (Physics.Raycast(playerRayStart, playerRayDirection, out playerHit)) {
+            currentCube = playerHit.transform.GetComponent<Walkable>();
+
+            if (currentCube != null) {
+                currentAxis = currentCube.transform.InverseTransformDirection(currentPos - currentCube.transform.position) * 2;
+                // currentAxis = (currentPos - currentCube.transform.position) * 2;
+
+                if (!currentCube.GetWalkPoint(currentAxis, out currentWalkpoint)) {
+                    currentWalkpoint = new Vector3 (0f, 0.5f, 0f);
+                }
+                
+                else {
+                    Debug.Log("current walkpoint:" + currentWalkpoint);
+                }
             }
+
         }
-        else Debug.Log("no hit detected");
     }
 
     // TODO: make bfs method with Vector3 params since it needs to search walkpoint not cube.
@@ -94,7 +103,6 @@ public class PlayerController : MonoBehaviour {
         predecessor.Clear();
         shortestPath.Clear();
 
-        Debug.Log($"bfs called, current: {currentWalkpoint}, target: {targetWalkpoint}");
         Vector3 point;
         Queue<(Vector3, int)> q = new Queue<(Vector3, int)>(); // position, distance
 
@@ -102,15 +110,15 @@ public class PlayerController : MonoBehaviour {
         visited.Add(start);
 
         while (q.Count != 0) {
+            Debug.Log("------Iteration------");
             (point, dist) = q.Dequeue();
+            Debug.Log("poped: " + point);
 
             if (point == target) {
-                Debug.Log("2");
                 shortestPath = BacktracePath();
                 return dist;
             }
 
-            Debug.Log($"adjacents: {currentCube.adjacentCubes.Count}");
             foreach (Walkable adj in currentCube.adjacentCubes) {
                 Vector3 adjPoint;
                 (Vector3, Vector3) edge;
@@ -119,10 +127,11 @@ public class PlayerController : MonoBehaviour {
                 if (adj.GetWalkPoint(currentAxis, out adjPoint)) {
                     
                     if (!visited.Contains(adjPoint)) {
-                        Debug.Log("not visited yet");
+                        Debug.Log($"not visited {adjPoint} yet");
 
                         q.Enqueue((adjPoint, dist + 1));
                         visited.Add(adjPoint);
+                        Debug.Log("visited:" + visited.First());
                         predecessor.TryAdd(adjPoint, currentWalkpoint);
 
                         Vector3 direction = currentWalkpoint - adjPoint;

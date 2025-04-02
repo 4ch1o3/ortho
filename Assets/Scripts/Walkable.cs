@@ -25,7 +25,7 @@ public class Walkable : MonoBehaviour
 
     [Header("Walk Points")]
     // Pair by (axis, position)
-    private Dictionary<Vector3, Vector3> walkPoints = new Dictionary<Vector3, Vector3>();
+    public Dictionary<Vector3, Vector3> walkPoints = new Dictionary<Vector3, Vector3>();
 
     static Vector3 x = Vector3.right;
     static Vector3 neg_x = -Vector3.right;
@@ -41,18 +41,17 @@ public class Walkable : MonoBehaviour
         // z, neg_z
     }; 
 
-    public bool hasVisited = false;
-
     void Start()
     {
         SetAxes();
         foreach (Vector3 ax in axes) {
             SetWalkPoint(ax);
-            Vector3 wp;
-            GetWalkPoint(ax, out wp);
+        //     Vector3 wp;
+        //     GetWalkPoint(ax, out wp);
             // Debug.Log($"{gameObject.name}'s walkpoint: {wp} on axis {ax}");
         }
     }
+
     void Update()
     {
         Clear();
@@ -116,7 +115,14 @@ public class Walkable : MonoBehaviour
         Get walkpoint by its axis direction
     */
     public bool GetWalkPoint(Vector3 axis, out Vector3 position) {
-        return walkPoints.TryGetValue(axis, out position);
+        foreach (Vector3 key in walkPoints.Keys) {
+            if (Vector3.Distance(key, axis) < 0.01f) {
+                position = walkPoints[key];
+                return true;
+            }
+        }
+        position = default;
+        return false;
     }
 
     /*
