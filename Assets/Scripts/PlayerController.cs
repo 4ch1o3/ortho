@@ -1,14 +1,17 @@
 using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.UIElements;
+using UnityEditor.PackageManager.Requests;
 
 public class PlayerController : MonoBehaviour {
 
-    List<Vector3> path = new List<Vector3>();
+    List<Walkable> path = new List<Walkable>();
     int dist = 0;
     Dictionary<Walkable, Walkable> predecessor = new Dictionary<Walkable, Walkable>();
-    Walkable target;
-    Walkable current;
+    // Transform targetTransform;
+    public Walkable targetCube;
+    public Vector3 targetWalkpoint;
+    Transform current;
 
     void Start()
     {
@@ -17,10 +20,29 @@ public class PlayerController : MonoBehaviour {
 
     void Update()
     {
+        // TODO: clear
         RayCastDown();
 
         if (current != null) {
             transform.parent = current.transform;
+        }
+
+        if (Input.GetMouseButtonDown(0)) {
+            Ray mouseRay = Camera.main.ScreenPointToRay(Input.mousePosition);
+            RaycastHit mouseHit;
+
+            if (Physics.Raycast(mouseRay, out mouseHit)) {
+                // Walkable exists on the position of mouse
+                if (mouseHit.transform.GetComponent<Walkable>() != null) {
+                    targetCube = mouseHit.transform.GetComponent<Walkable>();
+
+                    Vector3 targetAxis;
+
+                    targetAxis = -mouseHit.normal;
+                    targetCube.GetWalkPoint(targetAxis, out targetWalkpoint);
+                    Debug.Log(targetWalkpoint);
+                }
+            }
         }
     }
 
@@ -30,7 +52,8 @@ public class PlayerController : MonoBehaviour {
 
         if (Physics.Raycast(playerRay, out playerHit)) {
             if (playerHit.transform.GetComponent<Walkable>() != null) {
-                current = playerHit.transform.GetComponent<Walkable>();
+                Walkable currentCube = playerHit.transform.GetComponent<Walkable>();
+                // current.position = currentCube.GetWalkPoint(transform.position - currentCube.transform.position);
             }
         }
     }
@@ -59,8 +82,9 @@ public class PlayerController : MonoBehaviour {
                     predecessor[adj] = cube;
 
                     if (cube.ConnectWalkPoints(adj, adj.transform.position - cube.transform.position, out (Vector3, Vector3) edge)) {
-                        path.Add(edge.Item1);
-                        path.Add(edge.Item2);
+                        // path.Add();
+                        Debug.Log($"{edge.Item1}, {edge.Item2}"); // start, end
+
                     }
                 }
             }
@@ -72,7 +96,7 @@ public class PlayerController : MonoBehaviour {
     }
 
     List<Walkable> BacktrackPath(Walkable start, Walkable end, Dictionary<Walkable, Walkable> predecessor) {
-        List<Walkable> path = new List<Walkable>();
+        // List<Walkable> path = new List<Walkable>();
         Walkable current = end;
 
         while (current != start) {
