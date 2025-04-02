@@ -5584,7 +5584,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   targetCube: {fileID: 0}
   targetWalkpoint: {x: 0, y: 0, z: 0}
-  currentWalkpoint: {x: 0, y: 0, z: 0}
+  currentCube: {fileID: 0}
+  currentWalkpoint: {x: 0, y: 0.5, z: 0}
 --- !u!1 &1797392263
 GameObject:
   m_ObjectHideFlags: 0

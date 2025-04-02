@@ -46,6 +46,12 @@ public class Walkable : MonoBehaviour
     void Start()
     {
         SetAxes();
+        foreach (Vector3 ax in axes) {
+            SetWalkPoint(ax);
+            Vector3 wp;
+            GetWalkPoint(ax, out wp);
+            // Debug.Log($"{gameObject.name}'s walkpoint: {wp} on axis {ax}");
+        }
     }
     void Update()
     {
