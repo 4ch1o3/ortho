@@ -3,10 +3,6 @@ using System.Collections.Generic;
 
 using UnityEngine;
 
-
-
-
-
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -47,13 +43,6 @@ public class Walkable : MonoBehaviour
 
     public bool hasVisited = false;
 
-    private void ForceGizmoRefresh()
-    {
-    #if UNITY_EDITOR
-        SceneView.RepaintAll();
-    #endif
-    }
-
     void Start()
     {
         SetAxes();
@@ -61,7 +50,7 @@ public class Walkable : MonoBehaviour
     void Update()
     {
         Clear();
-        ForceGizmoRefresh();
+        SceneView.RepaintAll();
         foreach (Vector3 ax in axes) {
             SetWalkPoint(ax);
         }
@@ -92,6 +81,9 @@ public class Walkable : MonoBehaviour
 
         if (Physics.Raycast(currentpos, rayDirection, out RaycastHit hit, walkPointOffset * 2)) {
             Walkable walkableHit = hit.collider.GetComponent<Walkable>();
+            if (!walkableHit) {
+                return false;
+            }
 
             if (!adjacentCubes.Contains(walkableHit) && walkableHit != null) {
                 adjacentCubes.Add(walkableHit);
@@ -117,8 +109,8 @@ public class Walkable : MonoBehaviour
     /* 
         Get walkpoint by its axis direction
     */
-    public Vector3 GetWalkPoint(Vector3 axis) {
-        return walkPoints[axis];
+    public bool GetWalkPoint(Vector3 axis, out Vector3 position) {
+        return walkPoints.TryGetValue(axis, out position);
     }
 
     /*
