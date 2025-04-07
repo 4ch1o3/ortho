@@ -1,9 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
-using System.Linq;
-using UnityEngine.Animations;
-using System.Threading;
-using Unity.VisualScripting;
+using System.Collections;
 
 public class PlayerController : MonoBehaviour {
 
@@ -24,6 +21,7 @@ public class PlayerController : MonoBehaviour {
 
     void Awake()
     {
+        Clear();
         RayCastDown();
     }
 
@@ -54,7 +52,7 @@ public class PlayerController : MonoBehaviour {
                     
                     Bfs(currentCube, targetCube, targetAxis);
                     Debug.Log(dist);
-                    // MovePlayer();
+                    StartCoroutine(MovePlayer());
                 }
             }
         }
@@ -71,7 +69,6 @@ public class PlayerController : MonoBehaviour {
         Vector3 currentPos = transform.position;
 
         RaycastHit playerHit;
-
 
         if (Physics.Raycast(playerRayStart, playerRayDirection, out playerHit)) {
             currentCube = playerHit.transform.GetComponent<Walkable>();
@@ -97,10 +94,6 @@ public class PlayerController : MonoBehaviour {
         Vector3 startPoint; // should be the same as current point
         Vector3 targetPoint;
 
-        visited.Clear();
-        predecessor.Clear();
-        shortestPath.Clear();
-
         targetCube.GetWalkPoint(axis, out targetPoint);
         startCube.GetWalkPoint(axis, out startPoint);
         dist = 0;
@@ -109,9 +102,10 @@ public class PlayerController : MonoBehaviour {
             return dist;
         
         // DEBUG PRINT
-        // Debug.Log("currentWalkpoint is set to " + currentWalkpoint);
-        // Debug.Log("start walkpoint at: " + startPoint);
-        // Debug.Log("target Walkpoint at:" + targetPoint);
+        Debug.Log("currentWalkpoint is set to " + currentWalkpoint);
+        Debug.Log("start walkpoint at: " + startPoint);
+        Debug.Log("target Walkpoint at:" + targetPoint);
+        Debug.Log("axis is: " + axis);
 
         Queue<(Walkable, Vector3, int)> q = new Queue<(Walkable, Vector3, int)>(); // position, axis, distance
 
@@ -143,7 +137,7 @@ public class PlayerController : MonoBehaviour {
                 }
                 else {
                     Debug.Log("no walkpoint");
-                    UnityEditor.EditorApplication.isPlaying = false;
+                    // UnityEditor.EditorApplication.isPlaying = false;
                 }
             }
         }
@@ -170,9 +164,17 @@ public class PlayerController : MonoBehaviour {
         }
     }
 
-    // TODO: make backtrace method with Vector3 params since it needs to build path with walkpoints not cubes.
-    // return type would be List<Vector3> or List<Vector3, Vector3>
-    void MovePlayer() {
-        Debug.Log("Implement needed");
+    IEnumerator MovePlayer() {
+        foreach (Vector3 point in shortestPath) {
+            transform.position = point;
+            yield return new WaitForSeconds(0.5f);
+        }
+        Clear();
+    }
+
+    void Clear() {
+        visited.Clear();
+        predecessor.Clear();
+        shortestPath.Clear();
     }
 }
