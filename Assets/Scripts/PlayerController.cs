@@ -1,6 +1,8 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine.Animations;
+using System.Threading;
 
 public class PlayerController : MonoBehaviour {
 
@@ -8,7 +10,9 @@ public class PlayerController : MonoBehaviour {
     List<Vector3> path = new List<Vector3>();
     public int dist = 0;
     
-    public List<Vector3> visited = new List<Vector3>();
+    public List<Walkable> visited = new List<Walkable>();
+    
+    // point, predecessor of the point
     Dictionary<Vector3, Vector3> predecessor = new Dictionary<Vector3, Vector3>();
     // Transform targetTransform;
     public Walkable targetCube;
@@ -47,21 +51,13 @@ public class PlayerController : MonoBehaviour {
                     targetCube.GetWalkPoint(targetAxis, out targetWalkpoint);
                     // Debug.Log(targetWalkpoint); // confirmed
                     
-                    Bfs(currentWalkpoint, targetWalkpoint);
-                    
+                    Bfs(currentCube, targetCube, targetAxis);
+                    Debug.Log(dist);
                     // MovePlayer();
                 }
             }
         }
     }
-
-    // testing method
-    // void MovePlayer() {
-    //     // transform.position = targetWalkpoint;
-    //     foreach (Vector3 node in shortestPath) {
-    //         transform.position = node;
-    //     }
-    // }
 
     /*
         Set Player's current position by world position
@@ -72,8 +68,6 @@ public class PlayerController : MonoBehaviour {
         Vector3 playerRayDirection = -transform.up;
         Vector3 currentPos = transform.position;
 
-        // Debug.DrawRay(playerRayStart, playerRayDirection);
-
         RaycastHit playerHit;
 
 
@@ -82,80 +76,67 @@ public class PlayerController : MonoBehaviour {
 
             if (currentCube != null) {
                 currentAxis = currentCube.transform.InverseTransformDirection(currentPos - currentCube.transform.position) * 2;
-                // currentAxis = (currentPos - currentCube.transform.position) * 2;
 
                 if (!currentCube.GetWalkPoint(currentAxis, out currentWalkpoint)) {
-                    currentWalkpoint = new Vector3 (0f, 0.5f, 0f);
+                    currentWalkpoint = new Vector3 (0f, currentCube.walkPointOffset, 0f);
                 }
                 
-                else {
-                    Debug.Log("current walkpoint:" + currentWalkpoint);
-                }
+                // else {
+                    // Debug.Log("current walkpoint:" + currentWalkpoint);
+                // }
             }
 
         }
     }
 
-    // TODO: make bfs method with Vector3 params since it needs to search walkpoint not cube.
-    int Bfs(Vector3 start, Vector3 target)  
+    int Bfs(Walkable startCube, Walkable targetCube, Vector3 axis)  
     {
-        Debug.Log("currentWalkpoint is set to " + currentWalkpoint);
-        Debug.Log("start walkpoint at: " + start);
-        Debug.Log("target Walkpoint at:" + target);
+        // initialize
+        Vector3 startPoint; // should be the same as current point
+        Vector3 targetPoint;
 
         visited.Clear();
         predecessor.Clear();
         shortestPath.Clear();
 
-        Vector3 point; // temp value
-        Queue<(Vector3, int)> q = new Queue<(Vector3, int)>(); // position, distance
+        targetCube.GetWalkPoint(axis, out targetPoint);
+        startCube.GetWalkPoint(axis, out startPoint);
+        dist = 0;
 
-        q.Enqueue((start, 0));
-        visited.Add(start);
+        if (targetPoint == null || startPoint == null || startPoint != currentWalkpoint)
+            return dist;
+        
+        // DEBUG PRINT
+        // Debug.Log("currentWalkpoint is set to " + currentWalkpoint);
+        // Debug.Log("start walkpoint at: " + startPoint);
+        // Debug.Log("target Walkpoint at:" + targetPoint);
+
+        Queue<(Walkable, Vector3, int)> q = new Queue<(Walkable, Vector3, int)>(); // position, axis, distance
+
+        q.Enqueue((startCube, axis, 0));
+        visited.Add(startCube);
 
         while (q.Count != 0) {
-            Debug.Log("queue has " + q.Count + " elements at the beginning of iteration");
-            (point, dist) = q.Dequeue();
-            Debug.Log("poped point: " + point + " distance: " + dist);
+            Walkable node;
+            (node, axis, dist) = q.Dequeue();
+ 
+            Vector3 point;
+            node.GetWalkPoint(axis, out point);
 
-            if (point == target) {
-                Debug.Log($"arrived at target {target}");
-                shortestPath = BacktracePath();
+            if (point == targetPoint) {
+                Debug.Log($"arrived at target {targetCube}, {targetPoint}. Stopping search");
                 
                 return dist;
             }
 
-            // problem: currentCube is not upadating
-            foreach (Walkable adj in currentCube.adjacentCubes) {
-                Debug.Log($"now checking adjacent cube of {currentCube}: " + adj.name);
-
+            foreach (Walkable adj in node.adjacentCubes) {
                 Vector3 adjPoint;
-                (Vector3, Vector3) edge;
                 
-                Debug.Log("current axis: " + currentAxis);
                 if (adj.GetWalkPoint(currentAxis, out adjPoint)) {
-                    Debug.Log($"{adj} has walkpoint at {adjPoint}");
-                    
-                    if (!visited.Contains(adjPoint)) {
-                        Debug.Log($"{adjPoint} was not in the queue");
-
-                        q.Enqueue((adjPoint, dist + 1));
-                        Debug.Log($"pushed {adjPoint} to queue");
-                        visited.Add(adjPoint);
-                        Debug.Log("pushed to visited, check: " + visited.First());
-                        predecessor.TryAdd(adjPoint, currentWalkpoint);
-                        Debug.Log($"try adding {adjPoint} and {currentWalkpoint} to predecessor result: {predecessor.TryAdd(adjPoint, currentWalkpoint)}");
-
-                        // wrong. ConnectWalkpoints works with common axis, and receive "Walkable"
-                        // Vector3 direction = currentWalkpoint - adjPoint;
-                        
-                        
-                        // if (currentCube.ConnectWalkPoints(adj, currentAxis, out edge)) {
-                            // Debug.Log($"0: {edge.Item1}, 1: {edge.Item2}");
-                            // shortestPath.Add(adjPoint);
-                        // }
-
-
+                    if (!visited.Contains(adj)) {
+                        q.Enqueue((adj, axis, dist + 1));
+                        visited.Add(adj);
+                        predecessor.TryAdd(adjPoint, point);
                     }
                 }
                 else {
@@ -166,24 +147,12 @@ public class PlayerController : MonoBehaviour {
         }
 
         // if path not found
-        shortestPath = null;
-        return -1;
-        
+        return dist;
     }
 
     // TODO: make backtrace method with Vector3 params since it needs to build path with walkpoints not cubes.
     // return type would be List<Vector3> or List<Vector3, Vector3>
-    List<Vector3> BacktracePath() {
-        Debug.Log("backtrace called");
-        List<Vector3> path = new List<Vector3>();
-        Vector3 step = targetWalkpoint;
-
-        while (predecessor.ContainsKey(step)) {
-            path.Add(step);
-            step = predecessor[step];
-        }
-
-        path.Reverse();
-        return path;
+    void MovePlayer() {
+        Debug.Log("Implement needed");
     }
 }
