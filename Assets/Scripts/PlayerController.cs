@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine.Animations;
 using System.Threading;
+using Unity.VisualScripting;
 
 public class PlayerController : MonoBehaviour {
 
@@ -62,6 +63,7 @@ public class PlayerController : MonoBehaviour {
     /*
         Set Player's current position by world position
     */
+    // TODO: consider rotation of the platform.
     public void RayCastDown() {
         // Ray playerRay = new Ray(transform.position, -transform.up);
         Vector3 playerRayStart = transform.position + 0.1f * transform.up;
@@ -125,7 +127,7 @@ public class PlayerController : MonoBehaviour {
 
             if (point == targetPoint) {
                 Debug.Log($"arrived at target {targetCube}, {targetPoint}. Stopping search");
-                
+                Backtrace();
                 return dist;
             }
 
@@ -146,8 +148,26 @@ public class PlayerController : MonoBehaviour {
             }
         }
 
-        // if path not found
+        // default
         return dist;
+    }
+
+    void Backtrace() {
+        Vector3 current = targetWalkpoint;
+
+        while (predecessor.ContainsKey(current))
+        {
+            shortestPath.Add(current);
+            current = predecessor[current];
+        }
+
+        shortestPath.Add(current);
+        shortestPath.Reverse();
+
+        foreach (Vector3 point in shortestPath)
+        {
+            Debug.Log(point);
+        }
     }
 
     // TODO: make backtrace method with Vector3 params since it needs to build path with walkpoints not cubes.
