@@ -22,7 +22,7 @@ public class PlayerController : MonoBehaviour {
     List<Vector3> axes = new List<Vector3>();
 
     public float moveSpeed = 2f;
-    private bool isMoving = false;
+    public bool isMoving = false;
 
     void Awake()
     {
@@ -128,7 +128,7 @@ public class PlayerController : MonoBehaviour {
 
         if (Physics.Raycast(playerRay, out playerHit, 0.5f)) {
             Walkable hitCube = playerHit.transform.GetComponent<Walkable>();
-            // Debug.Log(hitCube);
+            Debug.Log(hitCube);
 
             if (hitCube != null) {
                 Vector3 hitAxis = hitCube.transform.InverseTransformDirection(currentPos - hitCube.transform.position) * 2;
