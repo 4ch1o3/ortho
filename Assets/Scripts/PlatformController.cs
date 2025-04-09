@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 public class PlatformController : MonoBehaviour
@@ -10,6 +9,7 @@ public class PlatformController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        currentPlatform = FindFirstObjectByType<Platform>();
         playerController = FindFirstObjectByType<PlayerController>();
     }
 
@@ -19,15 +19,26 @@ public class PlatformController : MonoBehaviour
         playerController.GetCurrentWalkpoint();
 
         RotateY();
+        RotateZ();
     }
 
     void RotateY() {
         if (currentPlatform == null) return;
         if (Input.GetKeyDown(KeyCode.W)) {
-            currentPlatform.transform.rotation = Quaternion.Euler(90, 0, 0);
+            currentPlatform.transform.Rotate(0, 90, 0, Space.World);
         }
         else if (Input.GetKeyDown(KeyCode.S)) {
-            currentPlatform.transform.rotation = Quaternion.Euler(-90, 0, 0);
+            currentPlatform.transform.Rotate(0, -90, 0, Space.World);
+        }
+    }
+
+    void RotateZ() {
+        if (currentPlatform == null) return;
+        if (Input.GetKeyDown(KeyCode.A)) {
+            currentPlatform.transform.Rotate(0, 0, 90, Space.World);
+        }
+        else if (Input.GetKeyDown(KeyCode.D)) {
+            currentPlatform.transform.Rotate(0, 0, -90, Space.World);
         }
     }
 }

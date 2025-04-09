@@ -16,9 +16,9 @@ public class PlayerController : MonoBehaviour {
     // Transform targetTransform;
     public Walkable targetCube;
     public Vector3 targetWalkpoint;
-    private Walkable currentCube;
-    private Vector3 currentAxis;
-    private Vector3 currentWalkpoint;
+    public Walkable currentCube;
+    public Vector3 currentAxis;
+    public Vector3 currentWalkpoint;
     List<Vector3> axes = new List<Vector3>();
 
     public float moveSpeed = 2f;
@@ -124,17 +124,18 @@ public class PlayerController : MonoBehaviour {
         Vector3 currentPos = transform.position;
 
         RaycastHit playerHit;
+        Ray playerRay = new Ray(playerRayStart, playerRayDirection);
 
-        if (Physics.Raycast(playerRayStart, playerRayDirection, out playerHit)) {
+        if (Physics.Raycast(playerRay, out playerHit, 0.5f)) {
             Walkable hitCube = playerHit.transform.GetComponent<Walkable>();
-            Debug.Log(hitCube);
+            // Debug.Log(hitCube);
 
             if (hitCube != null) {
                 Vector3 hitAxis = hitCube.transform.InverseTransformDirection(currentPos - hitCube.transform.position) * 2;
                 Vector3 hitWalkpoint;
 
                 if (!hitCube.GetWalkPoint(hitAxis, out hitWalkpoint)) {
-                    hitWalkpoint = transform.up * hitCube.walkPointOffset;
+                    hitWalkpoint = hitAxis * hitCube.walkPointOffset;
                 }
 
                 currentCube = hitCube;
@@ -162,18 +163,22 @@ public class PlayerController : MonoBehaviour {
         Vector3 startPoint; // should be the same as current point
         Vector3 targetPoint;
 
-        Debug.Log(targetCube.GetWalkPoint(axis, out targetPoint));
+        Debug.Log($"given axis is {axis}");
+        axis = transform.InverseTransformDirection(axis);
+        Debug.Log($"modified axis is {axis}");
+        targetCube.GetWalkPoint(axis, out targetPoint);
         startCube.GetWalkPoint(axis, out startPoint);
         dist = 0;
 
-        if (targetPoint == null || startPoint == null || startPoint != currentWalkpoint)
+        if (targetPoint == null || startPoint == null || startPoint != currentWalkpoint) {
+            Debug.Log($"startpoint: {startPoint}, currentWalkpoint: {currentWalkpoint}");
             return dist;
-        
+        }
         // DEBUG PRINT
-        Debug.Log("currentWalkpoint is set to " + currentWalkpoint);
-        Debug.Log("start walkpoint at: " + startPoint);
-        Debug.Log("target Walkpoint at:" + targetPoint);
-        Debug.Log("axis is: " + axis);
+        // Debug.Log("currentWalkpoint is set to " + currentWalkpoint);
+        // Debug.Log("start walkpoint at: " + startPoint);
+        // Debug.Log("target Walkpoint at:" + targetPoint);
+        // Debug.Log("axis is: " + axis);
 
         Queue<(Walkable, Vector3, int)> q = new Queue<(Walkable, Vector3, int)>(); // position, axis, distance
 
@@ -188,7 +193,7 @@ public class PlayerController : MonoBehaviour {
             node.GetWalkPoint(axis, out point);
 
             if (point == targetPoint) {
-                Debug.Log($"arrived at target {targetCube}, {targetPoint}. Stopping search");
+                // Debug.Log($"arrived at target {targetCube}, {targetPoint}. Stopping search");
                 Backtrace();
                 return dist;
             }
@@ -204,7 +209,7 @@ public class PlayerController : MonoBehaviour {
                     }
                 }
                 else {
-                    Debug.Log("no walkpoint");
+                    // Debug.Log("no walkpoint");
                     // UnityEditor.EditorApplication.isPlaying = false;
                 }
             }
@@ -228,7 +233,7 @@ public class PlayerController : MonoBehaviour {
 
         foreach (Vector3 point in shortestPath)
         {
-            Debug.Log(point);
+            // Debug.Log(point);
         }
     }
 
