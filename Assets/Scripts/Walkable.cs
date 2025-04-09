@@ -120,9 +120,9 @@ public class Walkable : MonoBehaviour
     /* 
         Get walkpoint by its axis direction
     */
-    public bool GetWalkPoint(Vector3 axis, out Vector3 position) {
+    public bool GetWalkPoint(Vector3 localAxis, out Vector3 position) {
         foreach (Vector3 key in walkPoints.Keys) {
-            if (Vector3.Distance(key, axis) < 0.01f) {
+            if (Vector3.Distance(key, localAxis) < 0.01f) {
                 position = walkPoints[key];
                 return true;
             }
