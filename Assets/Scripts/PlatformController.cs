@@ -18,8 +18,10 @@ public class PlatformController : MonoBehaviour
     {
         playerController.GetCurrentWalkpoint();
 
-        RotateY();
-        RotateZ();
+        if (!playerController.isMoving) {
+            RotateY();
+            RotateZ();
+        }
     }
 
     void RotateY() {
