@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
-
 using UnityEngine;
+
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -14,6 +14,8 @@ public class Walkable : MonoBehaviour
     public bool isPivot;
 
     [Header("Node type")]
+    public bool isFixedStart;
+    public bool isFixedEnd;
     public bool isStartNode;
     public bool isEndNode;
 
@@ -55,6 +57,7 @@ public class Walkable : MonoBehaviour
     void Update()
     {
         Clear();
+        SetAxes();
         SceneView.RepaintAll();
         foreach (Vector3 ax in axes) {
             SetWalkPoint(ax);
@@ -62,6 +65,7 @@ public class Walkable : MonoBehaviour
     }
 
     void SetAxes() {
+        axes.Clear();
         Vector3 x = transform.right;
         Vector3 neg_x = -transform.right;
         Vector3 y = transform.up;
@@ -80,9 +84,9 @@ public class Walkable : MonoBehaviour
     /*
         Detect object in the path of the ray, directed to each axis
     */
-    private bool IsConnected(Vector3 axis) {
+    private bool IsConnected(Vector3 localAxis) {
         Vector3 currentpos = transform.position;
-        Vector3 rayDirection = transform.TransformDirection(axis);
+        Vector3 rayDirection = transform.TransformDirection(localAxis); // convert to world Axis
 
         if (Physics.Raycast(currentpos, rayDirection, out RaycastHit hit, walkPointOffset * 2)) {
             Walkable walkableHit = hit.collider.GetComponent<Walkable>();
@@ -101,13 +105,15 @@ public class Walkable : MonoBehaviour
     /*
         Make Walkpoint if facing empty space
     */
-    private void SetWalkPoint(Vector3 axis) {
+    private void SetWalkPoint(Vector3 localAxis) {
+        Vector3 worldAxis = transform.TransformDirection(localAxis);
         Vector3 currentPos = transform.position;
         Vector3 pointPos;
         
-        pointPos = currentPos + axis * walkPointOffset;
-        if (!IsConnected(axis)) {
-            walkPoints.TryAdd(axis, pointPos);
+        pointPos = currentPos + worldAxis * walkPointOffset;
+        
+        if (!IsConnected(localAxis)) {
+            walkPoints.TryAdd(localAxis, pointPos);
         }
     }
 
