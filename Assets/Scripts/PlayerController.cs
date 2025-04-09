@@ -1,6 +1,8 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System.Collections;
+using System.Drawing;
+using TMPro;
 
 public class PlayerController : MonoBehaviour {
 
@@ -15,9 +17,12 @@ public class PlayerController : MonoBehaviour {
     // Transform targetTransform;
     public Walkable targetCube;
     public Vector3 targetWalkpoint;
-    public Walkable currentCube;
+    private Walkable currentCube;
     Vector3 currentAxis;
-    public Vector3 currentWalkpoint;
+    private Vector3 currentWalkpoint;
+
+    public float moveSpeed = 2f;
+    private bool isMoving = false;
 
     void Awake()
     {
@@ -35,7 +40,8 @@ public class PlayerController : MonoBehaviour {
             transform.parent = currentCube.transform;
         }
 
-        if (Input.GetMouseButtonDown(0)) {
+        if (Input.GetMouseButtonDown(0) && !isMoving) {
+            Debug.Log("click detected");
             Ray mouseRay = Camera.main.ScreenPointToRay(Input.mousePosition);
             RaycastHit mouseHit;
 
@@ -56,6 +62,10 @@ public class PlayerController : MonoBehaviour {
                 }
             }
         }
+    }
+
+    public Vector3 GetCurrentWalkpoint() {
+        return currentWalkpoint;
     }
 
     /*
@@ -165,10 +175,16 @@ public class PlayerController : MonoBehaviour {
     }
 
     IEnumerator MovePlayer() {
+        isMoving = true;
         foreach (Vector3 point in shortestPath) {
-            transform.position = point;
-            yield return new WaitForSeconds(0.5f);
+            // transform.position = point;
+            while (Vector3.Distance(transform.position, point) > 0.01f) {
+                transform.position = Vector3.MoveTowards(transform.position, point, Time.deltaTime * moveSpeed * 10);
+                currentWalkpoint = point;
+                yield return null;
+            }
         }
+        isMoving = false;
         Clear();
     }
 
