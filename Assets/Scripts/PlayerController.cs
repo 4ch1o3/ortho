@@ -178,7 +178,7 @@ public class PlayerController : MonoBehaviour {
         isMoving = true;
         foreach (Vector3 point in shortestPath) {
             // transform.position = point;
-            while (Vector3.Distance(transform.position, point) > 0.01f) {
+            while (transform.position != point) {
                 transform.position = Vector3.MoveTowards(transform.position, point, Time.deltaTime * moveSpeed * 10);
                 currentWalkpoint = point;
                 yield return null;
