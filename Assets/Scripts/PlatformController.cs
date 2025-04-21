@@ -24,7 +24,7 @@ public class PlatformController : MonoBehaviour
         }
     }
 
-    void RotateY() {
+    public void RotateY() {
         if (currentPlatform == null) return;
         if (Input.GetKeyDown(KeyCode.W)) {
             currentPlatform.transform.Rotate(0, 90, 0, Space.World);
@@ -34,7 +34,7 @@ public class PlatformController : MonoBehaviour
         }
     }
 
-    void RotateZ() {
+    public void RotateZ() {
         if (currentPlatform == null) return;
         if (Input.GetKeyDown(KeyCode.A)) {
             currentPlatform.transform.Rotate(0, 0, 90, Space.World);
