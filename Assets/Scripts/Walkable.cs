@@ -29,24 +29,12 @@ public class Walkable : MonoBehaviour
     // Pair by (axis, position)
     public Dictionary<Vector3, Vector3> walkPoints = new Dictionary<Vector3, Vector3>();
 
-    static Vector3 x = Vector3.right;
-    static Vector3 neg_x = -Vector3.right;
-
-    static Vector3 y = Vector3.up;
-    static Vector3 neg_y = -Vector3.up;
-
-    static Vector3 z = Vector3.forward;
-    static Vector3 neg_z = -Vector3.forward;
-    public List<Vector3> axes = new List<Vector3> {
-        // x, neg_x,
-        // y, neg_y,
-        // z, neg_z
-    }; 
+    public List<Vector3> localAxes;
 
     void Start()
     {
-        SetAxes();
-        foreach (Vector3 ax in axes) {
+        SetLocallocalAxes();
+        foreach (Vector3 ax in localAxes) {
             SetWalkPoint(ax);
         //     Vector3 wp;
         //     GetWalkPoint(ax, out wp);
@@ -57,15 +45,15 @@ public class Walkable : MonoBehaviour
     void Update()
     {
         Clear();
-        SetAxes();
+        SetLocallocalAxes();
         SceneView.RepaintAll();
-        foreach (Vector3 ax in axes) {
+        foreach (Vector3 ax in localAxes) {
             SetWalkPoint(ax);
         }
     }
 
-    void SetAxes() {
-        axes.Clear();
+    void SetLocallocalAxes() {
+        localAxes.Clear();
         Vector3 x = transform.right;
         Vector3 neg_x = -transform.right;
         Vector3 y = transform.up;
@@ -73,12 +61,12 @@ public class Walkable : MonoBehaviour
         Vector3 z = transform.forward;
         Vector3 neg_z = -transform.forward;
 
-        axes.Add(x);
-        axes.Add(neg_x);
-        axes.Add(y);
-        axes.Add(neg_y);
-        axes.Add(z);
-        axes.Add(neg_z);
+        localAxes.Add(x);
+        localAxes.Add(neg_x);
+        localAxes.Add(y);
+        localAxes.Add(neg_y);
+        localAxes.Add(z);
+        localAxes.Add(neg_z);
     }
 
     /*
@@ -122,7 +110,9 @@ public class Walkable : MonoBehaviour
     */
     public bool GetWalkPoint(Vector3 localAxis, out Vector3 position) {
         foreach (Vector3 key in walkPoints.Keys) {
+            Debug.Log($"key: {key}, given axis: {localAxis}, dist: {Vector3.Distance(key, localAxis)}");
             if (Vector3.Distance(key, localAxis) < 0.01f) {
+                Debug.Log($"pos should be {walkPoints[key]}");
                 position = walkPoints[key];
                 return true;
             }
@@ -162,11 +152,10 @@ public class Walkable : MonoBehaviour
     {
         // Draw Walk Point Gizmo
         // should use world axis
-        foreach (Vector3 ax in axes) {
-            // Visual help
-            if (ax == x || ax == neg_x) Gizmos.color = new Color32(255, 86, 74, 255); 
-            else if (ax == y || ax == neg_y) Gizmos.color = new Color32(109, 189, 57, 255);
-            else if (ax == z || ax == neg_z) Gizmos.color = new Color32(67, 152, 217, 255);
+        foreach (Vector3 ax in localAxes) {
+            if (ax == transform.right || ax == -transform.right) Gizmos.color = new Color32(255, 86, 74, 255); 
+            else if (ax == transform.up || ax == -transform.up) Gizmos.color = new Color32(109, 189, 57, 255);
+            else if (ax == transform.forward || ax == -transform.forward) Gizmos.color = new Color32(67, 152, 217, 255);
 
             Vector3 pos;
             if (walkPoints.TryGetValue(ax, out pos))

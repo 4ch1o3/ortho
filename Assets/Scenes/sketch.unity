@@ -580,13 +580,7 @@ MonoBehaviour:
   adjacentCubes:
   - {fileID: 508601518}
   - {fileID: 494615494}
-  axes:
-  - {x: 1, y: 0, z: 0}
-  - {x: -1, y: -0, z: -0}
-  - {x: 0, y: 1, z: 0}
-  - {x: -0, y: -1, z: -0}
-  - {x: 0, y: 0, z: 1}
-  - {x: -0, y: -0, z: -1}
+  localAxes: []
 --- !u!43 &186558588
 Mesh:
   m_ObjectHideFlags: 0
@@ -883,13 +877,7 @@ MonoBehaviour:
   adjacentCubes:
   - {fileID: 1112321547}
   - {fileID: 1113626973}
-  axes:
-  - {x: 1, y: 0, z: 0}
-  - {x: -1, y: -0, z: -0}
-  - {x: 0, y: 1, z: 0}
-  - {x: -0, y: -1, z: -0}
-  - {x: 0, y: 0, z: 1}
-  - {x: -0, y: -0, z: -1}
+  localAxes: []
 --- !u!1 &263250310
 GameObject:
   m_ObjectHideFlags: 0
@@ -2019,13 +2007,7 @@ MonoBehaviour:
   adjacentCubes:
   - {fileID: 119312395}
   - {fileID: 757927833}
-  axes:
-  - {x: 1, y: 0, z: 0}
-  - {x: -1, y: -0, z: -0}
-  - {x: 0, y: 1, z: 0}
-  - {x: -0, y: -1, z: -0}
-  - {x: 0, y: 0, z: 1}
-  - {x: -0, y: -0, z: -1}
+  localAxes: []
 --- !u!1 &508601513
 GameObject:
   m_ObjectHideFlags: 0
@@ -2157,13 +2139,7 @@ MonoBehaviour:
   adjacentCubes:
   - {fileID: 1934228130}
   - {fileID: 119312395}
-  axes:
-  - {x: 1, y: 0, z: 0}
-  - {x: -1, y: -0, z: -0}
-  - {x: 0, y: 1, z: 0}
-  - {x: -0, y: -1, z: -0}
-  - {x: 0, y: 0, z: 1}
-  - {x: -0, y: -0, z: -1}
+  localAxes: []
 --- !u!43 &510493062
 Mesh:
   m_ObjectHideFlags: 0
@@ -2459,13 +2435,7 @@ MonoBehaviour:
   walkPointOffset: 0.5
   adjacentCubes:
   - {fileID: 2021660306}
-  axes:
-  - {x: 1, y: 0, z: 0}
-  - {x: -1, y: -0, z: -0}
-  - {x: 0, y: 1, z: 0}
-  - {x: -0, y: -1, z: -0}
-  - {x: 0, y: 0, z: 1}
-  - {x: -0, y: -0, z: -1}
+  localAxes: []
 --- !u!1 &573062617
 GameObject:
   m_ObjectHideFlags: 0
@@ -2962,13 +2932,7 @@ MonoBehaviour:
   adjacentCubes:
   - {fileID: 2039310207}
   - {fileID: 1112321547}
-  axes:
-  - {x: 1, y: 0, z: 0}
-  - {x: -1, y: -0, z: -0}
-  - {x: 0, y: 1, z: 0}
-  - {x: -0, y: -1, z: -0}
-  - {x: 0, y: 0, z: 1}
-  - {x: -0, y: -0, z: -1}
+  localAxes: []
 --- !u!1 &731978724
 GameObject:
   m_ObjectHideFlags: 0
@@ -3100,13 +3064,7 @@ MonoBehaviour:
   adjacentCubes:
   - {fileID: 1837500334}
   - {fileID: 2039310207}
-  axes:
-  - {x: 1, y: 0, z: 0}
-  - {x: -1, y: -0, z: -0}
-  - {x: 0, y: 1, z: 0}
-  - {x: -0, y: -1, z: -0}
-  - {x: 0, y: 0, z: 1}
-  - {x: -0, y: -0, z: -1}
+  localAxes: []
 --- !u!1 &748193093
 GameObject:
   m_ObjectHideFlags: 0
@@ -3236,7 +3194,7 @@ MonoBehaviour:
   isEndNode: 0
   walkPointOffset: 0.5
   adjacentCubes: []
-  axes: []
+  localAxes: []
 --- !u!43 &754458580
 Mesh:
   m_ObjectHideFlags: 0
@@ -3533,13 +3491,7 @@ MonoBehaviour:
   adjacentCubes:
   - {fileID: 494615494}
   - {fileID: 1113626973}
-  axes:
-  - {x: 1, y: 0, z: 0}
-  - {x: -1, y: -0, z: -0}
-  - {x: 0, y: 1, z: 0}
-  - {x: -0, y: -1, z: -0}
-  - {x: 0, y: 0, z: 1}
-  - {x: -0, y: -0, z: -1}
+  localAxes: []
 --- !u!43 &959815339
 Mesh:
   m_ObjectHideFlags: 0
@@ -4469,13 +4421,7 @@ MonoBehaviour:
   adjacentCubes:
   - {fileID: 683928773}
   - {fileID: 201190863}
-  axes:
-  - {x: 1, y: 0, z: 0}
-  - {x: -1, y: -0, z: -0}
-  - {x: 0, y: 1, z: 0}
-  - {x: -0, y: -1, z: -0}
-  - {x: 0, y: 0, z: 1}
-  - {x: -0, y: -0, z: -1}
+  localAxes: []
 --- !u!1 &1113626967
 GameObject:
   m_ObjectHideFlags: 0
@@ -4607,13 +4553,7 @@ MonoBehaviour:
   adjacentCubes:
   - {fileID: 201190863}
   - {fileID: 757927833}
-  axes:
-  - {x: 1, y: 0, z: 0}
-  - {x: -1, y: -0, z: -0}
-  - {x: 0, y: 1, z: 0}
-  - {x: -0, y: -1, z: -0}
-  - {x: 0, y: 0, z: 1}
-  - {x: -0, y: -0, z: -1}
+  localAxes: []
 --- !u!43 &1123266067
 Mesh:
   m_ObjectHideFlags: 0
@@ -4974,13 +4914,7 @@ MonoBehaviour:
   adjacentCubes:
   - {fileID: 1797392268}
   - {fileID: 1837500334}
-  axes:
-  - {x: 1, y: 0, z: 0}
-  - {x: -1, y: -0, z: -0}
-  - {x: 0, y: 1, z: 0}
-  - {x: -0, y: -1, z: -0}
-  - {x: 0, y: 0, z: 1}
-  - {x: -0, y: -0, z: -1}
+  localAxes: []
 --- !u!43 &1314011896
 Mesh:
   m_ObjectHideFlags: 0
@@ -5792,7 +5726,7 @@ MonoBehaviour:
   isEndNode: 0
   walkPointOffset: 0.5
   adjacentCubes: []
-  axes: []
+  localAxes: []
 --- !u!1 &1738129280
 GameObject:
   m_ObjectHideFlags: 0
@@ -5847,6 +5781,7 @@ MonoBehaviour:
   currentAxis: {x: 0, y: 0, z: 0}
   currentWalkpoint: {x: 0, y: 0, z: 0}
   moveSpeed: 0.5
+  isMoving: 0
 --- !u!1 &1797392263
 GameObject:
   m_ObjectHideFlags: 0
@@ -5977,13 +5912,7 @@ MonoBehaviour:
   walkPointOffset: 0.5
   adjacentCubes:
   - {fileID: 1237289188}
-  axes:
-  - {x: 1, y: 0, z: 0}
-  - {x: -1, y: -0, z: -0}
-  - {x: 0, y: 1, z: 0}
-  - {x: -0, y: -1, z: -0}
-  - {x: 0, y: 0, z: 1}
-  - {x: -0, y: -0, z: -1}
+  localAxes: []
 --- !u!1 &1837500329
 GameObject:
   m_ObjectHideFlags: 0
@@ -6115,13 +6044,7 @@ MonoBehaviour:
   adjacentCubes:
   - {fileID: 1237289188}
   - {fileID: 731978729}
-  axes:
-  - {x: 1, y: 0, z: 0}
-  - {x: -1, y: -0, z: -0}
-  - {x: 0, y: 1, z: 0}
-  - {x: -0, y: -1, z: -0}
-  - {x: 0, y: 0, z: 1}
-  - {x: -0, y: -0, z: -1}
+  localAxes: []
 --- !u!1 &1933678589
 GameObject:
   m_ObjectHideFlags: 0
@@ -6251,7 +6174,7 @@ MonoBehaviour:
   isEndNode: 0
   walkPointOffset: 0.5
   adjacentCubes: []
-  axes: []
+  localAxes: []
 --- !u!1 &1934228125
 GameObject:
   m_ObjectHideFlags: 0
@@ -6383,13 +6306,7 @@ MonoBehaviour:
   adjacentCubes:
   - {fileID: 2021660306}
   - {fileID: 508601518}
-  axes:
-  - {x: 1, y: 0, z: 0}
-  - {x: -1, y: -0, z: -0}
-  - {x: 0, y: 1, z: 0}
-  - {x: -0, y: -1, z: -0}
-  - {x: 0, y: 0, z: 1}
-  - {x: -0, y: -0, z: -1}
+  localAxes: []
 --- !u!43 &1954607884
 Mesh:
   m_ObjectHideFlags: 0
@@ -6686,13 +6603,7 @@ MonoBehaviour:
   adjacentCubes:
   - {fileID: 514732011}
   - {fileID: 1934228130}
-  axes:
-  - {x: 1, y: 0, z: 0}
-  - {x: -1, y: -0, z: -0}
-  - {x: 0, y: 1, z: 0}
-  - {x: -0, y: -1, z: -0}
-  - {x: 0, y: 0, z: 1}
-  - {x: -0, y: -0, z: -1}
+  localAxes: []
 --- !u!1 &2039310202
 GameObject:
   m_ObjectHideFlags: 0
@@ -6824,13 +6735,7 @@ MonoBehaviour:
   adjacentCubes:
   - {fileID: 683928773}
   - {fileID: 731978729}
-  axes:
-  - {x: 1, y: 0, z: 0}
-  - {x: -1, y: -0, z: -0}
-  - {x: 0, y: 1, z: 0}
-  - {x: -0, y: -1, z: -0}
-  - {x: 0, y: 0, z: 1}
-  - {x: -0, y: -0, z: -1}
+  localAxes: []
 --- !u!1 &2078870348
 GameObject:
   m_ObjectHideFlags: 0
@@ -6960,7 +6865,7 @@ MonoBehaviour:
   isEndNode: 1
   walkPointOffset: 0.5
   adjacentCubes: []
-  axes: []
+  localAxes: []
 --- !u!1 &2104406064
 GameObject:
   m_ObjectHideFlags: 0
