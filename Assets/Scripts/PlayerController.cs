@@ -17,7 +17,7 @@ public class PlayerController : MonoBehaviour {
     public Vector3 targetWalkpoint;
     public Walkable currentCube;
     public Vector3 currentAxis;
-    public Vector3 currentWalkpoint;
+    public static Vector3 currentWalkpoint;
     List<Vector3> axes = new List<Vector3>();
 
     public float moveSpeed = 2f;
@@ -77,12 +77,18 @@ public class PlayerController : MonoBehaviour {
                     Debug.Log($"clicked face's normal is {mouseHit.normal},\nconverted targetAxis is {targetAxis}");
                     targetCube.GetWalkPoint(targetAxis, out targetWalkpoint);
                     
-                    RotateToAxis(currentAxis);
+                    // align player first
+                    // TODO
+
                     Bfs(currentCube, targetCube, targetAxis);
                     StartCoroutine(MovePlayer());
                 }
             }
         }
+    }
+
+    public void AlignPlayer() {
+        
     }
 
     public Vector3 GetCurrentWalkpoint() {
@@ -134,10 +140,8 @@ public class PlayerController : MonoBehaviour {
         Rotate player to have cube at direction of -up of player
     */
     public void RotateToAxis(Vector3 axis) {
-        Debug.DrawRay(transform.position, axis);
-        Debug.Log($"{axis} is target axis");
-        Quaternion targetRotation = Quaternion.FromToRotation(transform.up, axis);
-        transform.rotation = targetRotation;
+        // Quaternion targetRotation = Quaternion.FromToRotation(transform.up, axis);
+
     }
 
     /*
@@ -241,5 +245,6 @@ public class PlayerController : MonoBehaviour {
         predecessor.Clear();
         shortestPath.Clear();
         targetWalkpoint = Vector3.zero;
+        currentCube = null;
     }
 }

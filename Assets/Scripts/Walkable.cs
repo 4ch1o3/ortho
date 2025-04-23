@@ -158,9 +158,14 @@ public class Walkable : MonoBehaviour
             else if (ax == transform.forward || ax == -transform.forward) Gizmos.color = new Color32(67, 152, 217, 255);
 
             Vector3 pos;
-            if (walkPoints.TryGetValue(ax, out pos))
-            if (walkPoints.TryGetValue(ax, out pos))
+            if (walkPoints.TryGetValue(ax, out pos)) {
                 Gizmos.DrawSphere(pos, .1f);
+            }
+            if (PlayerController.currentWalkpoint != null) {
+                Gizmos.color = Color.white;
+                Gizmos.DrawSphere(PlayerController.currentWalkpoint, .2f);
+            }
+
 
             // Draw Edge Gizmo between two adjacent walkpoints
             foreach (Walkable neighbor in adjacentCubes) {
