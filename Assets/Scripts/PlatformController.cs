@@ -11,6 +11,7 @@ public class PlatformController : MonoBehaviour
     {
         currentPlatform = FindFirstObjectByType<Platform>();
         playerController = FindFirstObjectByType<PlayerController>();
+        EdgeManager.ReadJson();
     }
 
     // Update is called once per frame
@@ -28,19 +29,28 @@ public class PlatformController : MonoBehaviour
         if (currentPlatform == null) return;
         if (Input.GetKeyDown(KeyCode.W)) {
             currentPlatform.transform.Rotate(0, 90, 0, Space.World);
+            playerController.Clear();
         }
         else if (Input.GetKeyDown(KeyCode.S)) {
             currentPlatform.transform.Rotate(0, -90, 0, Space.World);
+            playerController.Clear();
         }
+        EdgeManager.ReadJson();
     }
 
-    public void RotateZ() {
+    public void RotateZ()
+    {
         if (currentPlatform == null) return;
-        if (Input.GetKeyDown(KeyCode.A)) {
+        if (Input.GetKeyDown(KeyCode.A))
+        {
             currentPlatform.transform.Rotate(0, 0, 90, Space.World);
+            playerController.Clear();
         }
-        else if (Input.GetKeyDown(KeyCode.D)) {
+        else if (Input.GetKeyDown(KeyCode.D))
+        {
             currentPlatform.transform.Rotate(0, 0, -90, Space.World);
+            playerController.Clear();
         }
+        EdgeManager.ReadJson();
     }
 }

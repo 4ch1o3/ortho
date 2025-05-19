@@ -4,7 +4,7 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     private static GameManager instance;
-    public List<EdgeStatus> edges = new List<EdgeStatus>();
+    // public List<WalkableModel> edges = new List<WalkableModel>();
     public List<Walkable> cubes = new List<Walkable>();
 
     private List<Walkable> path = new List<Walkable>();
@@ -20,6 +20,29 @@ public class GameManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
+    public static int GetAxisIndex(Vector3 axis) {
+        if (axis == Vector3.right) { // +X
+            return 0;
+        }
+        else if (axis == -Vector3.right) { // -X
+            return 1;
+        }
+        else if (axis == Vector3.up) { // +Y
+            return 2;
+        }
+        else if (axis == -Vector3.up) { // -Y
+            return 3;
+        }
+        else if (axis == Vector3.forward) { // +Z
+            return 4;
+        }
+        else if (axis == -Vector3.forward) { // -Z
+            return 5;
+        }
+        else {
+            return -1; // abnormal
+        }
+    }
     /*
         Return the closest world axis
     */
