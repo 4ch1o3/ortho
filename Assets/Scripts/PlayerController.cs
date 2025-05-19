@@ -1,214 +1,280 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System.Collections;
-using UnityEngine.Animations;
 
-public class PlayerController : MonoBehaviour {
+public class PlayerController : MonoBehaviour
+{
 
     public List<Vector3> shortestPath = new List<Vector3>();
     public int dist = 0;
-    
+
     public List<Walkable> visited = new List<Walkable>();
-    
+
     // point, predecessor of the point
     Dictionary<Vector3, Vector3> predecessor = new Dictionary<Vector3, Vector3>();
     // Transform targetTransform;
-    public Walkable targetCube;
-    public Vector3 targetWalkpoint;
-    public Walkable currentCube;
-    public Vector3 currentAxis;
-    public static Vector3 currentWalkpoint;
-    List<Vector3> axes = new List<Vector3>();
+    public static Walkable targetCube;
+    Vector3 targetWalkpoint;
+    Walkable currentCube;
+    Vector3 currentAxis;
 
+    [SerializeField]
+    public static Vector3 currentWalkpoint;
+    // List<Vector3> axes = new List<Vector3>();
+
+    Walkable[] detectedCube = new Walkable[6]; // default ??
+    Vector3[] detectedAxis = new Vector3[6];
+    Vector3[] detectedWalkpoint = new Vector3[6];
+    Walkable prevCube;
+    Vector3 prevPlayerDirection;
+    Vector3 targetAxis;
     public float moveSpeed = 2f;
     public bool isMoving = false;
 
+    public Vector3[] axes;
+
+    public void SetAxes()
+    {
+        axes = new Vector3[] {
+            transform.right, -transform.right,
+            transform.up, -transform.up,
+            transform.forward, -transform.forward
+        };
+    }
+    void SetPlayerOffset()
+    {
+
+    }
+
     void Awake()
     {
+        SetAxes(); // set player local axis system
+        Vector3 initialPosition = transform.position;
         Clear();
-        // RayCastDown();
-        SetAxes();
 
-        foreach (Vector3 ax in axes) {
-            RayCastByAxis(ax);
-        }
+        transform.position = initialPosition; // init
+        InitCurrent();
+        // Detect();
     }
-    public void SetAxes() {
-        Vector3 x = transform.right;
-        Vector3 neg_x = -transform.right;
-        Vector3 y = transform.up;
-        Vector3 neg_y = -transform.up;
-        Vector3 z = transform.forward;
-        Vector3 neg_z = -transform.forward;
 
-        axes.Add(x);
-        axes.Add(neg_x);
-        axes.Add(y);
-        axes.Add(neg_y);
-        axes.Add(z);
-        axes.Add(neg_z);
+
+    // call only once at the last moment of Awake
+    void InitCurrent()
+    {
+        Detect(); // initial detection
+        Debug.Log($"{gameObject}:\ndetectedCube: [{detectedCube[0]},{detectedCube[1]},{detectedCube[2]},{detectedCube[3]},{detectedCube[4]},{detectedCube[5]}\ndetectedAxis: [{detectedAxis[0]}, {detectedAxis[1]}, {detectedAxis[2]}, {detectedAxis[3]}, {detectedAxis[4]}, {detectedAxis[5]}]\ndetectedPoints: [{detectedWalkpoint[0]}, {detectedWalkpoint[1]}, {detectedWalkpoint[2]}, {detectedWalkpoint[3]}, {detectedWalkpoint[4]}, {detectedWalkpoint[5]}, ]");
+        SetCurrent(Vector3.zero); // init with default
     }
 
     void Update()
     {
-        // RayCastDown();
-        foreach (Vector3 ax in axes) {
-            RayCastByAxis(ax);
-        }
+        Debug.Log($"y: {axes[2]}");
+        Detect();
+        SetCurrent(Vector3.zero);
 
-        // TODO: make player as child of cube only when player is not allowed to move (rotating structure)
-        if (currentCube != null) {
+        if (currentCube != null)
+        {
             transform.parent = currentCube.transform;
         }
+        else
+        {
+            transform.parent = detectedCube[3].transform;
+        }
 
-        if (Input.GetMouseButtonDown(0) && !isMoving) {
+        if (Input.GetMouseButtonDown(0) && !isMoving)
+        {
             Ray mouseRay = Camera.main.ScreenPointToRay(Input.mousePosition);
             RaycastHit mouseHit;
-
-            if (Physics.Raycast(mouseRay, out mouseHit)) {
+            Debug.DrawRay(mouseRay.origin, mouseRay.direction * 10f, Color.red, 1f);
+            if (Physics.Raycast(mouseRay, out mouseHit))
+            {
                 // Walkable exists on the position of mouse
-                if (mouseHit.transform.GetComponent<Walkable>() != null) {
+                if (mouseHit.transform.GetComponent<Walkable>() != null)
+                {
                     targetCube = mouseHit.transform.GetComponent<Walkable>();
-                    Debug.Log($"targetCube is {targetCube}");
 
-                    Vector3 targetAxis;
+                    // world space axis
+                    targetAxis = GameManager.SnapAxis(mouseHit.normal);
 
-                    targetAxis = GameManager.SnapAxis(targetCube.transform.InverseTransformDirection(mouseHit.normal));
-                    Debug.Log($"clicked face's normal is {mouseHit.normal},\nconverted targetAxis is {targetAxis}");
-                    targetCube.GetWalkPoint(targetAxis, out targetWalkpoint);
-                    
-                    // align player first
-                    // TODO
+                    // GetWalkPoint does convert
+                    targetWalkpoint = targetCube.GetWalkPoint(targetAxis);
 
-                    Bfs(currentCube, targetCube, targetAxis);
-                    StartCoroutine(MovePlayer());
+                    // TODO: fix
+                    SetCurrent(targetAxis);
+
+                    // TODO: currentCube should be determined
+                    if (currentCube != null && targetCube != null && targetAxis != null)
+                    {
+                        Bfs(currentCube, targetCube, targetAxis);
+                        StartCoroutine(MovePlayer());
+                    }
+                    else
+                    {
+                        Debug.Log($"null object before bfs: {currentCube ?? currentCube}, {targetCube ?? targetCube}, {targetAxis}");
+                    }
+
                 }
+                Debug.Log($"hit: {mouseHit.transform.name}");
             }
         }
     }
 
-    public void AlignPlayer() {
-        
+    void SetCurrent(Vector3 targetAxis)
+    {
+        Debug.Log("called set current");
+        if (targetAxis == Vector3.zero)
+        {
+            Debug.Log("default");
+            // use detections on -Y direction
+            currentCube = detectedCube[3];
+            currentAxis = detectedAxis[3];
+            currentWalkpoint = detectedWalkpoint[3];
+        }
+        else
+        {
+            Debug.Log("target not default");
+
+            for (int i = 0; i < 6; i++)
+            {
+                if (detectedCube[i] == null) continue;
+                if (detectedCube[i].GetWalkPoint(targetAxis) == Vector3.zero) continue;
+
+                currentCube = detectedCube[i];
+                AlignPlayer(targetAxis);
+                currentAxis = detectedAxis[i];
+                currentWalkpoint = detectedWalkpoint[i];
+
+            }
+        }
+
     }
 
-    public Vector3 GetCurrentWalkpoint() {
+    public void AlignPlayer(Vector3 targetAxis)
+    {
+        Debug.Log("align called");
+        // align axis
+        transform.rotation = Quaternion.FromToRotation(currentAxis, targetAxis);
+    }
+
+
+    public Vector3 GetCurrentWalkpoint()
+    {
         return currentWalkpoint;
     }
 
     /*
-        Find cube by player's world position, and set player's current position and axis
+        Update detected objects and values 
     */
-    public void RayCastByAxis(Vector3 axis) {
-        // Ray playerRay = new Ray(transform.position, -transform.up);
+    // TODO: fix
+    public void Detect()
+    {
+        Debug.Log("Detect called");
+        SetAxes();
+        // detect cube first by raycast
+        int idx = 0; // 0 to 5
+
         Vector3 playerRayStart = transform.position + 0.5f * transform.up;
-        // Debug.DrawRay(playerRayStart, axis);
-        Vector3 playerRayDirection = axis;
-        Vector3 currentPos = transform.position;
+        Vector3 currentPos = transform.position; // player position
 
-        RaycastHit playerHit;
-        Ray playerRay = new Ray(playerRayStart, playerRayDirection);
+        foreach (Vector3 ax in axes)
+        {
+            Vector3 playerRayDirection = ax; // locally [+x, -x, +y, -y, +z, -z] in player space
+            RaycastHit playerHit;
+            Ray playerRay = new Ray(playerRayStart, playerRayDirection);
 
-        if (Physics.Raycast(playerRay, out playerHit, 0.6f)) {
-            Walkable hitCube = playerHit.transform.GetComponent<Walkable>();
-            Debug.Log(hitCube);
-            
+            if (!Physics.Raycast(playerRay, out playerHit, 0.6f))
+            { // no hit
+                idx++; // player local axis order
+                continue;
+            }
+            else
+            { // hit
+                Walkable hitCube = playerHit.transform.GetComponent<Walkable>();
+                if (hitCube == null) Debug.Log("hit cube is null");
 
-            if (hitCube != null) {
-                // convert to local space of hit walkable
-                Vector3 walkableToPlayerAxis = GameManager.SnapAxis(hitCube.transform.InverseTransformDirection(currentPos - hitCube.transform.position) * 2);
-                Vector3 hitWalkpoint;
+                // add detection, use index by player local axis
+                detectedCube[idx] = hitCube; // add cube
+                detectedAxis[idx] = GameManager.SnapAxis(playerHit.normal); // world space axis, should be converted when using
+                detectedWalkpoint[idx] = detectedCube[idx].GetWalkPoint(detectedAxis[idx]); // passing world axis
 
-                // Debug.Log($"player is on {hitCube} at {walkableToPlayerAxis} dir of cube");
-                if (hitCube.GetWalkPoint(walkableToPlayerAxis, out hitWalkpoint)) {
-                    currentWalkpoint = hitWalkpoint;
-                    Debug.Log(currentWalkpoint);
-                }
-
-                currentCube = hitCube;
-                currentAxis = walkableToPlayerAxis;
-
+                idx++;
             }
         }
-    }
-
-    void OnDrawGizmos()
-    {
-        // Gizmos.DrawCube(transform.position, Vector3.one);
-    }
-
-    /*
-        Rotate player to have cube at direction of -up of player
-    */
-    public void RotateToAxis(Vector3 axis) {
-        // Quaternion targetRotation = Quaternion.FromToRotation(transform.up, axis);
+        // Debug.Log($"{gameObject}:\ndetectedCube: [{detectedCube[0]},{detectedCube[1]},{detectedCube[2]},{detectedCube[3]},{detectedCube[4]},{detectedCube[5]}\ndetectedAxis: [{detectedAxis[0]}, {detectedAxis[1]}, {detectedAxis[2]}, {detectedAxis[3]}, {detectedAxis[4]}, {detectedAxis[5]}]\ndetectedPoints: [{detectedWalkpoint[0]}, {detectedWalkpoint[1]}, {detectedWalkpoint[2]}, {detectedWalkpoint[3]}, {detectedWalkpoint[4]}, {detectedWalkpoint[5]}, ]");
 
     }
 
     /*
         Pathfinding with BFS
-        axis is local to walkables
+        Using world axis (converted when getwalkpoint)
     */
-    int Bfs(Walkable startCube, Walkable targetCube, Vector3 axis)  
+    int Bfs(Walkable startCube, Walkable targetCube, Vector3 axis)
     {
-        // initialize
-        Vector3 startPoint; // should be the same as current point
-        Vector3 targetPoint;
-
-        Debug.Log($"given axis is {axis}");
+        Debug.Log($"bfs called: given axis is {axis}");
         axis = GameManager.SnapAxis(axis);
 
-        targetCube.GetWalkPoint(axis, out targetPoint);
-        startCube.GetWalkPoint(axis, out startPoint);
+        Vector3 targetPoint = targetCube.GetWalkPoint(axis);
+        Vector3 startPoint = startCube.GetWalkPoint(axis);
+        currentWalkpoint = currentCube.GetWalkPoint(targetAxis);
         dist = 0;
 
-        if (targetPoint == null || startPoint == null || startPoint != currentWalkpoint) {
-            Debug.Log($"targetPoint: {targetPoint}\nstartpoint: {startPoint}\ncurrentWalkpoint: {currentWalkpoint}");
+        if (targetPoint == Vector3.zero || startPoint == Vector3.zero || startPoint != currentWalkpoint)
+        {
+            // Debug.Log($"targetPoint: {targetPoint}\nstartpoint: {startPoint}\ncurrentWalkpoint: {currentWalkpoint}");
             return dist;
         }
         // DEBUG PRINT
 
-        Debug.Log($"BFS DEBUG\ncurrentWalkpoint is set to {currentWalkpoint}\nstart walkpoint at {startPoint}\ntarget walkpoint at {targetWalkpoint}\naxis is {axis}");
+        // Debug.Log($"BFS DEBUG\ncurrentWalkpoint is set to {currentWalkpoint}\nstart walkpoint at {startPoint}\ntarget walkpoint at {targetWalkpoint}\naxis is {axis}");
 
         Queue<(Walkable, Vector3, int)> q = new Queue<(Walkable, Vector3, int)>(); // position, axis, distance
 
         q.Enqueue((startCube, axis, 0));
         visited.Add(startCube);
 
-        while (q.Count != 0) {
+        while (q.Count != 0)
+        {
             Walkable node;
             (node, axis, dist) = q.Dequeue();
- 
-            Vector3 point;
-            node.GetWalkPoint(axis, out point);
 
-            if (point == targetPoint) {
+            Vector3 point = node.GetWalkPoint(axis);
+
+            if (point == targetPoint)
+            {
                 // Debug.Log($"arrived at target {targetCube}, {targetPoint}. Stopping search");
                 Backtrace();
                 return dist;
             }
 
-            foreach (Walkable adj in node.adjacentCubes) {
-                Vector3 adjPoint;
-                
-                if (adj.GetWalkPoint(currentAxis, out adjPoint)) {
-                    if (!visited.Contains(adj)) {
+            foreach (Walkable adj in node.adjacentCubes)
+            {
+                Debug.Log($"current node: {node}, adj: {adj}");
+                if (adj == null) continue;
+                Vector3 adjPoint = adj.GetWalkPoint(axis);
+
+                if (adjPoint != Vector3.zero)
+                {
+                    if (!visited.Contains(adj))
+                    {
                         q.Enqueue((adj, axis, dist + 1));
                         visited.Add(adj);
                         predecessor.TryAdd(adjPoint, point);
                     }
                 }
-                else {
-                    // Debug.Log("no walkpoint");
+                else
+                {
+                    Debug.Log("no walkpoint");
                     // UnityEditor.EditorApplication.isPlaying = false;
                 }
             }
         }
-
+        prevPlayerDirection = axis;
         // default
         return dist;
     }
 
-    void Backtrace() {
+    void Backtrace()
+    {
         Vector3 current = targetWalkpoint;
 
         while (predecessor.ContainsKey(current))
@@ -226,11 +292,14 @@ public class PlayerController : MonoBehaviour {
         }
     }
 
-    IEnumerator MovePlayer() {
+    IEnumerator MovePlayer()
+    {
         isMoving = true;
-        foreach (Vector3 point in shortestPath) {
+        foreach (Vector3 point in shortestPath)
+        {
             // transform.position = point;
-            while (transform.position != point) {
+            while (Vector3.Distance(transform.position, point) > 0.01f)
+            {
                 transform.position = Vector3.MoveTowards(transform.position, point, Time.deltaTime * moveSpeed * 10);
                 currentWalkpoint = point;
                 yield return null;
@@ -240,11 +309,20 @@ public class PlayerController : MonoBehaviour {
         Clear();
     }
 
-    void Clear() {
+    public void Clear()
+    {
         visited.Clear();
         predecessor.Clear();
         shortestPath.Clear();
         targetWalkpoint = Vector3.zero;
-        currentCube = null;
+
+        // currentCube = null;
+        for (int i = 0; i < 6; i++)
+        {
+            detectedCube[i] = null;
+            detectedAxis[i] = Vector3.zero;
+            detectedWalkpoint[i] = Vector3.zero;
+        }
     }
+
 }

@@ -1,54 +1,24 @@
 {
-  "type": 1,
-  "structureId": 1,
-  "edgeStatus": {
-    "0": [
-      {
-        "id": 1,
-        "axisDirection": "x",
-        "isActive": true
-      },
-      {
-        "id": 2,
-        "axisDirection": "x",
-        "isActive": true
-      }
-    ],
-    "90": [
-      {
-        "id": 1,
-        "axisDirection": "x",
-        "isActive": true
-      },
-      {
-        "id": 2,
-        "axisDirection": "x",
-        "isActive": true
-      }
-    ],
-    "180": [
-      {
-        "id": 1,
-        "axisDirection": "x",
-        "isActive": true
-      },
-      {
-        "id": 2,
-        "axisDirection": "x",
-        "isActive": true
-      }
-    ],
-    "270": [
-      {
-        "id": 1,
-        "axisDirection": "x",
-        "isActive": true
-      },
-      {
-        "id": 2,
-        "axisDirection": "x",
-        "isActive": true
-      }
-    ]
-  }
+  "name": "P_Z2",
+  "adjacents": [
+    {
+      "platformAngle": 0,
+      "targets": [
+        { "axis": 4, "walkable": "P_Y1" },
+        { "axis": 5, "walkable": "P_Z1" }
+      ]
+    },
+    {
+      "platformAngle": 90,
+      "targets": []
+    },
+    {
+      "platformAngle": 180,
+      "targets": []
+    },
+    {
+      "platformAngle": 270,
+      "targets": []
+    }
+  ]
 }

@@ -18,56 +18,67 @@ public class Walkable : MonoBehaviour
     public bool isFixedEnd;
     public bool isStartNode;
     public bool isEndNode;
+    public bool isTarget;
 
     [Header("Offsets")]
     public float walkPointOffset = 0.5f;
 
     [Header("Adjacent Cubes")]
-    public List<Walkable> adjacentCubes = new List<Walkable>();
+    // public List<Walkable> _adjacentCubes = new List<Walkable>();
+    public Walkable[] adjacentCubes = new Walkable[6];
+    
 
     [Header("Walk Points")]
     // Pair by (axis, position)
-    public Dictionary<Vector3, Vector3> walkPoints = new Dictionary<Vector3, Vector3>();
+    // public Dictionary<Vector3, Vector3> _walkPoints = new Dictionary<Vector3, Vector3>();
+    Vector3[] walkPoints = new Vector3[6];
+    List<Vector3> detected = new List<Vector3>();
 
-    public List<Vector3> localAxes;
+    Vector3[] localAxes = { Vector3.right, -Vector3.right, Vector3.up, -Vector3.up, Vector3.forward, -Vector3.forward };
 
-    void Start()
+
+
+    void Awake()
     {
-        SetLocallocalAxes();
-        foreach (Vector3 ax in localAxes) {
-            SetWalkPoint(ax);
-        //     Vector3 wp;
-        //     GetWalkPoint(ax, out wp);
-            // Debug.Log($"{gameObject.name}'s walkpoint: {wp} on axis {ax}");
+        // SetLocalAxes();
+        // foreach (Vector3 ax in localAxes) {
+        //     SetWalkPoint(ax);
+        // }
+        for (int i = 0; i < 6; i++)
+        {
+            // Debug.Log($"idx: {i}, localAxes[idx]: {localAxes[i]}");
+            SetWalkPoint(localAxes[i]);
         }
+
     }
 
     void Update()
     {
         Clear();
-        SetLocallocalAxes();
+        // SetLocalAxes();
         SceneView.RepaintAll();
-        foreach (Vector3 ax in localAxes) {
-            SetWalkPoint(ax);
+        for (int i = 0; i < 6; i++)
+        {
+            SetWalkPoint(localAxes[i]);
         }
     }
 
-    void SetLocallocalAxes() {
-        localAxes.Clear();
-        Vector3 x = transform.right;
-        Vector3 neg_x = -transform.right;
-        Vector3 y = transform.up;
-        Vector3 neg_y = -transform.up;
-        Vector3 z = transform.forward;
-        Vector3 neg_z = -transform.forward;
+    // void SetLocalAxes() {
+    //     localAxes.Clear();
+    //     Vector3 x = transform.right;
+    //     Vector3 neg_x = -transform.right;
+    //     Vector3 y = transform.up;
+    //     Vector3 neg_y = -transform.up;
+    //     Vector3 z = transform.forward;
+    //     Vector3 neg_z = -transform.forward;
 
-        localAxes.Add(x);
-        localAxes.Add(neg_x);
-        localAxes.Add(y);
-        localAxes.Add(neg_y);
-        localAxes.Add(z);
-        localAxes.Add(neg_z);
-    }
+    //     localAxes.Add(x);
+    //     localAxes.Add(neg_x);
+    //     localAxes.Add(y);
+    //     localAxes.Add(neg_y);
+    //     localAxes.Add(z);
+    //     localAxes.Add(neg_z);
+    // }
 
     /*
         Detect object in the path of the ray, directed to each axis
@@ -82,8 +93,10 @@ public class Walkable : MonoBehaviour
                 return false;
             }
 
-            if (!adjacentCubes.Contains(walkableHit) && walkableHit != null) {
-                adjacentCubes.Add(walkableHit);
+            int idx = GameManager.GetAxisIndex(localAxis);
+            if (idx >= 0) {
+                // Debug.Log($"gameObject: {gameObject} is connected at direction {idx}");
+                adjacentCubes[idx] = walkableHit;
             }
             return true;
         }
@@ -101,24 +114,39 @@ public class Walkable : MonoBehaviour
         pointPos = currentPos + worldAxis * walkPointOffset;
         
         if (!IsConnected(localAxis)) {
-            walkPoints.TryAdd(localAxis, pointPos);
+            // walkPoints.TryAdd(localAxis, pointPos);
+            int idx = GameManager.GetAxisIndex(localAxis);
+            if (idx >= 0)
+                // Debug.Log($"gameObject: {gameObject.name} adding point idx: {idx}");
+                walkPoints[idx] = pointPos;
         }
     }
 
     /* 
         Get walkpoint by its axis direction
+        if Vector3(0, 0, 0) returns, there is no available walkpoint.
     */
-    public bool GetWalkPoint(Vector3 localAxis, out Vector3 position) {
-        foreach (Vector3 key in walkPoints.Keys) {
-            Debug.Log($"key: {key}, given axis: {localAxis}, dist: {Vector3.Distance(key, localAxis)}");
-            if (Vector3.Distance(key, localAxis) < 0.01f) {
-                Debug.Log($"pos should be {walkPoints[key]}");
-                position = walkPoints[key];
-                return true;
-            }
+    public Vector3 GetWalkPoint(Vector3 worldAxis) {
+        Debug.Log("GetWalkpoint called");
+        Vector3 localAxis = transform.InverseTransformDirection(worldAxis);
+        // Debug.Log($"passed world axis: {worldAxis}, converted to: {localAxis}");
+        int idx = GameManager.GetAxisIndex(localAxis);
+        if (walkPoints[idx] == Vector3.zero) {
+            // Debug.LogWarning($"{gameObject.name}: walkPoint[{idx}] is zero!");
         }
-        position = default;
-        return false;
+        
+        if (idx >= 0)
+            if (walkPoints[idx] == Vector3.zero)
+            {
+                // Debug.Log($"cannot find walkpoint in axis {idx}, {gameObject}");
+            }
+            else return walkPoints[idx];
+        else
+        {
+            Debug.LogWarning($"{gameObject}: idx < 0");
+        }
+        ; 
+        return default;
     }
 
     /*
@@ -129,20 +157,38 @@ public class Walkable : MonoBehaviour
             edge = default;
             return false;
         }
-        if (walkPoints.ContainsKey(axis) && neighbor.walkPoints.ContainsKey(axis)) {
-            Vector3 startWalkPoint = walkPoints[axis];
-            Vector3 endWalkPoint = neighbor.walkPoints[axis];
 
-            edge = (startWalkPoint, endWalkPoint);
-            return true;
+        
+        int idx = GameManager.GetAxisIndex(axis);
+        if (idx >= 0) {
+            if (walkPoints[idx] != Vector3.zero && neighbor.walkPoints[idx] != Vector3.zero) {
+                Vector3 startWalkPoint = walkPoints[idx];
+                Vector3 endWalkPoint = neighbor.walkPoints[idx];
+
+                edge = (startWalkPoint, endWalkPoint);
+                return true;
+            }
         }
+
         edge = default; 
         return false;
     }
 
     void Clear() {
-        walkPoints.Clear();
-        adjacentCubes.Clear();
+        // Debug.Log($"adjacentCubes length: {adjacentCubes?.Length ?? 0}");
+        // Debug.Log($"walkPoints length: {walkPoints?.Length ?? 0}");
+        if (adjacentCubes == null || adjacentCubes.Length != 6) {
+        adjacentCubes = new Walkable[6];
+    }
+    if (walkPoints == null || walkPoints.Length != 6) {
+        walkPoints = new Vector3[6];
+    }
+        // walkPoints.Clear();
+        // adjacentCubes.Clear();
+        for (int i = 0; i < 6; i++) {
+            walkPoints[i] = Vector3.zero;
+            adjacentCubes[i] = null;
+        }
     }
 
     /*
@@ -157,14 +203,17 @@ public class Walkable : MonoBehaviour
             else if (ax == transform.up || ax == -transform.up) Gizmos.color = new Color32(109, 189, 57, 255);
             else if (ax == transform.forward || ax == -transform.forward) Gizmos.color = new Color32(67, 152, 217, 255);
 
-            Vector3 pos;
-            if (walkPoints.TryGetValue(ax, out pos)) {
-                Gizmos.DrawSphere(pos, .1f);
+            int idx = GameManager.GetAxisIndex(ax);
+            if (idx < 0) {Debug.LogWarning("idx< 0"); return;};
+
+            if (walkPoints[idx] != Vector3.zero) {
+                Gizmos.DrawSphere(walkPoints[idx], .1f);
             }
-            if (PlayerController.currentWalkpoint != null) {
+            if (PlayerController.currentWalkpoint != Vector3.zero) {
                 Gizmos.color = Color.white;
                 Gizmos.DrawSphere(PlayerController.currentWalkpoint, .2f);
             }
+            
 
 
             // Draw Edge Gizmo between two adjacent walkpoints

@@ -571,16 +571,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 918c8df8a0f78421c84ca11beebaae71, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isPivot: 1
+  isPivot: 0
   isFixedStart: 0
   isFixedEnd: 0
   isStartNode: 0
   isEndNode: 0
   walkPointOffset: 0.5
   adjacentCubes:
-  - {fileID: 508601518}
-  - {fileID: 494615494}
-  localAxes: []
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!43 &186558588
 Mesh:
   m_ObjectHideFlags: 0
@@ -875,9 +878,12 @@ MonoBehaviour:
   isEndNode: 0
   walkPointOffset: 0.5
   adjacentCubes:
-  - {fileID: 1112321547}
-  - {fileID: 1113626973}
-  localAxes: []
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!1 &263250310
 GameObject:
   m_ObjectHideFlags: 0
@@ -1215,7 +1221,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 06c45967ed10c4864aa4a1f8cfcedaf5, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1244,7 +1250,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 356798388}
-  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 4237179799288247963, guid: 2c997c379b78b469395b8f475c32242f, type: 3}
 --- !u!4 &356798392
 Transform:
   m_ObjectHideFlags: 0
@@ -1254,7 +1260,7 @@ Transform:
   m_GameObject: {fileID: 356798388}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.5, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2005,9 +2011,12 @@ MonoBehaviour:
   isEndNode: 0
   walkPointOffset: 0.5
   adjacentCubes:
-  - {fileID: 119312395}
-  - {fileID: 757927833}
-  localAxes: []
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!1 &508601513
 GameObject:
   m_ObjectHideFlags: 0
@@ -2137,9 +2146,12 @@ MonoBehaviour:
   isEndNode: 0
   walkPointOffset: 0.5
   adjacentCubes:
-  - {fileID: 1934228130}
-  - {fileID: 119312395}
-  localAxes: []
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!43 &510493062
 Mesh:
   m_ObjectHideFlags: 0
@@ -2431,11 +2443,15 @@ MonoBehaviour:
   isFixedStart: 0
   isFixedEnd: 0
   isStartNode: 0
-  isEndNode: 0
+  isEndNode: 1
   walkPointOffset: 0.5
   adjacentCubes:
-  - {fileID: 2021660306}
-  localAxes: []
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!1 &573062617
 GameObject:
   m_ObjectHideFlags: 0
@@ -2930,9 +2946,12 @@ MonoBehaviour:
   isEndNode: 0
   walkPointOffset: 0.5
   adjacentCubes:
-  - {fileID: 2039310207}
-  - {fileID: 1112321547}
-  localAxes: []
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!1 &731978724
 GameObject:
   m_ObjectHideFlags: 0
@@ -3062,9 +3081,12 @@ MonoBehaviour:
   isEndNode: 0
   walkPointOffset: 0.5
   adjacentCubes:
-  - {fileID: 1837500334}
-  - {fileID: 2039310207}
-  localAxes: []
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!1 &748193093
 GameObject:
   m_ObjectHideFlags: 0
@@ -3193,8 +3215,13 @@ MonoBehaviour:
   isStartNode: 0
   isEndNode: 0
   walkPointOffset: 0.5
-  adjacentCubes: []
-  localAxes: []
+  adjacentCubes:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!43 &754458580
 Mesh:
   m_ObjectHideFlags: 0
@@ -3489,9 +3516,12 @@ MonoBehaviour:
   isEndNode: 0
   walkPointOffset: 0.5
   adjacentCubes:
-  - {fileID: 494615494}
-  - {fileID: 1113626973}
-  localAxes: []
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!43 &959815339
 Mesh:
   m_ObjectHideFlags: 0
@@ -3739,7 +3769,7 @@ Camera:
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
-  m_BackGroundColor: {r: 1, g: 1, b: 1, a: 0}
+  m_BackGroundColor: {r: 0.48504806, g: 0.8765832, b: 0.9433962, a: 0}
   m_projectionMatrixMode: 1
   m_GateFitMode: 2
   m_FOVAxisMode: 0
@@ -3789,7 +3819,7 @@ Transform:
   m_GameObject: {fileID: 961739749}
   serializedVersion: 2
   m_LocalRotation: {x: 0.2816579, y: -0.3644661, z: 0.11666652, w: 0.879899}
-  m_LocalPosition: {x: 0, y: 0, z: 15.7}
+  m_LocalPosition: {x: 0, y: -3, z: 7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4419,9 +4449,12 @@ MonoBehaviour:
   isEndNode: 0
   walkPointOffset: 0.5
   adjacentCubes:
-  - {fileID: 683928773}
-  - {fileID: 201190863}
-  localAxes: []
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!1 &1113626967
 GameObject:
   m_ObjectHideFlags: 0
@@ -4551,9 +4584,12 @@ MonoBehaviour:
   isEndNode: 0
   walkPointOffset: 0.5
   adjacentCubes:
-  - {fileID: 201190863}
-  - {fileID: 757927833}
-  localAxes: []
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!43 &1123266067
 Mesh:
   m_ObjectHideFlags: 0
@@ -4745,7 +4781,7 @@ Transform:
   m_GameObject: {fileID: 1151473059}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 2}
+  m_LocalPosition: {x: 5, y: 0, z: 2}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -4912,9 +4948,12 @@ MonoBehaviour:
   isEndNode: 0
   walkPointOffset: 0.5
   adjacentCubes:
-  - {fileID: 1797392268}
-  - {fileID: 1837500334}
-  localAxes: []
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!43 &1314011896
 Mesh:
   m_ObjectHideFlags: 0
@@ -5426,7 +5465,7 @@ Transform:
   m_GameObject: {fileID: 1479635581}
   serializedVersion: 2
   m_LocalRotation: {x: 0.2816579, y: -0.3644661, z: 0.11666652, w: 0.879899}
-  m_LocalPosition: {x: 0, y: 0, z: 15.7}
+  m_LocalPosition: {x: 0, y: -3, z: 7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5725,8 +5764,13 @@ MonoBehaviour:
   isStartNode: 0
   isEndNode: 0
   walkPointOffset: 0.5
-  adjacentCubes: []
-  localAxes: []
+  adjacentCubes:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!1 &1738129280
 GameObject:
   m_ObjectHideFlags: 0
@@ -5752,8 +5796,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1738129280}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.5, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 8, y: 0.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -5775,12 +5819,21 @@ MonoBehaviour:
   shortestPath: []
   dist: 0
   visited: []
-  targetCube: {fileID: 0}
-  targetWalkpoint: {x: 0, y: 0, z: 0}
-  currentCube: {fileID: 0}
-  currentAxis: {x: 0, y: 0, z: 0}
-  currentWalkpoint: {x: 0, y: 0, z: 0}
-  moveSpeed: 0.5
+  detectedCube:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  detectedWalkpoint:
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  - {x: 0, y: 0, z: 0}
+  moveSpeed: 2
   isMoving: 0
 --- !u!1 &1797392263
 GameObject:
@@ -5911,8 +5964,12 @@ MonoBehaviour:
   isEndNode: 0
   walkPointOffset: 0.5
   adjacentCubes:
-  - {fileID: 1237289188}
-  localAxes: []
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!1 &1837500329
 GameObject:
   m_ObjectHideFlags: 0
@@ -6042,9 +6099,12 @@ MonoBehaviour:
   isEndNode: 0
   walkPointOffset: 0.5
   adjacentCubes:
-  - {fileID: 1237289188}
-  - {fileID: 731978729}
-  localAxes: []
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!1 &1933678589
 GameObject:
   m_ObjectHideFlags: 0
@@ -6173,8 +6233,13 @@ MonoBehaviour:
   isStartNode: 0
   isEndNode: 0
   walkPointOffset: 0.5
-  adjacentCubes: []
-  localAxes: []
+  adjacentCubes:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!1 &1934228125
 GameObject:
   m_ObjectHideFlags: 0
@@ -6304,9 +6369,12 @@ MonoBehaviour:
   isEndNode: 0
   walkPointOffset: 0.5
   adjacentCubes:
-  - {fileID: 2021660306}
-  - {fileID: 508601518}
-  localAxes: []
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!43 &1954607884
 Mesh:
   m_ObjectHideFlags: 0
@@ -6601,9 +6669,12 @@ MonoBehaviour:
   isEndNode: 0
   walkPointOffset: 0.5
   adjacentCubes:
-  - {fileID: 514732011}
-  - {fileID: 1934228130}
-  localAxes: []
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!1 &2039310202
 GameObject:
   m_ObjectHideFlags: 0
@@ -6733,9 +6804,12 @@ MonoBehaviour:
   isEndNode: 0
   walkPointOffset: 0.5
   adjacentCubes:
-  - {fileID: 683928773}
-  - {fileID: 731978729}
-  localAxes: []
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!1 &2078870348
 GameObject:
   m_ObjectHideFlags: 0
@@ -6862,10 +6936,15 @@ MonoBehaviour:
   isFixedStart: 0
   isFixedEnd: 0
   isStartNode: 0
-  isEndNode: 1
+  isEndNode: 0
   walkPointOffset: 0.5
-  adjacentCubes: []
-  localAxes: []
+  adjacentCubes:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!1 &2104406064
 GameObject:
   m_ObjectHideFlags: 0
