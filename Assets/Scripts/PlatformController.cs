@@ -1,4 +1,5 @@
 using UnityEngine;
+using DG.Tweening;
 
 public class PlatformController : MonoBehaviour
 {
@@ -27,28 +28,29 @@ public class PlatformController : MonoBehaviour
 
     public void RotateY() {
         if (currentPlatform == null) return;
-        if (Input.GetKeyDown(KeyCode.W)) {
-            currentPlatform.transform.Rotate(0, 90, 0, Space.World);
+
+        
+        if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.D))
+        {
+            int multiplier = Input.GetKey(KeyCode.A) ? 1 : -1;
+            // currentPlatform.transform.Rotate(0, 90, 0, Space.World);
+            currentPlatform.DOComplete();
+            currentPlatform.transform.DORotate(new Vector3(0, 90 * multiplier, 0), .3f, RotateMode.WorldAxisAdd).SetEase(Ease.InExpo);
             playerController.Clear();
         }
-        else if (Input.GetKeyDown(KeyCode.S)) {
-            currentPlatform.transform.Rotate(0, -90, 0, Space.World);
-            playerController.Clear();
-        }
+        
         EdgeManager.ReadJson();
     }
 
     public void RotateZ()
     {
         if (currentPlatform == null) return;
-        if (Input.GetKeyDown(KeyCode.A))
+
+        if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.S))
         {
-            currentPlatform.transform.Rotate(0, 0, 90, Space.World);
-            playerController.Clear();
-        }
-        else if (Input.GetKeyDown(KeyCode.D))
-        {
-            currentPlatform.transform.Rotate(0, 0, -90, Space.World);
+            int multiplier = Input.GetKey(KeyCode.W) ? 1 : -1;
+            currentPlatform.DOComplete();
+            currentPlatform.transform.DORotate(new Vector3(0, 0, 90 * multiplier), .3f, RotateMode.WorldAxisAdd).SetEase(Ease.InExpo);
             playerController.Clear();
         }
         EdgeManager.ReadJson();
