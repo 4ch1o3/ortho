@@ -2,6 +2,15 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
+
+[System.Serializable]
+public class PlatformFromJson
+{
+    public int platformId;
+    public int type;
+    public List<WalkableModel> cubes;
+}
+
 [System.Serializable]
 public class WalkableModel
 {
@@ -12,7 +21,7 @@ public class WalkableModel
 [System.Serializable]
 public class AdjacentInfo
 {
-    public int angle;
+    public int platformAngle;
     public List<TargetInfo> targets;
 }
 
@@ -25,20 +34,26 @@ public class TargetInfo
 
 public class EdgeManager : MonoBehaviour
 {
+    public static PlatformFromJson json;
     void Start()
     {
         ReadJson();
     }
     public static void ReadJson() {
         var loadedJson = Resources.Load<TextAsset>("test");
-        WalkableModel json = JsonUtility.FromJson<WalkableModel>(loadedJson.text);
+        json = JsonUtility.FromJson<PlatformFromJson>(loadedJson.text);
 
-        Debug.Log($"Name: {json.name}");
-        foreach (var adjacent in json.adjacents) {
-            Debug.Log($"Angle: {adjacent.angle}");
-            foreach (var target in adjacent.targets) {
-                Debug.Log($"→ axis: {target.axis}, walkable: {target.walkable}");
-            }
-        }
+        // Debug.Log($"platform id: {json.platformId}");
+        // Debug.Log($"type: {json.type}");
+        // foreach (var cube in json.cubes) {
+            // Debug.Log($"Cube: {cube.name}");
+            // foreach (var adjacent in cube.adjacents) {
+                // Debug.Log($"Angle: {adjacent.platformAngle}");
+                // foreach (var target in adjacent.targets) {
+                    // Debug.Log($"axis: {target.axis}, walkable: {target.walkable}");
+                // }
+            // }
+        // }
+
     }
 }

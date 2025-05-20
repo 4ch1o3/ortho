@@ -1,24 +1,30 @@
 {
-  "name": "P_Z2",
-  "adjacents": [
+  "platformId": 0,
+  "type": 0,
+  "cubes": [
     {
-      "platformAngle": 0,
-      "targets": [
-        { "axis": 4, "walkable": "P_Y1" },
-        { "axis": 5, "walkable": "P_Z1" }
+      "name": "P_Z2",
+      "adjacents": [
+        {
+          "platformAngle": 0,
+          "targets": [
+            { "axis": 4, "walkable": "P_Y1" },
+            { "axis": 5, "walkable": "P_Z1" }
+          ]
+        },
+        {
+          "platformAngle": 90,
+          "targets": []
+        },
+        {
+          "platformAngle": 180,
+          "targets": []
+        },
+        {
+          "platformAngle": 270,
+          "targets": []
+        }
       ]
-    },
-    {
-      "platformAngle": 90,
-      "targets": []
-    },
-    {
-      "platformAngle": 180,
-      "targets": []
-    },
-    {
-      "platformAngle": 270,
-      "targets": []
     }
   ]
 }

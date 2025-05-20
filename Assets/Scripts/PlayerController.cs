@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System.Collections;
+using TMPro;
 
 public class PlayerController : MonoBehaviour
 {
@@ -22,8 +23,8 @@ public class PlayerController : MonoBehaviour
     public static Vector3 currentWalkpoint;
     // List<Vector3> axes = new List<Vector3>();
 
-    Walkable[] detectedCube = new Walkable[6]; // default ??
-    Vector3[] detectedAxis = new Vector3[6];
+    public Walkable[] detectedCube = new Walkable[6]; // default ??
+    public Vector3[] detectedAxis = new Vector3[6];
     Vector3[] detectedWalkpoint = new Vector3[6];
     Walkable prevCube;
     Vector3 prevPlayerDirection;
@@ -32,6 +33,8 @@ public class PlayerController : MonoBehaviour
     public bool isMoving = false;
 
     public Vector3[] axes;
+
+    public TMP_Text text;
 
     public void SetAxes()
     {
@@ -48,6 +51,7 @@ public class PlayerController : MonoBehaviour
 
     void Awake()
     {
+        text = GameObject.Find("AngleUI").GetComponent<TMP_Text>();
         SetAxes(); // set player local axis system
         Vector3 initialPosition = transform.position;
         Clear();
@@ -62,13 +66,13 @@ public class PlayerController : MonoBehaviour
     void InitCurrent()
     {
         Detect(); // initial detection
-        Debug.Log($"{gameObject}:\ndetectedCube: [{detectedCube[0]},{detectedCube[1]},{detectedCube[2]},{detectedCube[3]},{detectedCube[4]},{detectedCube[5]}\ndetectedAxis: [{detectedAxis[0]}, {detectedAxis[1]}, {detectedAxis[2]}, {detectedAxis[3]}, {detectedAxis[4]}, {detectedAxis[5]}]\ndetectedPoints: [{detectedWalkpoint[0]}, {detectedWalkpoint[1]}, {detectedWalkpoint[2]}, {detectedWalkpoint[3]}, {detectedWalkpoint[4]}, {detectedWalkpoint[5]}, ]");
+        // Debug.Log($"{gameObject}:\ndetectedCube: [{detectedCube[0]},{detectedCube[1]},{detectedCube[2]},{detectedCube[3]},{detectedCube[4]},{detectedCube[5]}\ndetectedAxis: [{detectedAxis[0]}, {detectedAxis[1]}, {detectedAxis[2]}, {detectedAxis[3]}, {detectedAxis[4]}, {detectedAxis[5]}]\ndetectedPoints: [{detectedWalkpoint[0]}, {detectedWalkpoint[1]}, {detectedWalkpoint[2]}, {detectedWalkpoint[3]}, {detectedWalkpoint[4]}, {detectedWalkpoint[5]}, ]");
         SetCurrent(Vector3.zero); // init with default
     }
 
     void Update()
     {
-        Debug.Log($"y: {axes[2]}");
+        // Debug.Log($"y: {axes[2]}");
         Detect();
         SetCurrent(Vector3.zero);
 
@@ -106,25 +110,27 @@ public class PlayerController : MonoBehaviour
                     if (currentCube != null && targetCube != null && targetAxis != null)
                     {
                         Bfs(currentCube, targetCube, targetAxis);
+                        AlignPlayer(targetAxis);
                         StartCoroutine(MovePlayer());
                     }
                     else
                     {
-                        Debug.Log($"null object before bfs: {currentCube ?? currentCube}, {targetCube ?? targetCube}, {targetAxis}");
+                        // Debug.Log($"null object before bfs: {currentCube ?? currentCube}, {targetCube ?? targetCube}, {targetAxis}");
                     }
 
                 }
-                Debug.Log($"hit: {mouseHit.transform.name}");
+                // Debug.Log($"hit: {mouseHit.transform.name}");
             }
         }
+        // text.text = "Current Up: " + transform.up + "\nCurrent Cube: " + currentCube + "\nCurrent Axis: " + currentAxis + "\nTarget Axis" + targetAxis;
     }
 
     void SetCurrent(Vector3 targetAxis)
     {
-        Debug.Log("called set current");
+        // Debug.Log("called set current");
         if (targetAxis == Vector3.zero)
         {
-            Debug.Log("default");
+            // Debug.Log("default");
             // use detections on -Y direction
             currentCube = detectedCube[3];
             currentAxis = detectedAxis[3];
@@ -132,26 +138,24 @@ public class PlayerController : MonoBehaviour
         }
         else
         {
-            Debug.Log("target not default");
+            // Debug.Log("target not default");
 
             for (int i = 0; i < 6; i++)
             {
-                if (detectedCube[i] == null) continue;
-                if (detectedCube[i].GetWalkPoint(targetAxis) == Vector3.zero) continue;
+                if (detectedCube[i] == null) break;
+                if (detectedCube[i].GetWalkPoint(targetAxis) == Vector3.zero) break;
 
                 currentCube = detectedCube[i];
-                AlignPlayer(targetAxis);
                 currentAxis = detectedAxis[i];
                 currentWalkpoint = detectedWalkpoint[i];
-
+                // AlignPlayer(targetAxis);
             }
         }
-
     }
 
     public void AlignPlayer(Vector3 targetAxis)
     {
-        Debug.Log("align called");
+        // Debug.Log("align called");
         // align axis
         transform.rotation = Quaternion.FromToRotation(currentAxis, targetAxis);
     }
@@ -168,7 +172,7 @@ public class PlayerController : MonoBehaviour
     // TODO: fix
     public void Detect()
     {
-        Debug.Log("Detect called");
+        // Debug.Log("Detect called");
         SetAxes();
         // detect cube first by raycast
         int idx = 0; // 0 to 5
@@ -190,7 +194,8 @@ public class PlayerController : MonoBehaviour
             else
             { // hit
                 Walkable hitCube = playerHit.transform.GetComponent<Walkable>();
-                if (hitCube == null) Debug.Log("hit cube is null");
+                if (hitCube == null)
+                    Debug.Log("hit cube is null");
 
                 // add detection, use index by player local axis
                 detectedCube[idx] = hitCube; // add cube
@@ -248,7 +253,7 @@ public class PlayerController : MonoBehaviour
 
             foreach (Walkable adj in node.adjacentCubes)
             {
-                Debug.Log($"current node: {node}, adj: {adj}");
+                // Debug.Log($"current node: {node}, adj: {adj}");
                 if (adj == null) continue;
                 Vector3 adjPoint = adj.GetWalkPoint(axis);
 
@@ -263,7 +268,7 @@ public class PlayerController : MonoBehaviour
                 }
                 else
                 {
-                    Debug.Log("no walkpoint");
+                    // Debug.Log("no walkpoint");
                     // UnityEditor.EditorApplication.isPlaying = false;
                 }
             }

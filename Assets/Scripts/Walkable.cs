@@ -127,7 +127,7 @@ public class Walkable : MonoBehaviour
         if Vector3(0, 0, 0) returns, there is no available walkpoint.
     */
     public Vector3 GetWalkPoint(Vector3 worldAxis) {
-        Debug.Log("GetWalkpoint called");
+        // // Debug.Log("GetWalkpoint called");
         Vector3 localAxis = transform.InverseTransformDirection(worldAxis);
         // Debug.Log($"passed world axis: {worldAxis}, converted to: {localAxis}");
         int idx = GameManager.GetAxisIndex(localAxis);
