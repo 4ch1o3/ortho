@@ -7315,7 +7315,7 @@ MonoBehaviour:
   moveSpeed: 2
   isMoving: 0
   axes: []
-  text: {fileID: 0}
+  text: {fileID: 248742948}
 --- !u!1 &1797392263
 GameObject:
   m_ObjectHideFlags: 0

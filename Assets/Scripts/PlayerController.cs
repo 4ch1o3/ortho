@@ -82,7 +82,7 @@ public class PlayerController : MonoBehaviour
         }
         else
         {
-            transform.parent = detectedCube[3].transform;
+            transform.parent = null;
         }
 
         if (Input.GetMouseButtonDown(0) && !isMoving)
@@ -107,15 +107,18 @@ public class PlayerController : MonoBehaviour
                     SetCurrent(targetAxis);
 
                     // TODO: currentCube should be determined
-                    if (currentCube != null && targetCube != null && targetAxis != null)
-                    {
-                        Bfs(currentCube, targetCube, targetAxis);
-                        AlignPlayer(targetAxis);
-                        StartCoroutine(MovePlayer());
-                    }
-                    else
-                    {
-                        // Debug.Log($"null object before bfs: {currentCube ?? currentCube}, {targetCube ?? targetCube}, {targetAxis}");
+                    if (currentCube != null && targetCube != null && targetAxis != null) {
+                    bool pathFound = Bfs(currentCube, targetCube, targetAxis);
+                    if (pathFound)
+                        {
+                            AlignPlayer(targetAxis);
+                            StartCoroutine(MovePlayer());
+                        }
+                        else
+                        {
+                            // Debug.Log($"null object before bfs: {currentCube ?? currentCube}, {targetCube ?? targetCube}, {targetAxis}");
+                            Debug.Log("path finding failed");
+                        }
                     }
 
                 }
@@ -138,17 +141,23 @@ public class PlayerController : MonoBehaviour
         }
         else
         {
-            // Debug.Log("target not default");
+            bool found = false;
 
             for (int i = 0; i < 6; i++)
             {
-                if (detectedCube[i] == null) break;
-                if (detectedCube[i].GetWalkPoint(targetAxis) == Vector3.zero) break;
+                if (detectedCube[i] == null) continue;
+                if (detectedCube[i].GetWalkPoint(targetAxis) == Vector3.zero) continue;
 
                 currentCube = detectedCube[i];
                 currentAxis = detectedAxis[i];
                 currentWalkpoint = detectedWalkpoint[i];
+                found = true;
+                break;
                 // AlignPlayer(targetAxis);
+            }
+
+            if (!found) {
+                Debug.Log("invalid walkpoint ");
             }
         }
     }
@@ -156,7 +165,9 @@ public class PlayerController : MonoBehaviour
     public void AlignPlayer(Vector3 targetAxis)
     {
         // Debug.Log("align called");
+        if (currentAxis == targetAxis) Debug.Log("same axis as target");
         // align axis
+        Debug.Log($"currentaxis: {currentAxis}, targetaxis: {targetAxis}");
         transform.rotation = Quaternion.FromToRotation(currentAxis, targetAxis);
     }
 
@@ -213,20 +224,22 @@ public class PlayerController : MonoBehaviour
         Pathfinding with BFS
         Using world axis (converted when getwalkpoint)
     */
-    int Bfs(Walkable startCube, Walkable targetCube, Vector3 axis)
+    bool Bfs(Walkable startCube, Walkable targetCube, Vector3 axis)
     {
         Debug.Log($"bfs called: given axis is {axis}");
+        dist = 0;
         axis = GameManager.SnapAxis(axis);
 
         Vector3 targetPoint = targetCube.GetWalkPoint(axis);
+        
         Vector3 startPoint = startCube.GetWalkPoint(axis);
+
         currentWalkpoint = currentCube.GetWalkPoint(targetAxis);
-        dist = 0;
 
         if (targetPoint == Vector3.zero || startPoint == Vector3.zero || startPoint != currentWalkpoint)
         {
-            // Debug.Log($"targetPoint: {targetPoint}\nstartpoint: {startPoint}\ncurrentWalkpoint: {currentWalkpoint}");
-            return dist;
+            Debug.Log($"targetPoint: {targetPoint}\nstartpoint: {startPoint}\ncurrentWalkpoint: {currentWalkpoint}");
+            return false;
         }
         // DEBUG PRINT
 
@@ -248,7 +261,7 @@ public class PlayerController : MonoBehaviour
             {
                 // Debug.Log($"arrived at target {targetCube}, {targetPoint}. Stopping search");
                 Backtrace();
-                return dist;
+                return true;
             }
 
             foreach (Walkable adj in node.adjacentCubes)
@@ -273,9 +286,9 @@ public class PlayerController : MonoBehaviour
                 }
             }
         }
-        prevPlayerDirection = axis;
+        // prevPlayerDirection = axis;
         // default
-        return dist;
+        return false;
     }
 
     void Backtrace()
