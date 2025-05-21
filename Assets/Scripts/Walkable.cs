@@ -198,35 +198,70 @@ public class Walkable : MonoBehaviour
     {
         // Draw Walk Point Gizmo
         // should use world axis
-        foreach (Vector3 ax in localAxes) {
-            if (ax == transform.right || ax == -transform.right) Gizmos.color = new Color32(255, 86, 74, 255); 
+        foreach (Vector3 ax in localAxes)
+        {
+            if (ax == transform.right || ax == -transform.right) Gizmos.color = new Color32(255, 86, 74, 255);
             else if (ax == transform.up || ax == -transform.up) Gizmos.color = new Color32(109, 189, 57, 255);
             else if (ax == transform.forward || ax == -transform.forward) Gizmos.color = new Color32(67, 152, 217, 255);
 
             int idx = GameManager.GetAxisIndex(ax);
-            if (idx < 0) {Debug.LogWarning("idx< 0"); return;};
+            if (idx < 0) { Debug.LogWarning("idx< 0"); return; }
+            ;
 
-            if (walkPoints[idx] != Vector3.zero) {
+            if (walkPoints[idx] != Vector3.zero)
+            {
                 Gizmos.DrawSphere(walkPoints[idx], .1f);
             }
-            if (PlayerController.currentWalkpoint != Vector3.zero) {
+            if (PlayerController.currentWalkpoint != Vector3.zero)
+            {
                 Gizmos.color = Color.white;
                 Gizmos.DrawSphere(PlayerController.currentWalkpoint, .2f);
             }
-            
+
 
 
             // Draw Edge Gizmo between two adjacent walkpoints
-            foreach (Walkable neighbor in adjacentCubes) {
+            foreach (Walkable neighbor in adjacentCubes)
+            {
                 (Vector3 start, Vector3 end) edge;
 
-                try {
-                    ConnectWalkPoints(neighbor, ax, out edge); 
+                try
+                {
+                    ConnectWalkPoints(neighbor, ax, out edge);
                     Gizmos.DrawLine(edge.start, edge.end);
-                } catch (NullReferenceException) {
-                    
+                }
+                catch (NullReferenceException)
+                {
+
                 }
             }
-        } 
+        }
+
+        if (PlayerController.currentCube != null)
+        {
+            Gizmos.color = new Color(0, 1, 0, 0.1f);
+            Gizmos.DrawCube(PlayerController.currentCube.transform.position, Vector3.one);
+        }
+
+        // for (int i = 0; i < 6; i++) {
+        //     var detected = PlayerController.detectedCube[i];
+
+        //     if (detected != null && detected != PlayerController.currentCube)
+        //     {
+        //         Gizmos.color = new Color(1, 0.7f, 0, 0.1f);
+        //         Gizmos.DrawCube(detected.transform.position, Vector3.one);
+
+        //         Gizmos.color = Color.red;
+        //         Gizmos.DrawLine(detected.transform.position, detected.transform.position + PlayerController.detectedAxis[i]);
+        //     }
+
+        // }
+
+        if (PlayerController.targetCube != null)
+        {
+            Gizmos.color = new Color(0.8f, 0.7f, 1f, 0.1f);
+            Gizmos.DrawCube(PlayerController.targetCube.transform.position, Vector3.one);
+        }
+        
     }
 }

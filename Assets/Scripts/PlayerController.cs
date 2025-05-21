@@ -16,8 +16,10 @@ public class PlayerController : MonoBehaviour
     // Transform targetTransform;
     public static Walkable targetCube;
     Vector3 targetWalkpoint;
-    Walkable currentCube;
-    Vector3 currentAxis;
+    public static Walkable currentCube;
+    public Vector3 currentAxis;
+
+    Vector3 prevAxis;
 
     [SerializeField]
     public static Vector3 currentWalkpoint;
@@ -44,10 +46,6 @@ public class PlayerController : MonoBehaviour
             transform.forward, -transform.forward
         };
     }
-    void SetPlayerOffset()
-    {
-
-    }
 
     void Awake()
     {
@@ -72,7 +70,8 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        // Debug.Log($"y: {axes[2]}");
+        if (GameManager.isPlatformRotating || GameManager.isPlayerMoving) return;
+
         Detect();
         SetCurrent(Vector3.zero);
 
@@ -99,25 +98,27 @@ public class PlayerController : MonoBehaviour
 
                     // world space axis
                     targetAxis = GameManager.SnapAxis(mouseHit.normal);
+                    Debug.Log($"targetAxis: {targetAxis}");
 
+                    SetCurrent(targetAxis);
                     // GetWalkPoint does convert
                     targetWalkpoint = targetCube.GetWalkPoint(targetAxis);
 
                     // TODO: fix
-                    SetCurrent(targetAxis);
 
-                    // TODO: currentCube should be determined
-                    if (currentCube != null && targetCube != null && targetAxis != null) {
-                    bool pathFound = Bfs(currentCube, targetCube, targetAxis);
-                    if (pathFound)
+                    if (currentCube != null && targetCube != null && targetAxis != Vector3.zero) {
+                        
+                        bool pathFound = Bfs(currentCube, targetCube, currentAxis);
+                        if (pathFound)
                         {
-                            AlignPlayer(targetAxis);
+                            // AlignPlayer(targetAxis);
                             StartCoroutine(MovePlayer());
                         }
                         else
                         {
                             // Debug.Log($"null object before bfs: {currentCube ?? currentCube}, {targetCube ?? targetCube}, {targetAxis}");
                             Debug.Log("path finding failed");
+                            Clear();
                         }
                     }
 
@@ -125,7 +126,9 @@ public class PlayerController : MonoBehaviour
                 // Debug.Log($"hit: {mouseHit.transform.name}");
             }
         }
-        // text.text = "Current Up: " + transform.up + "\nCurrent Cube: " + currentCube + "\nCurrent Axis: " + currentAxis + "\nTarget Axis" + targetAxis;
+
+        // update Debuging UI text
+        text.text = "Current Up: " + transform.up + "\nCurrent Cube: " + currentCube + "\nCurrent Axis: " + currentAxis + "\nTarget Axis" + targetAxis;
     }
 
     void SetCurrent(Vector3 targetAxis)
@@ -141,34 +144,62 @@ public class PlayerController : MonoBehaviour
         }
         else
         {
-            bool found = false;
-
             for (int i = 0; i < 6; i++)
             {
-                if (detectedCube[i] == null) continue;
-                if (detectedCube[i].GetWalkPoint(targetAxis) == Vector3.zero) continue;
 
+                if (detectedAxis[i] == Vector3.zero)
+                {
+                    Debug.Log($"[{i}] {detectedAxis[i]} | case 1: empty axis");
+                    continue;
+                }
+                if (detectedAxis[i] != targetAxis)
+                {
+                    Debug.Log($"[{i}] {detectedAxis[i]} | case 2: not target axis");
+                    continue;
+                }
+
+                // cancel if targetaxis is on currentCube, but not currentAxis
+                if (detectedCube[i] == currentCube)
+                {
+                    Debug.Log($"[{i}] {detectedAxis[i]} | case 3: current cube");
+                    continue;
+                }
+                
                 currentCube = detectedCube[i];
-                currentAxis = detectedAxis[i];
+                // use axis as default axis, because bfs use targetaxis
+                // currentAxis = targetAxis;
+                Debug.Log($"current Axis: {currentAxis}");
                 currentWalkpoint = detectedWalkpoint[i];
-                found = true;
-                break;
-                // AlignPlayer(targetAxis);
-            }
 
-            if (!found) {
-                Debug.Log("invalid walkpoint ");
+                transform.position = currentWalkpoint;
+
+                // targetAxis is not influenced by platform rotation
+                AlignPlayer(targetAxis);
+                return;
             }
         }
     }
 
     public void AlignPlayer(Vector3 targetAxis)
     {
-        // Debug.Log("align called");
-        if (currentAxis == targetAxis) Debug.Log("same axis as target");
+        if (currentAxis == Vector3.zero)
+        {
+            Debug.Log("invalid currentAxis");
+            SetCurrent(Vector3.zero);
+            return;
+        }
+
+        Debug.Log($"align called, prevAxis: {currentAxis}");
+        if (currentAxis == targetAxis)
+        {
+            Debug.Log("same axis as target");
+            // no need to rotate
+            return;
+        }
         // align axis
-        Debug.Log($"currentaxis: {currentAxis}, targetaxis: {targetAxis}");
-        transform.rotation = Quaternion.FromToRotation(currentAxis, targetAxis);
+        transform.rotation *= Quaternion.FromToRotation(transform.up, targetAxis);
+
+        currentAxis = targetAxis;
     }
 
 
@@ -205,8 +236,8 @@ public class PlayerController : MonoBehaviour
             else
             { // hit
                 Walkable hitCube = playerHit.transform.GetComponent<Walkable>();
-                if (hitCube == null)
-                    Debug.Log("hit cube is null");
+                // if (hitCube == null)
+                //     Debug.Log("hit cube is null");
 
                 // add detection, use index by player local axis
                 detectedCube[idx] = hitCube; // add cube
@@ -238,7 +269,7 @@ public class PlayerController : MonoBehaviour
 
         if (targetPoint == Vector3.zero || startPoint == Vector3.zero || startPoint != currentWalkpoint)
         {
-            Debug.Log($"targetPoint: {targetPoint}\nstartpoint: {startPoint}\ncurrentWalkpoint: {currentWalkpoint}");
+            // Debug.Log($"targetPoint: {targetPoint}\nstartpoint: {startPoint}\ncurrentWalkpoint: {currentWalkpoint}");
             return false;
         }
         // DEBUG PRINT
@@ -248,12 +279,14 @@ public class PlayerController : MonoBehaviour
         Queue<(Walkable, Vector3, int)> q = new Queue<(Walkable, Vector3, int)>(); // position, axis, distance
 
         q.Enqueue((startCube, axis, 0));
+
         visited.Add(startCube);
 
         while (q.Count != 0)
         {
             Walkable node;
             (node, axis, dist) = q.Dequeue();
+            Debug.Log($"{node}, {axis}, {dist}");
 
             Vector3 point = node.GetWalkPoint(axis);
 
@@ -266,7 +299,6 @@ public class PlayerController : MonoBehaviour
 
             foreach (Walkable adj in node.adjacentCubes)
             {
-                // Debug.Log($"current node: {node}, adj: {adj}");
                 if (adj == null) continue;
                 Vector3 adjPoint = adj.GetWalkPoint(axis);
 
@@ -281,12 +313,11 @@ public class PlayerController : MonoBehaviour
                 }
                 else
                 {
-                    // Debug.Log("no walkpoint");
                     // UnityEditor.EditorApplication.isPlaying = false;
                 }
             }
         }
-        // prevPlayerDirection = axis;
+
         // default
         return false;
     }
@@ -303,11 +334,6 @@ public class PlayerController : MonoBehaviour
 
         shortestPath.Add(current);
         shortestPath.Reverse();
-
-        foreach (Vector3 point in shortestPath)
-        {
-            // Debug.Log(point);
-        }
     }
 
     IEnumerator MovePlayer()
@@ -329,10 +355,12 @@ public class PlayerController : MonoBehaviour
 
     public void Clear()
     {
+        Debug.Log("clearing...");
         visited.Clear();
         predecessor.Clear();
         shortestPath.Clear();
         targetWalkpoint = Vector3.zero;
+        targetCube = null;
 
         // currentCube = null;
         for (int i = 0; i < 6; i++)

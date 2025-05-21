@@ -7,7 +7,8 @@ public class GameManager : MonoBehaviour
     // public List<WalkableModel> edges = new List<WalkableModel>();
     public List<Walkable> cubes = new List<Walkable>();
 
-    private List<Walkable> path = new List<Walkable>();
+    public static bool isPlatformRotating = false;
+    public static bool isPlayerMoving = false;
 
     // singleton gamemanager
     void Awake()
@@ -20,7 +21,9 @@ public class GameManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
+
     public static int GetAxisIndex(Vector3 axis) {
+        axis = SnapAxis(axis);
         if (axis == Vector3.right) { // +X
             return 0;
         }
@@ -44,7 +47,7 @@ public class GameManager : MonoBehaviour
         }
     }
     /*
-        Return the closest world axis
+        Return the closest world axis by inner product
     */
     public static Vector3 SnapAxis(Vector3 rawVec) {
         Vector3[] standards = new Vector3[]
@@ -68,6 +71,4 @@ public class GameManager : MonoBehaviour
         }
         return bestFit;
     }
-
-
 }
