@@ -3,26 +3,62 @@
   "type": 0,
   "cubes": [
     {
-      "name": "P_Z2",
+      "name": "P_Y1 (3)",
       "adjacents": [
         {
-          "platformAngle": 0,
+          "platformAngle": [{ "x": 0 }, { "y": 0 }, { "z": 0 }],
           "targets": [
-            { "axis": 4, "walkable": "P_Y1" },
-            { "axis": 5, "walkable": "P_Z1" }
+            { "axis": 5, "walkable": "P_Z4 (1)" },
+            { "axis": 6, "walkable": "P_Z3" }
           ]
         },
         {
-          "platformAngle": 90,
-          "targets": []
+          "platformAngle": [{ "x": -90 }, { "y": 0 }, { "z": 90 }],
+          "targets": [
+            { "axis": 5, "walkable": "P_Z4 (1)" },
+            { "axis": 6, "walkable": "P_Z3" }
+          ]
         },
         {
-          "platformAngle": 180,
-          "targets": []
+          "platformAngle": [{ "x": 0 }, { "y": 180 }, { "z": -90 }],
+          "targets": [
+            { "axis": 5, "walkable": "P_Z4 (1)" },
+            { "axis": 6, "walkable": "P_Z3" }
+          ]
         },
         {
-          "platformAngle": 270,
-          "targets": []
+          "platformAngle": [{ "x": 0 }, { "y": -90 }, { "z": 90 }],
+          "targets": [
+            { "axis": 5, "walkable": "P_Z4 (1)" },
+            { "axis": 6, "walkable": "P_Z3" }
+          ]
+        },
+        {
+          "platformAngle": [{ "x": 0 }, { "y": 90 }, { "z": -180 }],
+          "targets": [
+            { "axis": 5, "walkable": "P_Z4 (1)" },
+            { "axis": 6, "walkable": "P_Z3" }
+          ]
+        },
+        {
+          "platformAngle": [{ "x": -90 }, { "y": 0 }, { "z": -180 }],
+          "targets": [
+            { "axis": 5, "walkable": "P_Z4 (1)" },
+            { "axis": 6, "walkable": "P_Z3" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "P_Z3",
+      "adjacents": [
+        {
+          "platformAngle": [{ "x": 0 }, { "y": 0 }, { "z": 0 }],
+          "targets": [{ "axis": 4, "walkable": "P_Y1 (3)" }]
+        },
+        {
+          "platformAngle": [{ "x": -90 }, { "y": 0 }, { "z": 90 }],
+          "targets": [{ "axis": 4, "walkable": "P_Y1 (3)" }]
         }
       ]
     }

@@ -1,0 +1,96 @@
+using System.Collections.Generic;
+using Mono.Cecil;
+using UnityEngine;
+
+public class Pathfinder : MonoBehaviour
+{
+    public PlayerController player;
+    public List<Vector3> shortestPath;
+
+    Dictionary<Vector3, Vector3> predecessor = new Dictionary<Vector3, Vector3>();
+    int dist = 0;
+    List<Walkable> visited = new List<Walkable>();
+
+
+    // search path with given axis direction
+    public bool Bfs(Walkable startCube, Walkable targetCube, Vector3 dir)
+    {
+        dist = 0;
+        dir = AxisManager.SnapAxis(dir);
+
+        Vector3 targetPoint = targetCube.GetWalkPoint(dir);
+        Vector3 startPoint = startCube.GetWalkPoint(dir);
+
+        if (targetPoint == Vector3.zero || startPoint == Vector3.zero) 
+        {
+            print($"target: {targetPoint}, start: {startPoint}");
+            return false;
+        }
+
+        // position, axis direction, distance
+        Queue<(Walkable, Vector3, int)> q = new Queue<(Walkable, Vector3, int)>();
+
+        q.Enqueue((startCube, dir, 0));
+
+        visited.Add(startCube);
+
+        while (q.Count != 0)
+        {
+            Walkable node;
+            (node, dir, dist) = q.Dequeue();
+            // print($"({node}, {dir}, {dist})");
+
+            Vector3 point = node.GetWalkPoint(dir); // find walkpoint on the same direction
+
+            // arrive
+            if (point == targetPoint)
+            {
+                print("arrived");
+                Backtrace(targetPoint); // build path from back to front
+                return true;
+            }
+
+            foreach (Walkable adj in node.adjacentCubes)
+            {
+                if (adj == null) continue; // search other adjacent node
+                Vector3 adjPoint = adj.GetWalkPoint(dir);
+
+                if (adjPoint != Vector3.zero) // this node HAS point on the required direction
+                {
+                    if (!visited.Contains(adj))
+                    {
+                        q.Enqueue((adj, dir, dist + 1));
+                        visited.Add(adj);
+                        predecessor.TryAdd(adjPoint, point);
+
+                    }
+                }
+            }
+        }
+        // didn't find avaliable route
+        return false;
+    }
+
+    void Backtrace(Vector3 targetPoint)
+    {
+        Vector3 current = targetPoint;
+
+        while (predecessor.ContainsKey(current))
+        {
+            shortestPath.Add(current);
+            current = predecessor[current];
+        }
+
+        shortestPath.Add(current);
+        shortestPath.Reverse();
+    }
+
+    public void Clear()
+    {
+        // print("clearing");
+        shortestPath.Clear();
+        dist = 0;
+        visited.Clear();
+        predecessor.Clear();
+    }
+}

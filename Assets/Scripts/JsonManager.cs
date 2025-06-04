@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 
@@ -21,8 +20,9 @@ public class WalkableModel
 [System.Serializable]
 public class AdjacentInfo
 {
-    public int platformAngle;
+    public int[] platformAngle;
     public List<TargetInfo> targets;
+    public Walkable deactivate;
 }
 
 [System.Serializable]
@@ -32,7 +32,7 @@ public class TargetInfo
     public string walkable;
 }
 
-public class EdgeManager : MonoBehaviour
+public class JsonManager : MonoBehaviour
 {
     public static PlatformFromJson json;
     void Start()
@@ -46,14 +46,13 @@ public class EdgeManager : MonoBehaviour
         // Debug.Log($"platform id: {json.platformId}");
         // Debug.Log($"type: {json.type}");
         // foreach (var cube in json.cubes) {
-            // Debug.Log($"Cube: {cube.name}");
-            // foreach (var adjacent in cube.adjacents) {
-                // Debug.Log($"Angle: {adjacent.platformAngle}");
-                // foreach (var target in adjacent.targets) {
-                    // Debug.Log($"axis: {target.axis}, walkable: {target.walkable}");
-                // }
-            // }
+        //     Debug.Log($"Cube: {cube.name}");
+        //     foreach (var adjacent in cube.adjacents) {
+        //         Debug.Log($"Angle: {adjacent.platformAngle[0]}, {adjacent.platformAngle[1]}, {adjacent.platformAngle[2]}");
+        //         foreach (var target in adjacent.targets) {
+        //             Debug.Log($"axis: {target.axis}, walkable: {target.walkable}");
+        //         }
+        //     }
         // }
-
     }
 }
