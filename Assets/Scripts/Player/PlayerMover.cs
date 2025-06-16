@@ -7,19 +7,24 @@ using UnityEngine;
     public float moveSpeed = 2f;
     public PlayerController player;
     Pathfinder pathfinder;
-    CurrentPosManager currentSetter;
+    CurrentSetter currentSetter;
     public Target target;
 
     void Start()
     {
-        target = player.GetComponent<TargetSelector>().target;
         pathfinder = player.GetComponent<Pathfinder>();
-        currentSetter = player.GetComponent<CurrentPosManager>();
+        currentSetter = player.GetComponent<CurrentSetter>();
     }
+
+    void Update()
+    {
+        target = player.GetComponent<TargetSelector>().target;
+    }
+
+    // PROBLEMATIC
     public void FaceToTarget()
-{
-        print("called, rotation");
-        Vector3 prev = PlayerController.instance.currentAxis;
+    {
+        Vector3 prev = transform.TransformDirection(PlayerController.instance.currentAxis);
         Vector3 targetDir = target.axis;
 
         var rotMatrix = Quaternion.FromToRotation(prev, targetDir);
@@ -27,15 +32,16 @@ using UnityEngine;
 
     }
 
-    public IEnumerator MovePlayer(Vector3 currentPoint, List<Vector3> shortestPath)
+    public IEnumerator MovePlayer(Walkpoint currentPoint, List<Walkpoint> shortestPath)
     {
+        Vector3 currentPointPos = currentPoint.worldPosition;
         FaceToTarget();
         player.isMoving = true;
-        foreach (Vector3 point in shortestPath)
+        foreach (Walkpoint point in shortestPath)
         {
-            while (Vector3.Distance(transform.position, point) > 0.01f)
+            while (Vector3.Distance(transform.position, point.worldPosition) > 0.01f)
             {
-                transform.position = Vector3.MoveTowards(transform.position, point, Time.deltaTime * moveSpeed * 10);
+                transform.position = Vector3.MoveTowards(transform.position, point.worldPosition, Time.deltaTime * moveSpeed * 10);
                 player.currentPoint = point;
 
                 yield return null;
@@ -44,6 +50,5 @@ using UnityEngine;
         player.isMoving = false;
         pathfinder.Clear();
         yield return new WaitForEndOfFrame(); 
-        currentSetter.SelectDetection(null);
     }
 }

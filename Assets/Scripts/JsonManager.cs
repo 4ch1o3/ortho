@@ -22,7 +22,7 @@ public class AdjacentInfo
 {
     public int[] platformAngle;
     public List<TargetInfo> targets;
-    public Walkable deactivate;
+    // public Walkable deactivate;
 }
 
 [System.Serializable]

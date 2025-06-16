@@ -1,3 +1,4 @@
+using System;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -37,7 +38,7 @@ public class AxisManager : MonoBehaviour {
         }
     }
 
-    public static Vector3? GetAxisByIndex(int idx)
+    public static Vector3 GetAxisByIndex(int idx)
     {
         switch (idx)
         {
@@ -54,7 +55,7 @@ public class AxisManager : MonoBehaviour {
             case 5:
                 return Axis.negZ;
             default:
-                return null; // zero vector
+                throw new IndexOutOfRangeException(); // zero vector
         }
 
     }

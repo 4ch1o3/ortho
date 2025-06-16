@@ -5,9 +5,9 @@ using UnityEngine;
 public class Pathfinder : MonoBehaviour
 {
     public PlayerController player;
-    public List<Vector3> shortestPath;
+    public List<Walkpoint> shortestPath;
 
-    Dictionary<Vector3, Vector3> predecessor = new Dictionary<Vector3, Vector3>();
+    Dictionary<Walkpoint, Walkpoint> predecessor = new Dictionary<Walkpoint, Walkpoint>();
     int dist = 0;
     List<Walkable> visited = new List<Walkable>();
 
@@ -15,13 +15,14 @@ public class Pathfinder : MonoBehaviour
     // search path with given axis direction
     public bool Bfs(Walkable startCube, Walkable targetCube, Vector3 dir)
     {
+        if (startCube == targetCube) return false;
         dist = 0;
         dir = AxisManager.SnapAxis(dir);
 
-        Vector3 targetPoint = targetCube.GetWalkPoint(dir);
-        Vector3 startPoint = startCube.GetWalkPoint(dir);
+        Walkpoint targetPoint = targetCube.GetPoint(dir);
+        Walkpoint startPoint = startCube.GetPoint(dir);
 
-        if (targetPoint == Vector3.zero || startPoint == Vector3.zero) 
+        if (targetPoint == null || startPoint == null) 
         {
             print($"target: {targetPoint}, start: {startPoint}");
             return false;
@@ -40,7 +41,7 @@ public class Pathfinder : MonoBehaviour
             (node, dir, dist) = q.Dequeue();
             // print($"({node}, {dir}, {dist})");
 
-            Vector3 point = node.GetWalkPoint(dir); // find walkpoint on the same direction
+            Walkpoint point = node.GetPoint(dir); // find walkpoint on the same direction
 
             // arrive
             if (point == targetPoint)
@@ -53,9 +54,9 @@ public class Pathfinder : MonoBehaviour
             foreach (Walkable adj in node.adjacentCubes)
             {
                 if (adj == null) continue; // search other adjacent node
-                Vector3 adjPoint = adj.GetWalkPoint(dir);
+                Walkpoint adjPoint = adj.GetPoint(dir);
 
-                if (adjPoint != Vector3.zero) // this node HAS point on the required direction
+                if (adjPoint != null) // this node HAS point on the required direction
                 {
                     if (!visited.Contains(adj))
                     {
@@ -71,9 +72,9 @@ public class Pathfinder : MonoBehaviour
         return false;
     }
 
-    void Backtrace(Vector3 targetPoint)
+    void Backtrace(Walkpoint targetPoint)
     {
-        Vector3 current = targetPoint;
+        Walkpoint current = targetPoint;
 
         while (predecessor.ContainsKey(current))
         {

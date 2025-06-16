@@ -1,6 +1,4 @@
 using UnityEngine;
-using System.Collections.Generic;
-using System.Collections;
 using TMPro;
 
 public class PlayerController : MonoBehaviour
@@ -8,13 +6,13 @@ public class PlayerController : MonoBehaviour
     public static PlayerController instance;
 
     [SerializeField]
-    public SurroundDetector detector;
+    public Detector detector;
     public PlayerMover mover;
-    public CurrentPosManager currentSetter;
+    public CurrentSetter currentSetter;
 
-    public Vector3 currentPoint;
     public Walkable currentCube;
     public Vector3 currentAxis;
+    public Walkpoint currentPoint;
     // Vector3 currentPoint;
 
 
@@ -27,9 +25,9 @@ public class PlayerController : MonoBehaviour
     public void SetAxes()
     {
         axes = new Vector3[] {
-            transform.right, -transform.right,
-            transform.up, -transform.up,
-            transform.forward, -transform.forward
+            Vector3.right, -Vector3.right,
+            Vector3.up, -Vector3.up,
+            Vector3.forward, -Vector3.forward
         };
     }
 
@@ -45,37 +43,40 @@ public class PlayerController : MonoBehaviour
         }
 
 
-        text = GameObject.Find("AngleUI").GetComponent<TMP_Text>();
+        // text = GameObject.Find("AngleUI").GetComponent<TMP_Text>();
         SetAxes(); // set player local axis system
+    }
+
+    void Start()
+    {
         Vector3 initialPosition = transform.position;
         transform.position = initialPosition; // init
         detector.Detect();
-        currentSetter.SelectDetection(null);
+        currentSetter.SelectCurrent(null);
     }
 
     void Update()
     {
         if (GameManager.isPlatformRotating || GameManager.isPlayerMoving) return;
 
-        detector.Reset();
         detector.Detect();
 
         if (currentCube != null && currentAxis != Vector3.zero)
         {
-            Vector3 newPoint = currentCube.GetWalkPoint(currentAxis);
-            if (newPoint != Vector3.zero)
+            Walkpoint newPoint = currentCube.GetPoint(currentAxis);
+            if (newPoint != null)
             {
-                currentPoint = newPoint; // currentPoint 변수 직접 업데이트
+                currentPoint = newPoint;
             }
         }
         
         if (currentCube == null)
         {
-            currentSetter.SelectDetection(null);
+            currentSetter.SelectCurrent(null);
         }
     }
 
-    public Vector3 GetCurrentWalkpoint()
+    public Walkpoint GetCurrentWalkpoint()
     {
         return currentPoint;
     }

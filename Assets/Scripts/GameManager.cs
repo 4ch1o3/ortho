@@ -6,7 +6,6 @@ public class GameManager : MonoBehaviour
 {
     private static GameManager instance;
     // public List<WalkableModel> edges = new List<WalkableModel>();
-    public List<Walkable> cubes = new List<Walkable>();
 
     public static bool isPlatformRotating = false;
     public static bool isPlayerMoving = false;
@@ -25,21 +24,11 @@ public class GameManager : MonoBehaviour
         }
         instance = this;
 
-        GetWalkableList();
+        // GetWalkableList();
         // DontDestroyOnLoad(gameObject);
     }
 
-    void GetWalkableList()
-    {
-        GameObject currentPlatform = GameObject.FindGameObjectsWithTag("Platform")[0];
-
-        Walkable[] children = currentPlatform.GetComponentsInChildren<Walkable>();
-        foreach (Walkable cube in children)
-        {
-            cubes.Add(cube);
-        }
-    }
-
+    
     void FixedUpdate()
     {
         MovePlatform();

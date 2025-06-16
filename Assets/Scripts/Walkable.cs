@@ -138,15 +138,17 @@ public class Walkable : MonoBehaviour
         return detected;
     }
 
-    public Walkpoint GetPoint()
+    public Walkpoint GetPoint(Vector3 localPosition)
     {
-        // RETURN STORED WALKPOINT
-        for (int i = 0; i < 6; i++)
+        int idx = AxisManager.GetAxisIndex(localPosition);
+        if (points[idx].isEnabled)
         {
-            Debug.Log($"{points[i].localPosition}");
+            return points[idx];
         }
-        
-        return null;
+        else
+        {
+            return null;
+        } 
     }
 
     void OnDrawGizmos()
