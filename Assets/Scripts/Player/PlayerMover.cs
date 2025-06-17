@@ -16,16 +16,14 @@ using UnityEngine;
         currentSetter = player.GetComponent<CurrentSetter>();
     }
 
-    void Update()
-    {
-        target = player.GetComponent<TargetSelector>().target;
-    }
-
     // PROBLEMATIC
     public void FaceToTarget()
     {
+        target = player.GetComponent<TargetSelector>().target;
         Vector3 prev = transform.TransformDirection(PlayerController.instance.currentAxis);
-        Vector3 targetDir = target.axis;
+        
+        Vector3 targetDir = transform.TransformDirection(target.axis);
+        print($"prev: {prev}, target: {targetDir}");
 
         var rotMatrix = Quaternion.FromToRotation(prev, targetDir);
         player.transform.rotation = rotMatrix;

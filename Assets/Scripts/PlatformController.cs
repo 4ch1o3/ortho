@@ -2,6 +2,8 @@ using UnityEngine;
 using DG.Tweening;
 using System.Collections.Generic;
 using System.Collections;
+using UnityEditor.Rendering;
+using UnityEngine.UIElements;
 
 
 public class PlatformController : MonoBehaviour
@@ -15,7 +17,16 @@ public class PlatformController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        currentPlatform = FindFirstObjectByType<Platform>();
+        Platform[] platforms = FindObjectsByType<Platform>(FindObjectsSortMode.InstanceID);
+        foreach (Platform p in platforms)
+        {
+            if (p.isFixed) continue;
+            else
+            {
+                currentPlatform = p;
+                break;
+            } 
+        }
         isRotating = false;
     }
 

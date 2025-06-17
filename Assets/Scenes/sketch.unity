@@ -6742,7 +6742,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f3ebe35c6f314d14a2be4a45909ab43, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  platformSpeed: 1
+  platformSpeed: 0
 --- !u!4 &1436383396
 Transform:
   m_ObjectHideFlags: 0

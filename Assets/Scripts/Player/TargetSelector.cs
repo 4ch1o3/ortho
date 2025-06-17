@@ -69,6 +69,7 @@ public class TargetSelector : MonoBehaviour
                     Debug.Log($"{hitCube}");
                     // MAKE TARGET
                     target = SetTarget(hitCube, mouseHit.normal);
+                    currentSetter.SelectCurrent(target);
 
                     if (player.currentCube != null && target.cube != null && target.point != null)
                     {
@@ -78,6 +79,7 @@ public class TargetSelector : MonoBehaviour
                             // AlignPlayer(targetAxis);
                             StartCoroutine(mover.MovePlayer(player.GetCurrentWalkpoint(), pathfinder.shortestPath));
                         }
+
                         else
                         {
                             print("failed");
