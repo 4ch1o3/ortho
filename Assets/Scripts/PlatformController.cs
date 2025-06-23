@@ -10,6 +10,7 @@ public class PlatformController : MonoBehaviour
     public static Platform currentPlatform;
     public Detector detector;
     CurrentSetter playerCurrentSetter;
+    InfoApplier applier;
     bool isRotating = false;
 
     List<Quaternion> rotations = new List<Quaternion>();
@@ -18,6 +19,8 @@ public class PlatformController : MonoBehaviour
     void Start()
     {
         playerCurrentSetter = FindAnyObjectByType<CurrentSetter>();
+        applier = FindAnyObjectByType<InfoApplier>();
+
         Platform[] platforms = FindObjectsByType<Platform>(FindObjectsSortMode.InstanceID);
         foreach (Platform p in platforms)
         {
@@ -41,6 +44,7 @@ public class PlatformController : MonoBehaviour
                 GameManager.instance.isPlatformRotating = true;
                 // Rotate Y axis
                 StartCoroutine(RotateY());
+
                 if (!isRotating)
                 {
                     foreach (var cube in currentPlatform.cubes)
@@ -52,6 +56,7 @@ public class PlatformController : MonoBehaviour
                 GameManager.instance.isPlatformRotating = true;
                 // Rotate Z axis
                 StartCoroutine(RotateZ());
+
                 if (!isRotating)
                 {
                     foreach (var cube in currentPlatform.cubes)
@@ -74,10 +79,16 @@ public class PlatformController : MonoBehaviour
         yield return currentPlatform.transform.DORotate(new Vector3(0, 90 * multiplier, 0), .3f, RotateMode.WorldAxisAdd)
             .SetEase(Ease.InExpo)
             .WaitForCompletion();
-        yield return null;
+
+        
+        yield return new WaitForSeconds(0.05f);
+                Debug.Log(currentPlatform.transform.rotation);
+        playerCurrentSetter.SelectCurrent(null);
+        applier.Setup();
 
         isRotating = false;
         GameManager.instance.isPlatformRotating = false;
+
     }
 
     public IEnumerator RotateZ()
@@ -91,9 +102,15 @@ public class PlatformController : MonoBehaviour
         yield return currentPlatform.transform.DORotate(new Vector3(0, 0, 90 * multiplier), .3f, RotateMode.WorldAxisAdd)
             .SetEase(Ease.InExpo)
             .WaitForCompletion();
-        yield return null;
+
+
+        yield return new WaitForSeconds(0.05f);
+                Debug.Log(currentPlatform.transform.rotation);
+        playerCurrentSetter.SelectCurrent(null);
+        applier.Setup();
 
         isRotating = false;
         GameManager.instance.isPlatformRotating = false;
+        
     }
 }

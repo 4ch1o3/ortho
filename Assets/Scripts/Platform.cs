@@ -17,9 +17,6 @@ public class Platform : MonoBehaviour
 
     void GetWalkableList()
     {
-        GameObject currentPlatform = gameObject;
-
-        Walkable[] children = currentPlatform.GetComponentsInChildren<Walkable>();
         int childCount = gameObject.transform.childCount;
         for (int i = 0; i < childCount; i++)
         {

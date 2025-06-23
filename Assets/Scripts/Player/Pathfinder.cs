@@ -15,7 +15,6 @@ public class Pathfinder : MonoBehaviour
     // search path with given axis direction
     public bool Bfs(Walkable startCube, Walkable targetCube, Vector3 dir)
     {
-        print($"input dir: {dir}");
         if (startCube == targetCube) return false;
 
         if (startCube != player.currentCube)
@@ -35,7 +34,6 @@ public class Pathfinder : MonoBehaviour
 
         if (targetPoint == null || startPoint == null) 
         {
-            Debug.LogWarning($"target: {targetPoint}, start: {startPoint}");
             return false;
         }
 

@@ -56,18 +56,17 @@ public class TargetSelector : MonoBehaviour
         {
             Ray mouseRay = Camera.main.ScreenPointToRay(Input.mousePosition);
             RaycastHit mouseHit;
-            Debug.DrawRay(mouseRay.origin, mouseRay.direction * 10f, Color.red, 1f);
+
+            // TODO: add indicator on mouse hit
+
             if (Physics.Raycast(mouseRay, out mouseHit))
             {
                 Walkable hitCube = mouseHit.transform.GetComponent<Walkable>();
                 // Walkable exists on the position of mouse
                 if (hitCube != null)
                 {
-                    Debug.Log($"set target dir: {mouseHit.normal}");
-
                     // MAKE TARGET
                     target = SetTarget(hitCube, mouseHit.normal);
-                    print($"target: {target.cube}, target point: {target.point.localPosition}");
                     currentSetter.SelectCurrent(target);
 
                     if (player.currentCube != null && target.cube != null && target.point != null)
@@ -79,7 +78,6 @@ public class TargetSelector : MonoBehaviour
 
                             if (player.currentAxis == target.axis)
                             {
-                                print($"player current axis: {player.currentAxis}, target: {target.axis}");
                                 StartCoroutine(mover.MovePlayer(pathfinder.shortestPath));
 
                                 currentSetter.SelectCurrent(null);
@@ -98,7 +96,7 @@ public class TargetSelector : MonoBehaviour
                     }
                     else
                     {
-                        print($"{player.currentCube}, {player.currentAxis}, {player.currentPoint.localPosition}");
+
                     }
 
                 }

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
     
     public class PlayerMover : MonoBehaviour {
@@ -21,12 +22,12 @@ using UnityEngine;
     public void FaceToTarget()
     {
         target = player.GetComponent<TargetSelector>().target;
-        Vector3 prev = PlayerController.instance.currentAxis;
 
-        // TARGET.AXIS is LOCAL
-        Vector3 targetDir = transform.TransformDirection(target.axis);
-        print($"prev: {prev}, target: {targetDir}");
+        Vector3 prev = PlayerController.instance.currentAxis; // local
+        Vector3 targetDir = target.axis; // local
+        if (Vector3.Dot(prev, targetDir) == 1) return;
 
+        print("rotation");
         var rotMatrix = Quaternion.FromToRotation(prev, targetDir);
         player.transform.rotation = rotMatrix;
 

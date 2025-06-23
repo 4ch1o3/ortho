@@ -1,5 +1,3 @@
-using System;
-using UnityEditor;
 using UnityEngine;
 
 public class CurrentSetter : MonoBehaviour
@@ -8,35 +6,20 @@ public class CurrentSetter : MonoBehaviour
     public PlayerController player;
     public PlayerMover mover;
 
-    void Update()
-    {
-        // TODO (CONNECTED TO BELOW)
-        // IF PLAYER CURRENT AXIS DOESN'T MATCH WORLD -SPACE AXIS, UPDATE AXIS
-        // IF SAME RETURN
-    }
-
     public void SelectCurrent(Target target)
     {
+        detector.Detect();
+        // print("SelectCurrent called");
         // DEFAULT CASE
         if (target == null)
         {
-            print("null target, current updating start");
             player.currentCube = detector.detectedCube[3];
-
-            print($"detected down: {detector.detectedAxis[3]}");
             player.currentAxis = detector.detectedAxis[3];
 
             // TODO: ALIGN AXIS WHEN ROTATED
             Vector3 cubeLocalAxis = player.currentCube.transform.InverseTransformDirection(player.currentAxis);
-            // player.currentAxis = cubeLocalAxis;
 
             player.currentPoint = player.currentCube.GetPoint(cubeLocalAxis);
-
-            // if (player.currentCube.transform.TransformDirection(player.currentPoint.localPosition) != player.currentAxis)
-            // {
-            print($"real player direction: {player.currentCube.transform.TransformDirection(player.currentPoint.localPosition)}, but set as: {player.currentAxis}");
-            // player.currentAxis = 
-            // }
         }
 
         else
