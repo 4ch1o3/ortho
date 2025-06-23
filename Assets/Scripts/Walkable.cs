@@ -89,14 +89,14 @@ public class Walkable : MonoBehaviour
         {
             if (adjacentCubes[i] && points[i].isEnabled)
             {
-                print($"{gameObject} on {i}: adjacent exist but point not disabled");
-                EditorApplication.isPlaying = false;
-                // points[i].isEnabled = false;
+                Debug.LogWarning($"{gameObject} on {i}: adjacent exist but point not disabled");
+                // EditorApplication.isPaused = true;
+                points[i].isEnabled = false;
             }
             else if (!adjacentCubes[i] && !points[i].isEnabled)
             {
-                print("adjacent not exist but point disabled");
-                EditorApplication.isPlaying = false;
+                Debug.LogWarning("adjacent not exist but point disabled");
+                // EditorApplication.isPaused = true;
                 points[i].isEnabled = true;
             }
             else
@@ -112,6 +112,7 @@ public class Walkable : MonoBehaviour
         // USE RAYCAST
         // CLEAR UP POINTS
         bool[] detected = { false, false, false, false, false, false }; // no detection
+        ClearDetection();
 
         for (int i = 0; i < 6; i++)
         {
@@ -148,6 +149,14 @@ public class Walkable : MonoBehaviour
         {
             return null;
         } 
+    }
+
+    void ClearDetection()
+    {
+        for (int i = 0; i < 6; i++)
+        {
+            adjacentCubes[i] = null;
+        }
     }
 
     void OnDrawGizmos()

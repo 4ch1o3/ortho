@@ -18,9 +18,13 @@ public class Platform : MonoBehaviour
     void GetWalkableList()
     {
         int childCount = gameObject.transform.childCount;
+
         for (int i = 0; i < childCount; i++)
         {
-            cubes.Add(transform.GetChild(i).GetComponent<Walkable>());
+            if (transform.GetChild(i).GetComponent<Walkable>() != null)
+            {
+                cubes.Add(transform.GetChild(i).GetComponent<Walkable>());
+            }
         }
     }
 

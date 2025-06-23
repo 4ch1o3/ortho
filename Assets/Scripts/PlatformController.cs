@@ -37,32 +37,19 @@ public class PlatformController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (!isRotating)
+        if (!isRotating && !GameManager.instance.isPlayerMoving)
         {
             if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.D))
             {
                 GameManager.instance.isPlatformRotating = true;
                 // Rotate Y axis
                 StartCoroutine(RotateY());
-
-                if (!isRotating)
-                {
-                    foreach (var cube in currentPlatform.cubes)
-                        cube.UpdatePoint();
-                }
             }
             if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.S))
             {
                 GameManager.instance.isPlatformRotating = true;
                 // Rotate Z axis
                 StartCoroutine(RotateZ());
-
-                if (!isRotating)
-                {
-                    foreach (var cube in currentPlatform.cubes)
-                        cube.UpdatePoint();
-                    // TODO: apply json on walkpoints
-                }
             }
         }
     }
@@ -82,13 +69,16 @@ public class PlatformController : MonoBehaviour
 
         
         yield return new WaitForSeconds(0.05f);
-                // Debug.Log(currentPlatform.transform.rotation);
+        // Debug.Log(currentPlatform.transform.rotation);
+                
+        foreach (var cube in currentPlatform.cubes)
+            cube.UpdatePoint();
         playerCurrentSetter.SelectCurrent(null);
+        
         applier.Setup();
 
         isRotating = false;
         GameManager.instance.isPlatformRotating = false;
-
     }
 
     public IEnumerator RotateZ()
@@ -105,12 +95,15 @@ public class PlatformController : MonoBehaviour
 
 
         yield return new WaitForSeconds(0.05f);
-                // Debug.Log(currentPlatform.transform.rotation);
+// Debug.Log(currentPlatform.transform.rotation);
+
+        foreach (var cube in currentPlatform.cubes)
+            cube.UpdatePoint();
+                    // TODO: apply json on walkpoints
         playerCurrentSetter.SelectCurrent(null);
         applier.Setup();
 
         isRotating = false;
         GameManager.instance.isPlatformRotating = false;
-        
     }
 }

@@ -39,6 +39,7 @@ public class Walkpoint
     {
         if (worldPosition == Vector3.zero)
         {
+            Debug.LogWarning("Invalid point exist");
             isEnabled = false;
             EditorApplication.isPlaying = false;
         }
