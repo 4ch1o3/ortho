@@ -49,7 +49,7 @@ public class TargetSelector : MonoBehaviour
         // currentCube null
         else
         {
-            currentSetter.SelectCurrent(null);    
+            
         }
 
         if (Input.GetMouseButtonDown(0) && !player.isMoving)
@@ -100,7 +100,6 @@ public class TargetSelector : MonoBehaviour
                     }
 
                 }
-                // Debug.Log($"hit: {mouseHit.transform.name}");
             }
         }
     }

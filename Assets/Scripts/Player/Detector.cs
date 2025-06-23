@@ -34,6 +34,7 @@ public class Detector : MonoBehaviour
     // CALLED EVERY FRAME BY PLAYERCONTROLLER INSTACE
     public void Detect()
     {
+        Debug.Log("detect");
         ResetDetection();
         // CONVERT AXES FIRST
         GetLocalAxes();
@@ -74,6 +75,7 @@ public class Detector : MonoBehaviour
 
     void ResetDetection()
     {
+        print("reset");
         for (int i = 0; i < 6; i++)
         {
             detectedCube[i] = null;

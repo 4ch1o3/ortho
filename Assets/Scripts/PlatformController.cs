@@ -82,7 +82,7 @@ public class PlatformController : MonoBehaviour
 
         
         yield return new WaitForSeconds(0.05f);
-                Debug.Log(currentPlatform.transform.rotation);
+                // Debug.Log(currentPlatform.transform.rotation);
         playerCurrentSetter.SelectCurrent(null);
         applier.Setup();
 
@@ -105,7 +105,7 @@ public class PlatformController : MonoBehaviour
 
 
         yield return new WaitForSeconds(0.05f);
-                Debug.Log(currentPlatform.transform.rotation);
+                // Debug.Log(currentPlatform.transform.rotation);
         playerCurrentSetter.SelectCurrent(null);
         applier.Setup();
 

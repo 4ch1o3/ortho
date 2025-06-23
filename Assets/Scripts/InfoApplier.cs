@@ -1,66 +1,68 @@
-using System;
+using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class InfoApplier : MonoBehaviour
 {
     PlatformFromJson platformInfo;
     Platform targetPlatform;
     GameObject player;
+    Detector detector;
+
+    List<Quaternion> quaternions = new List<Quaternion>();
 
     void Start()
     {
         player = GameObject.Find("Player");
+        detector = player.GetComponent<Detector>();
         targetPlatform = GameObject.Find($"Platform1").GetComponent<Platform>();
     }
 
     public void Setup()
     {
-        JsonManager.ReadJson();
+        JsonReader.ReadJson();
         // Debug.Log("setup called");
 
-        UpdateWalkable();
+        platformInfo = JsonReader.json;
+        if (platformInfo == null)
+        {
+            Debug.Log("null json. stopping");
+            EditorApplication.isPaused = true;
+            return;
+        }
+
+        Quaternion angle = targetPlatform.transform.rotation;
+
+        foreach (var r in platformInfo.quaternions)
+        {
+            quaternions.Add(new Quaternion(r.value[0], r.value[1], r.value[2], r.value[3]));
+        }
+
+        foreach (Quaternion q in quaternions)
+        {
+            if (Quaternion.Angle(q, angle) == 0)
+            {
+                UpdateWalkable();
+                return;
+            }
+            // else
+            // {
+            //     continue;
+            // }
+        }
     }
 
     private void UpdateWalkable()
     {
-        // Debug.Log($"Target Platform: {targetPlatform}");
-
-        platformInfo = JsonManager.json;
-        if (platformInfo == null)
-        {
-            Debug.Log("null json. stopping");
-            return;
-        }
         foreach (var cube in platformInfo.cubes)
         {
             Walkable editTarget;
             editTarget = GameObject.Find($"{cube.name}").GetComponent<Walkable>();
-            Vector3 targetRotation = targetPlatform.transform.rotation.eulerAngles;
 
             foreach (var adjacent in cube.adjacents)
             {
-                // TODO: positive modular operation for comparison
-                Vector3 angle = new Vector3(adjacent.platformAngle[0], adjacent.platformAngle[1], adjacent.platformAngle[2]); // unpacking int array
-
-                if (angle != targetPlatform.transform.rotation.eulerAngles) continue;
-
-                if (targetPlatform.transform.rotation.eulerAngles == angle)
-                {
-                    foreach (var target in adjacent.targets)
-                    {
-                        editTarget.adjacentCubes[target.axis] = GameObject.Find($"{target.walkable}").GetComponent<Walkable>();
-                    }
-                }
-                else
-                {
-                    break;
-                }
+                editTarget.adjacentCubes[adjacent.axis] = GameObject.Find($"{adjacent.walkable}").GetComponent<Walkable>();
             }
         }
     }
-
-     
-
-    
 }

@@ -169,6 +169,17 @@ public class Walkable : MonoBehaviour
             Gizmos.DrawSphere(gizmoPos, .1f);
         }
 
+        foreach (var adj in adjacentCubes)
+        {
+            if (!adj) continue;
+            for(int i = 0; i < 6; i++)
+            {
+                if (points[i] != null && adj.points[i] != null)
+                {
+                    Gizmos.DrawLine(points[i].worldPosition, adj.points[i].worldPosition);
+                }
+            }
+        }           
         // DRAW RAY
 
     }

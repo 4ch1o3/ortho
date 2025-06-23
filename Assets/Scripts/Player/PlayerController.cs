@@ -47,7 +47,6 @@ public class PlayerController : MonoBehaviour
         }
 
 
-        // text = GameObject.Find("AngleUI").GetComponent<TMP_Text>();
         SetAxes(); // set player local axis system
     }
 
@@ -65,14 +64,6 @@ public class PlayerController : MonoBehaviour
         {
             // print($"{GameManager.instance.isPlatformRotating}, {GameManager.instance.isPlayerMoving}");
             return;
-        }
-
-        detector.Detect();
-
-        if (currentCube == null)
-        {
-            print($"currentCube null, trying selecting current");
-            currentSetter.SelectCurrent(null);
         }
     }
 
@@ -93,7 +84,6 @@ public class PlayerController : MonoBehaviour
 
     void OnCollisionEnter(Collision collision)
     {
-        // Debug.Log("collision");
         if (collision.gameObject.CompareTag("Deadzone"))
         {
             EditorApplication.isPaused = true;

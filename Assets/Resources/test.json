@@ -1,78 +1,29 @@
 {
   "platformId": 0,
   "type": 0,
+  "quaternions": [
+    { "value": [0, 0, 0, -1] },
+    { "value": [0.5, 0.5, -0.5, -0.5] },
+    { "value": [0.5, 0.5, -0.5, 0.5] },
+    { "value": [0.0, -0.70711, -0.70711, 0.0] },
+    { "value": [0.70711, 0.0, 0.70711, 0.0] },
+    { "value": [0.70711, -0.70711, 0.0, 0.0] }
+  ],
   "cubes": [
     {
       "name": "P_Y1 (3)",
       "adjacents": [
-        {
-          "platformAngle": [0, 0, 0],
-          "targets": [
-            { "axis": 4, "walkable": "P_Z4 (1)" },
-            { "axis": 5, "walkable": "P_Z3" }
-          ]
-        },
-        {
-          "platformAngle": [-90, 0, 90],
-          "targets": [
-            { "axis": 4, "walkable": "P_Z4 (1)" },
-            { "axis": 5, "walkable": "P_Z3" }
-          ]
-        },
-        {
-          "platformAngle": [0, 180, -90],
-          "targets": [
-            { "axis": 4, "walkable": "P_Z4 (1)" },
-            { "axis": 5, "walkable": "P_Z3" }
-          ]
-        },
-        {
-          "platformAngle": [0, -90, 90],
-          "targets": [
-            { "axis": 4, "walkable": "P_Z4 (1)" },
-            { "axis": 5, "walkable": "P_Z3" }
-          ]
-        },
-        {
-          "platformAngle": [0, 90, -180],
-          "targets": [
-            { "axis": 4, "walkable": "P_Z4 (1)" },
-            { "axis": 5, "walkable": "P_Z3" }
-          ]
-        },
-        {
-          "platformAngle": [-90, 0, 180],
-          "targets": [
-            { "axis": 4, "walkable": "P_Z4 (1)" },
-            { "axis": 5, "walkable": "P_Z3" }
-          ]
-        }
+        { "axis": 4, "walkable": "P_Z4 (1)" },
+        { "axis": 5, "walkable": "P_Z3" }
       ]
     },
     {
       "name": "P_Z3",
-      "adjacents": [
-        {
-          "platformAngle": [0, 0, 0],
-          "targets": [{ "axis": 4, "walkable": "P_Y1 (3)" }]
-        },
-        {
-          "platformAngle": [-90, 0, 90],
-          "targets": [{ "axis": 4, "walkable": "P_Y1 (3)" }]
-        }
-      ]
+      "adjacents": { "axis": 4, "walkable": "P_Y1 (3)" }
     },
     {
       "name": "P_Z4 (1)",
-      "adjacents": {
-        "platformAngle": [0, 0, 0],
-        "targets": [
-          {
-            "axis": 5,
-            "walkable": "P_Y1 (3)"
-          }
-        ]
-      }
+      "adjacents": { "axis": 4, "walkable": "P_Y1 (3)" }
     }
   ]
 }
