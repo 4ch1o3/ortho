@@ -2,14 +2,14 @@ using UnityEngine;
 using DG.Tweening;
 using System.Collections.Generic;
 using System.Collections;
-using UnityEditor.Rendering;
-using UnityEngine.UIElements;
+using UnityEditor;
 
 
 public class PlatformController : MonoBehaviour
 {
     public static Platform currentPlatform;
     public Detector detector;
+    CurrentSetter playerCurrentSetter;
     bool isRotating = false;
 
     List<Quaternion> rotations = new List<Quaternion>();
@@ -17,6 +17,7 @@ public class PlatformController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        playerCurrentSetter = FindAnyObjectByType<CurrentSetter>();
         Platform[] platforms = FindObjectsByType<Platform>(FindObjectsSortMode.InstanceID);
         foreach (Platform p in platforms)
         {
@@ -25,7 +26,7 @@ public class PlatformController : MonoBehaviour
             {
                 currentPlatform = p;
                 break;
-            } 
+            }
         }
         isRotating = false;
     }
@@ -37,6 +38,7 @@ public class PlatformController : MonoBehaviour
         {
             if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.D))
             {
+                GameManager.instance.isPlatformRotating = true;
                 // Rotate Y axis
                 StartCoroutine(RotateY());
                 if (!isRotating)
@@ -47,12 +49,14 @@ public class PlatformController : MonoBehaviour
             }
             if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.S))
             {
+                GameManager.instance.isPlatformRotating = true;
                 // Rotate Z axis
                 StartCoroutine(RotateZ());
                 if (!isRotating)
                 {
                     foreach (var cube in currentPlatform.cubes)
                         cube.UpdatePoint();
+                    // TODO: apply json on walkpoints
                 }
             }
         }
@@ -64,18 +68,16 @@ public class PlatformController : MonoBehaviour
         int multiplier = Input.GetKey(KeyCode.A) ? 1 : -1;
         isRotating = true;
 
-        GameManager.isPlatformRotating = true;
+
         currentPlatform.DOComplete();
-        
+
         yield return currentPlatform.transform.DORotate(new Vector3(0, 90 * multiplier, 0), .3f, RotateMode.WorldAxisAdd)
             .SetEase(Ease.InExpo)
             .WaitForCompletion();
         yield return null;
 
         isRotating = false;
-
-        GameManager.isPlatformRotating = false;
-        
+        GameManager.instance.isPlatformRotating = false;
     }
 
     public IEnumerator RotateZ()
@@ -84,7 +86,6 @@ public class PlatformController : MonoBehaviour
         int multiplier = Input.GetKey(KeyCode.W) ? 1 : -1;
         isRotating = true;
 
-        GameManager.isPlatformRotating = true;
         currentPlatform.DOComplete();
 
         yield return currentPlatform.transform.DORotate(new Vector3(0, 0, 90 * multiplier), .3f, RotateMode.WorldAxisAdd)
@@ -93,78 +94,6 @@ public class PlatformController : MonoBehaviour
         yield return null;
 
         isRotating = false;
-
-        GameManager.isPlatformRotating = false;
+        GameManager.instance.isPlatformRotating = false;
     }
-
-    // public void RotateY()
-    // {
-    //     if (currentPlatform == null) return;
-
-    //     if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.D))
-    //     {
-    //         int multiplier = Input.GetKey(KeyCode.A) ? 1 : -1;
-    //         // currentPlatform.transform.Rotate(0, 90, 0, Space.World);
-    //         isRotating = true;
-    //         GameManager.isPlatformRotating = true;
-    //         currentPlatform.DOComplete();
-
-    //         currentPlatform.transform.DORotate(new Vector3(0, 90 * multiplier, 0), .3f, RotateMode.WorldAxisAdd)
-    //         .SetEase(Ease.InExpo)
-    //         .OnComplete(() =>
-    //         {
-    //             isRotating = false;
-    //             GameManager.isPlatformRotating = false;
-
-    //             foreach (var cube in currentPlatform.cubes)
-    //             {
-    //                 if (cube == null)
-    //                 {
-    //                     Debug.LogWarning("cube is null in current platform");
-    //                     EditorApplication.isPlaying = false;
-    //                 }
-    //                 cube.UpdatePoint();
-    //             }
-    //             // detector.Reset();
-    //             // detector.Detect();
-    //             // pathfinder.Clear();
-    //         });
-
-    //         // detector.Reset();
-    //         // pathfinder.Clear();  
-    //     }
-    // }
-
-    // public void RotateZ()
-    // {
-    //     if (currentPlatform == null) return;
-
-    //     if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.S))
-    //     {
-    //         int multiplier = Input.GetKey(KeyCode.W) ? 1 : -1;
-
-    //         isRotating = true;
-    //         GameManager.isPlatformRotating = true;
-    //         currentPlatform.DOComplete();
-    //         currentPlatform.transform.DORotate(new Vector3(0, 0, 90 * multiplier), .3f, RotateMode.WorldAxisAdd)
-    //         .SetEase(Ease.InExpo)
-    //         .OnComplete(() =>
-    //         {
-    //             isRotating = false;
-    //             GameManager.isPlatformRotating = false;
-
-    //             foreach (var cube in currentPlatform.cubes)
-    //             {
-    //                 cube.UpdatePoint();
-    //             }
-    //             // detector.Reset();
-    //             // detector.Detect();
-    //             // pathfinder.Clear();
-    //         });
-
-    //         // detector.Reset();
-    //         // pathfinder.Clear();
-
-    //     }
-    // }
 }

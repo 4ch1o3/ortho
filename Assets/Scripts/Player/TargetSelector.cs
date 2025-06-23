@@ -1,4 +1,5 @@
 using System;
+using UnityEditor;
 using UnityEngine;
 
 
@@ -36,7 +37,7 @@ public class TargetSelector : MonoBehaviour
 
     void Update()
     {
-        if (GameManager.isPlatformRotating || GameManager.isPlayerMoving) return;
+        if (GameManager.instance.isPlatformRotating || GameManager.instance.isPlayerMoving) return;
 
         if (player == null) return;
 
@@ -45,14 +46,10 @@ public class TargetSelector : MonoBehaviour
         {
             transform.parent = player.currentCube.transform;
         }
+        // currentCube null
         else
         {
-            // player.detector.Detect();
-            if (player.currentCube != null)
-            {
-                transform.parent = player.currentCube.transform;
-            }
-            
+            currentSetter.SelectCurrent(null);    
         }
 
         if (Input.GetMouseButtonDown(0) && !player.isMoving)
@@ -66,9 +63,11 @@ public class TargetSelector : MonoBehaviour
                 // Walkable exists on the position of mouse
                 if (hitCube != null)
                 {
-                    Debug.Log($"{hitCube}");
+                    Debug.Log($"set target dir: {mouseHit.normal}");
+
                     // MAKE TARGET
                     target = SetTarget(hitCube, mouseHit.normal);
+                    print($"target: {target.cube}, target point: {target.point.localPosition}");
                     currentSetter.SelectCurrent(target);
 
                     if (player.currentCube != null && target.cube != null && target.point != null)
@@ -76,31 +75,46 @@ public class TargetSelector : MonoBehaviour
                         bool pathFound = pathfinder.Bfs(player.currentCube, target.cube, player.currentAxis);
                         if (pathFound)
                         {
-                            // AlignPlayer(targetAxis);
-                            StartCoroutine(mover.MovePlayer(player.GetCurrentWalkpoint(), pathfinder.shortestPath));
+                            mover.FaceToTarget();
+
+                            if (player.currentAxis == target.axis)
+                            {
+                                print($"player current axis: {player.currentAxis}, target: {target.axis}");
+                                StartCoroutine(mover.MovePlayer(pathfinder.shortestPath));
+
+                                currentSetter.SelectCurrent(null);
+                                mover.target = null;
+                                target = null;
+                            }
                         }
 
                         else
                         {
                             print("failed");
                             pathfinder.Clear();
+                            mover.target = null;
+                            target = null;
                         }
                     }
                     else
                     {
-                        print($"{player.currentCube}");
+                        print($"{player.currentCube}, {player.currentAxis}, {player.currentPoint.localPosition}");
                     }
 
                 }
-                Debug.Log($"hit: {mouseHit.transform.name}");
+                // Debug.Log($"hit: {mouseHit.transform.name}");
             }
         }
     }
 
-    // MAKE TARGET WITH GIVEN HITINFO
+    // MAKE TARGET WITH GIVEN HITINFO (WORLD DIR)
     Target SetTarget(Walkable cube, Vector3 dir)
     {
-        Target target = new Target(cube, dir, cube.GetPoint(dir));
+        Vector3 cubeLocalAxis = cube.transform.InverseTransformDirection(dir);
+        Target target = new Target(cube, dir, cube.GetPoint(cubeLocalAxis));
+
+        print($"dir: {dir}");
+        print($"did set target: {target.point.worldPosition}");
         return target;
     }
 }

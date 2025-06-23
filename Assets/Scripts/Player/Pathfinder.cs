@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using Mono.Cecil;
+using UnityEditor;
 using UnityEngine;
 
 public class Pathfinder : MonoBehaviour
@@ -15,16 +15,27 @@ public class Pathfinder : MonoBehaviour
     // search path with given axis direction
     public bool Bfs(Walkable startCube, Walkable targetCube, Vector3 dir)
     {
+        print($"input dir: {dir}");
         if (startCube == targetCube) return false;
+
+        if (startCube != player.currentCube)
+        {
+            print("current Cube not successfully updated. stopping");
+            EditorApplication.isPaused = true;
+        }
+
         dist = 0;
         dir = AxisManager.SnapAxis(dir);
+        Debug.DrawRay(targetCube.transform.position, dir * 10, Color.green);
+
+        dir = targetCube.transform.InverseTransformDirection(dir);
 
         Walkpoint targetPoint = targetCube.GetPoint(dir);
         Walkpoint startPoint = startCube.GetPoint(dir);
 
         if (targetPoint == null || startPoint == null) 
         {
-            print($"target: {targetPoint}, start: {startPoint}");
+            Debug.LogWarning($"target: {targetPoint}, start: {startPoint}");
             return false;
         }
 
@@ -32,7 +43,6 @@ public class Pathfinder : MonoBehaviour
         Queue<(Walkable, Vector3, int)> q = new Queue<(Walkable, Vector3, int)>();
 
         q.Enqueue((startCube, dir, 0));
-
         visited.Add(startCube);
 
         while (q.Count != 0)
@@ -46,7 +56,7 @@ public class Pathfinder : MonoBehaviour
             // arrive
             if (point == targetPoint)
             {
-                print("arrived");
+                // print("arrived");
                 Backtrace(targetPoint); // build path from back to front
                 return true;
             }
@@ -64,11 +74,13 @@ public class Pathfinder : MonoBehaviour
                         visited.Add(adj);
                         predecessor.TryAdd(adjPoint, point);
 
+                        // print($"dist {dist}: {adjPoint.parent}");
                     }
                 }
             }
         }
         // didn't find avaliable route
+        Clear();
         return false;
     }
 
@@ -88,7 +100,6 @@ public class Pathfinder : MonoBehaviour
 
     public void Clear()
     {
-        // print("clearing");
         shortestPath.Clear();
         dist = 0;
         visited.Clear();

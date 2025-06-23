@@ -1,21 +1,25 @@
 using UnityEngine;
 using TMPro;
+using System;
+using UnityEditor;
 
 public class PlayerController : MonoBehaviour
 {
     public static PlayerController instance;
 
+    [Header("Components")]
     [SerializeField]
     public Detector detector;
     public PlayerMover mover;
     public CurrentSetter currentSetter;
 
+    [Header("Current Position Info")]
     public Walkable currentCube;
     public Vector3 currentAxis;
     public Walkpoint currentPoint;
     // Vector3 currentPoint;
 
-
+    [Header("Status")]
     public bool isMoving = false;
 
     public Vector3[] axes;
@@ -57,21 +61,17 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        if (GameManager.isPlatformRotating || GameManager.isPlayerMoving) return;
+        if (GameManager.instance.isPlatformRotating || GameManager.instance.isPlayerMoving)
+        {
+            // print($"{GameManager.instance.isPlatformRotating}, {GameManager.instance.isPlayerMoving}");
+            return;
+        }
 
         detector.Detect();
 
-        if (currentCube != null && currentAxis != Vector3.zero)
-        {
-            Walkpoint newPoint = currentCube.GetPoint(currentAxis);
-            if (newPoint != null)
-            {
-                currentPoint = newPoint;
-            }
-        }
-        
         if (currentCube == null)
         {
+            print($"currentCube null, trying selecting current");
             currentSetter.SelectCurrent(null);
         }
     }
@@ -89,5 +89,38 @@ public class PlayerController : MonoBehaviour
                 return true;
         }
         return false;
+    }
+
+    void OnCollisionEnter(Collision collision)
+    {
+        // Debug.Log("collision");
+        if (collision.gameObject.CompareTag("Deadzone"))
+        {
+            EditorApplication.isPaused = true;
+            Debug.Log("Game over");
+        }
+    }
+
+    void OnDrawGizmos()
+    {
+        if (EditorApplication.isPlaying)
+        {
+            try
+            {
+
+                Gizmos.color = Color.white;
+                if (currentPoint != null)
+                {
+                    Gizmos.DrawSphere(currentPoint.worldPosition, 0.2f);
+                }
+
+                Gizmos.DrawWireCube(currentCube.transform.position, Vector3.one);
+                Gizmos.DrawLine(currentCube.transform.position, currentAxis * 1.2f + currentCube.transform.position);
+            }
+            catch (NullReferenceException)
+            {
+                // 
+            }
+        }
     }
 }

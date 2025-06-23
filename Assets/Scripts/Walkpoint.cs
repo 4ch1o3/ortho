@@ -1,6 +1,5 @@
+using UnityEditor;
 using UnityEngine;
-using UnityEngine.InputSystem.Interactions;
-
 
 [System.Serializable]
 public class Walkpoint
@@ -12,6 +11,7 @@ public class Walkpoint
 
     // READ-ONLY
     public Walkable parent { get; private set; }
+
 
     // constructor
     public Walkpoint(Walkable parent)
@@ -26,13 +26,21 @@ public class Walkpoint
     public void UpdateWorldPos()
     {
         worldPosition = parent.transform.position + parent.transform.TransformDirection(localPosition) * 0.5f;
+        Invalidate();
     }
 
     public void UpdateState()
     {
         Ray ray = new Ray(worldPosition, parent.transform.TransformDirection(localPosition.normalized));
         isEnabled = !Physics.Raycast(ray, 0.5f, walkableLayerMask);
+    }
 
-         
+    private void Invalidate()
+    {
+        if (worldPosition == Vector3.zero)
+        {
+            isEnabled = false;
+            EditorApplication.isPlaying = false;
+        }
     }
 }

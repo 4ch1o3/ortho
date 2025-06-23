@@ -1,5 +1,4 @@
 #if UNITY_EDITOR
-using NUnit.Framework.Interfaces;
 using UnityEditor;
 #endif
 
@@ -45,7 +44,7 @@ public class Walkable : MonoBehaviour
 
         foreach (Walkpoint p in points)
         {
-            p.UpdateWorldPos(); // update world position every frame
+            p.UpdateWorldPos(); // update WORLD position every frame
         }
     }
 

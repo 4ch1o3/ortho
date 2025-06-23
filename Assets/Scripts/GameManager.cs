@@ -1,18 +1,14 @@
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
-    private static GameManager instance;
-    // public List<WalkableModel> edges = new List<WalkableModel>();
-
-    public static bool isPlatformRotating = false;
-    public static bool isPlayerMoving = false;
+    public static GameManager instance;
+    
+    public bool isPlatformRotating = false;
+    public bool isPlayerMoving = false;
 
     bool isRunning = true;
     public float platformSpeed = 0.2f;
-    float dist = 0;
 
     // singleton gamemanager
     void Awake()

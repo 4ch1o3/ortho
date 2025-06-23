@@ -8,20 +8,22 @@ using UnityEngine;
     public PlayerController player;
     Pathfinder pathfinder;
     CurrentSetter currentSetter;
+    Detector detector;
     public Target target;
 
     void Start()
     {
         pathfinder = player.GetComponent<Pathfinder>();
         currentSetter = player.GetComponent<CurrentSetter>();
+        detector = player.GetComponent<Detector>();
     }
 
-    // PROBLEMATIC
     public void FaceToTarget()
     {
         target = player.GetComponent<TargetSelector>().target;
-        Vector3 prev = transform.TransformDirection(PlayerController.instance.currentAxis);
-        
+        Vector3 prev = PlayerController.instance.currentAxis;
+
+        // TARGET.AXIS is LOCAL
         Vector3 targetDir = transform.TransformDirection(target.axis);
         print($"prev: {prev}, target: {targetDir}");
 
@@ -30,11 +32,11 @@ using UnityEngine;
 
     }
 
-    public IEnumerator MovePlayer(Walkpoint currentPoint, List<Walkpoint> shortestPath)
+    public IEnumerator MovePlayer(List<Walkpoint> shortestPath)
     {
-        Vector3 currentPointPos = currentPoint.worldPosition;
-        FaceToTarget();
         player.isMoving = true;
+        GameManager.instance.isPlayerMoving = true;
+
         foreach (Walkpoint point in shortestPath)
         {
             while (Vector3.Distance(transform.position, point.worldPosition) > 0.01f)
@@ -46,7 +48,12 @@ using UnityEngine;
             }
         }
         player.isMoving = false;
+        GameManager.instance.isPlayerMoving = false;
         pathfinder.Clear();
+
+        // UPDATE DETECTION BEFORE RETURN
+        detector.Detect();
+        currentSetter.SelectCurrent(null);
         yield return new WaitForEndOfFrame(); 
     }
 }

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEditor;
 
 public class Platform : MonoBehaviour
 {
@@ -11,7 +12,7 @@ public class Platform : MonoBehaviour
 
     void Awake()
     {
-        GetWalkableList();   
+        GetWalkableList();
     }
 
     void GetWalkableList()
@@ -25,4 +26,5 @@ public class Platform : MonoBehaviour
             cubes.Add(transform.GetChild(i).GetComponent<Walkable>());
         }
     }
+
 }
