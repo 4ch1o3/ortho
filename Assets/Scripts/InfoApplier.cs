@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class InfoApplier : MonoBehaviour
 {
+    bool isIllusionAngle = false;
     PlatformFromJson platformInfo;
     Platform targetPlatform;
     GameObject player;
@@ -23,6 +24,7 @@ public class InfoApplier : MonoBehaviour
 
     public void Setup()
     {
+        print("setup");
         JsonReader.ReadJson();
 
         platformInfo = JsonReader.json;
@@ -42,15 +44,16 @@ public class InfoApplier : MonoBehaviour
 
         foreach (Quaternion q in quaternions)
         {
+            isIllusionAngle = false;
+            TogglePlane();
+
             if (Quaternion.Angle(q, angle) == 0)
             {
+                isIllusionAngle = true;
+                TogglePlane();
+                
                 UpdateWalkable();
-                ShowPlane(); // planes need to be active to make illusion
                 return;
-            }
-            else
-            {
-                HidePlane();
             }
         }
     }
@@ -69,27 +72,12 @@ public class InfoApplier : MonoBehaviour
         }
     }
 
-    private void ShowPlane()
+    private void TogglePlane()
     {
-        print("show plane called");
+        print("toggle");
         foreach (GameObject p in plane)
         {
-            if (!p.activeSelf)
-            {
-                p.SetActive(true);
-            }
-        }
-    }
-
-    private void HidePlane()
-    {
-        print("hide plane called");
-        foreach (GameObject p in plane)
-        {
-            if (p.activeSelf)
-            {
-                p.SetActive(false);
-            }
+            p.SetActive(isIllusionAngle);
         }
     }
 }

@@ -32,6 +32,7 @@ public class PlatformController : MonoBehaviour
             }
         }
         isRotating = false;
+        applier.Setup(); // initial setup
     }
 
     // Update is called once per frame
