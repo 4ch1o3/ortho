@@ -14,6 +14,7 @@ public class CurrentSetter : MonoBehaviour
         if (target == null)
         {
             player.currentCube = detector.detectedCube[3];
+            Debug.Log($"currentCube?: {player.currentCube}");
             player.currentAxis = detector.detectedAxis[3];
 
             // TODO: ALIGN AXIS WHEN ROTATED

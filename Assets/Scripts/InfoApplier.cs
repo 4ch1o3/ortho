@@ -8,6 +8,7 @@ public class InfoApplier : MonoBehaviour
     Platform targetPlatform;
     GameObject player;
     Detector detector;
+    List<GameObject> plane = new List<GameObject>();
 
     List<Quaternion> quaternions = new List<Quaternion>();
 
@@ -16,12 +17,13 @@ public class InfoApplier : MonoBehaviour
         player = GameObject.Find("Player");
         detector = player.GetComponent<Detector>();
         targetPlatform = GameObject.Find($"Platform1").GetComponent<Platform>();
+
+        plane = targetPlatform.illusionPlane;
     }
 
     public void Setup()
     {
         JsonReader.ReadJson();
-        // Debug.Log("setup called");
 
         platformInfo = JsonReader.json;
         if (platformInfo == null)
@@ -43,12 +45,13 @@ public class InfoApplier : MonoBehaviour
             if (Quaternion.Angle(q, angle) == 0)
             {
                 UpdateWalkable();
+                ShowPlane(); // planes need to be active to make illusion
                 return;
             }
-            // else
-            // {
-            //     continue;
-            // }
+            else
+            {
+                HidePlane();
+            }
         }
     }
 
@@ -62,6 +65,30 @@ public class InfoApplier : MonoBehaviour
             foreach (var adjacent in cube.adjacents)
             {
                 editTarget.adjacentCubes[adjacent.axis] = GameObject.Find($"{adjacent.walkable}").GetComponent<Walkable>();
+            }
+        }
+    }
+
+    private void ShowPlane()
+    {
+        print("show plane called");
+        foreach (GameObject p in plane)
+        {
+            if (!p.activeSelf)
+            {
+                p.SetActive(true);
+            }
+        }
+    }
+
+    private void HidePlane()
+    {
+        print("hide plane called");
+        foreach (GameObject p in plane)
+        {
+            if (p.activeSelf)
+            {
+                p.SetActive(false);
             }
         }
     }

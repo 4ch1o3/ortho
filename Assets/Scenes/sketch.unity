@@ -598,7 +598,7 @@ GameObject:
   - component: {fileID: 119312393}
   - component: {fileID: 119312392}
   - component: {fileID: 119312395}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: P_Z3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -911,7 +911,7 @@ GameObject:
   - component: {fileID: 201190861}
   - component: {fileID: 201190860}
   - component: {fileID: 201190863}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: P_X1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1184,7 +1184,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &248742947
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1315,9 +1315,9 @@ GameObject:
   - component: {fileID: 263250314}
   - component: {fileID: 263250313}
   - component: {fileID: 263250312}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Plane_Y1(2)
-  m_TagString: Untagged
+  m_TagString: Illusion
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1330,13 +1330,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 263250310}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0.7071068, y: 0, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 4, y: 4.5, z: -3}
-  m_LocalScale: {x: 0.1, y: 1, z: 0.1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1151473060}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!64 &263250312
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1411,7 +1411,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 263250310}
-  m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!43 &283424461
 Mesh:
   m_ObjectHideFlags: 0
@@ -1705,7 +1705,7 @@ GameObject:
   - component: {fileID: 356798392}
   - component: {fileID: 356798391}
   - component: {fileID: 356798390}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: PlayerMesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2409,7 +2409,7 @@ GameObject:
   - component: {fileID: 494615492}
   - component: {fileID: 494615491}
   - component: {fileID: 494615494}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: P_Z2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2557,7 +2557,7 @@ GameObject:
   - component: {fileID: 508601516}
   - component: {fileID: 508601515}
   - component: {fileID: 508601518}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: P_Z4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2870,7 +2870,7 @@ GameObject:
   - component: {fileID: 514732009}
   - component: {fileID: 514732008}
   - component: {fileID: 514732011}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: P_Z4 (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3015,9 +3015,9 @@ GameObject:
   m_Component:
   - component: {fileID: 573062618}
   - component: {fileID: 573062619}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Fixed
-  m_TagString: Fixed Platform
+  m_TagString: Platform
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3055,6 +3055,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isActive: 1
   isFixed: 1
+  illusionPlane: []
   id: 1
   cubes: []
 --- !u!43 &586795414
@@ -3400,7 +3401,7 @@ GameObject:
   - component: {fileID: 683928771}
   - component: {fileID: 683928770}
   - component: {fileID: 683928773}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: P_X3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3548,7 +3549,7 @@ GameObject:
   - component: {fileID: 731978727}
   - component: {fileID: 731978726}
   - component: {fileID: 731978729}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: P_Y1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3696,7 +3697,7 @@ GameObject:
   - component: {fileID: 748193096}
   - component: {fileID: 748193095}
   - component: {fileID: 748193098}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: F_1 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4009,7 +4010,7 @@ GameObject:
   - component: {fileID: 757927831}
   - component: {fileID: 757927830}
   - component: {fileID: 757927833}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: P_Z1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5091,7 +5092,7 @@ GameObject:
   - component: {fileID: 1112321545}
   - component: {fileID: 1112321544}
   - component: {fileID: 1112321547}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: P_X2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5239,7 +5240,7 @@ GameObject:
   - component: {fileID: 1113626969}
   - component: {fileID: 1113626968}
   - component: {fileID: 1113626973}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Origin
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5549,7 +5550,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1151473060}
   - component: {fileID: 1151473061}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Platform1
   m_TagString: Platform
   m_Icon: {fileID: 0}
@@ -5603,6 +5604,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isActive: 1
   isFixed: 0
+  illusionPlane: []
   id: 0
   cubes: []
 --- !u!1 &1237289183
@@ -5618,7 +5620,7 @@ GameObject:
   - component: {fileID: 1237289186}
   - component: {fileID: 1237289185}
   - component: {fileID: 1237289188}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: P_Y1 (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6602,7 +6604,7 @@ GameObject:
   - component: {fileID: 1719574123}
   - component: {fileID: 1719574122}
   - component: {fileID: 1719574125}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: F_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6753,7 +6755,7 @@ GameObject:
   - component: {fileID: 1738129290}
   - component: {fileID: 1738129289}
   - component: {fileID: 1738129291}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6768,14 +6770,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1738129280}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 1, w: 0}
-  m_LocalPosition: {x: 13, y: -4.5, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 13, y: -3.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 356798392}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 180}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1738129283
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6952,7 +6954,7 @@ GameObject:
   - component: {fileID: 1797392266}
   - component: {fileID: 1797392265}
   - component: {fileID: 1797392268}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: P_Y1 (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7100,7 +7102,7 @@ GameObject:
   - component: {fileID: 1837500332}
   - component: {fileID: 1837500331}
   - component: {fileID: 1837500334}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: P_Y1 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7248,7 +7250,7 @@ GameObject:
   - component: {fileID: 1933678592}
   - component: {fileID: 1933678591}
   - component: {fileID: 1933678594}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: F_1 (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7396,7 +7398,7 @@ GameObject:
   - component: {fileID: 1934228128}
   - component: {fileID: 1934228127}
   - component: {fileID: 1934228130}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: P_Z4 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7709,7 +7711,7 @@ GameObject:
   - component: {fileID: 2021660304}
   - component: {fileID: 2021660303}
   - component: {fileID: 2021660306}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: P_Z4 (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -7857,7 +7859,7 @@ GameObject:
   - component: {fileID: 2039310205}
   - component: {fileID: 2039310204}
   - component: {fileID: 2039310207}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: P_X4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8142,7 +8144,7 @@ GameObject:
   - component: {fileID: 2078870351}
   - component: {fileID: 2078870350}
   - component: {fileID: 2078870353}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: F_1 (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8289,9 +8291,9 @@ GameObject:
   - component: {fileID: 2104406068}
   - component: {fileID: 2104406067}
   - component: {fileID: 2104406066}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Plane_Y1(3)
-  m_TagString: Untagged
+  m_TagString: Illusion
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8304,13 +8306,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2104406064}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0.7071068, w: 0.7071068}
+  m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 4.5, y: 4, z: -3}
-  m_LocalScale: {x: 0.10000001, y: 1, z: 0.1}
+  m_LocalScale: {x: 1, y: 1, z: 0.1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1151473060}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -90}
+  m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
 --- !u!64 &2104406066
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -8385,7 +8387,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2104406064}
-  m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

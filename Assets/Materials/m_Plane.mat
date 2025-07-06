@@ -121,7 +121,7 @@ Material:
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
-    - _Max: 1
+    - _Max: 1.2
     - _Metallic: 0
     - _Min: 0.42
     - _OcclusionStrength: 1

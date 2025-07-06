@@ -25,6 +25,8 @@ using UnityEngine;
 
         Vector3 prev = PlayerController.instance.currentAxis; // local
         Vector3 targetDir = target.axis; // local
+        Debug.Log($"prev: {prev}, target: {targetDir}");
+
         if (Vector3.Dot(prev, targetDir) == 1) return;
 
         print("rotation");

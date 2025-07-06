@@ -6,6 +6,7 @@ public class Platform : MonoBehaviour
 {
     public bool isActive = false;
     public bool isFixed = false;
+    public List<GameObject> illusionPlane = new List<GameObject>();
     public int id;
 
     public List<Walkable> cubes = new List<Walkable>();
@@ -24,6 +25,9 @@ public class Platform : MonoBehaviour
             if (transform.GetChild(i).GetComponent<Walkable>() != null)
             {
                 cubes.Add(transform.GetChild(i).GetComponent<Walkable>());
+            }
+            else if (transform.GetChild(i).CompareTag("Illusion")) {
+                illusionPlane.Add(transform.GetChild(i).gameObject);
             }
         }
     }

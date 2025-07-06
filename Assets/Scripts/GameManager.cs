@@ -35,6 +35,7 @@ public class GameManager : MonoBehaviour
         if (isRunning)
         {
             GameObject[] platforms = GameObject.FindGameObjectsWithTag("Platform");
+            
             foreach (GameObject p in platforms)
             {
                 p.transform.position += platformSpeed * Time.fixedDeltaTime * -Vector3.forward;
