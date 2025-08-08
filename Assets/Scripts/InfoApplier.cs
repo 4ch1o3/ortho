@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class InfoApplier : MonoBehaviour
 {
+    public JsonReader jsonReader;
     bool isIllusionAngle = false;
     PlatformFromJson platformInfo;
     Platform targetPlatform;
@@ -17,15 +18,19 @@ public class InfoApplier : MonoBehaviour
     {
         player = GameObject.Find("Player");
         detector = player.GetComponent<Detector>();
-        targetPlatform = GameObject.Find($"Platform1").GetComponent<Platform>();
 
+        // INIT
+        targetPlatform = PlatformController.instance.currentPlatform;
+        jsonReader.ReadJson(targetPlatform.id);
+        // targetPlatform = GameObject.Find($"Platform1").GetComponent<Platform>();
         plane = targetPlatform.illusionPlane;
     }
 
     public void Setup()
     {
-        print("setup");
-        JsonReader.ReadJson();
+        targetPlatform = PlatformController.instance.currentPlatform;
+        Debug.Log($"Setup target: {targetPlatform}");
+        
 
         platformInfo = JsonReader.json;
         if (platformInfo == null)
@@ -46,13 +51,15 @@ public class InfoApplier : MonoBehaviour
         {
             isIllusionAngle = false;
             TogglePlane();
+            CameraStackController.instance.RenderPlanesAsTop();
 
             if (Quaternion.Angle(q, angle) == 0)
             {
                 isIllusionAngle = true;
                 TogglePlane();
-                
                 UpdateWalkable();
+                CameraStackController.instance.RenderPlayerAsTop();
+
                 return;
             }
         }
@@ -74,7 +81,7 @@ public class InfoApplier : MonoBehaviour
 
     private void TogglePlane()
     {
-        print("toggle");
+        // print("toggle");
         foreach (GameObject p in plane)
         {
             p.SetActive(isIllusionAngle);

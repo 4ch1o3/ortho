@@ -15,6 +15,7 @@ public class Detector : MonoBehaviour
     public Vector3[] detectedAxis = new Vector3[6]; // default: Vector3.zero
     public Walkpoint[] detectedPoint = new Walkpoint[6]; // default: null
 
+    
     void GetLocalAxes()
     {
         // NOT INITIALIZAED
@@ -34,7 +35,6 @@ public class Detector : MonoBehaviour
     // CALLED EVERY FRAME BY PLAYERCONTROLLER INSTACE
     public void Detect()
     {
-        Debug.Log("detect");
         ResetDetection();
         // CONVERT AXES FIRST
         GetLocalAxes();
@@ -50,6 +50,8 @@ public class Detector : MonoBehaviour
 
             // HIT
             if (Physics.Raycast(playerRay, out playerHit, 0.51f))
+
+
             {
                 Walkable hitCube = playerHit.transform.GetComponent<Walkable>();
 
@@ -75,7 +77,7 @@ public class Detector : MonoBehaviour
 
     void ResetDetection()
     {
-        print("reset");
+        // print("reset");
         for (int i = 0; i < 6; i++)
         {
             detectedCube[i] = null;

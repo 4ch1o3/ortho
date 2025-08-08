@@ -10,6 +10,11 @@ public class GameManager : MonoBehaviour
     bool isRunning = true;
     public float platformSpeed = 0.2f;
 
+    // temp
+    bool hasSpawned = false;
+    int score = 0;
+
+
     // singleton gamemanager
     void Awake()
     {
@@ -24,7 +29,7 @@ public class GameManager : MonoBehaviour
         // DontDestroyOnLoad(gameObject);
     }
 
-    
+
     void FixedUpdate()
     {
         MovePlatform();
@@ -35,7 +40,7 @@ public class GameManager : MonoBehaviour
         if (isRunning)
         {
             GameObject[] platforms = GameObject.FindGameObjectsWithTag("Platform");
-            
+
             foreach (GameObject p in platforms)
             {
                 p.transform.position += platformSpeed * Time.fixedDeltaTime * -Vector3.forward;
@@ -45,6 +50,16 @@ public class GameManager : MonoBehaviour
         {
             return;
         }
+    }
+
+    public void AddScore()
+    {
+        score += 1;
+    }
+
+    public int GetScore()
+    {
+        return score;
     }
 
     void EndGame()

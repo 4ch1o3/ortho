@@ -15,7 +15,7 @@ public class Pathfinder : MonoBehaviour
     // search path with given axis direction
     public bool Bfs(Walkable startCube, Walkable targetCube, Vector3 dir)
     {
-        if (startCube == targetCube) return false;
+        if (startCube == targetCube) {  return false; };
 
         if (startCube != player.currentCube)
         {
@@ -61,7 +61,9 @@ public class Pathfinder : MonoBehaviour
 
             foreach (Walkable adj in node.adjacentCubes)
             {
+                
                 if (adj == null) continue; // search other adjacent node
+
                 Walkpoint adjPoint = adj.GetPoint(dir);
 
                 if (adjPoint != null) // this node HAS point on the required direction
@@ -72,7 +74,6 @@ public class Pathfinder : MonoBehaviour
                         visited.Add(adj);
                         predecessor.TryAdd(adjPoint, point);
 
-                        // print($"dist {dist}: {adjPoint.parent}");
                     }
                 }
             }

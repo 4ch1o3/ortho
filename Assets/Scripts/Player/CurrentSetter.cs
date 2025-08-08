@@ -5,7 +5,12 @@ public class CurrentSetter : MonoBehaviour
     public Detector detector;
     public PlayerController player;
     public PlayerMover mover;
+    Pathfinder pathfinder;
 
+    void Start()
+    {
+        pathfinder = player.GetComponent<Pathfinder>();
+    }
     public void SelectCurrent(Target target)
     {
         detector.Detect();
@@ -14,7 +19,6 @@ public class CurrentSetter : MonoBehaviour
         if (target == null)
         {
             player.currentCube = detector.detectedCube[3];
-            Debug.Log($"currentCube?: {player.currentCube}");
             player.currentAxis = detector.detectedAxis[3];
 
             // TODO: ALIGN AXIS WHEN ROTATED

@@ -9,6 +9,7 @@ public class Walkable : MonoBehaviour
     public Walkpoint[] points = new Walkpoint[6];
     Vector3[] localAxes = new Vector3[6];
     public Walkable[] adjacentCubes = new Walkable[6];
+    public bool isFixed = false;
 
     float pointOffset = 0.5f; // half of one side of the cube; which is always 1
 
@@ -31,6 +32,11 @@ public class Walkable : MonoBehaviour
 
     void Start()
     {
+        if (GetComponentInParent<Platform>().isFixed)
+        {
+            isFixed = true;
+        }
+
         DetectCubes();
         UpdatePoint();
     }
@@ -89,13 +95,11 @@ public class Walkable : MonoBehaviour
         {
             if (adjacentCubes[i] && points[i].isEnabled)
             {
-                Debug.LogWarning($"{gameObject} on {i}: adjacent exist but point not disabled");
                 // EditorApplication.isPaused = true;
                 points[i].isEnabled = false;
             }
             else if (!adjacentCubes[i] && !points[i].isEnabled)
             {
-                Debug.LogWarning("adjacent not exist but point disabled");
                 // EditorApplication.isPaused = true;
                 points[i].isEnabled = true;
             }
@@ -121,11 +125,15 @@ public class Walkable : MonoBehaviour
             // RAY CASTS TO THE DIRECTION IN WORLD SPACE
             Vector3 rayDirection = transform.TransformDirection(localAxes[i]);
 
-            if (Physics.Raycast(currentPos, rayDirection, out RaycastHit hit, pointOffset * 1.2f))
+            bool rayHit = Physics.Raycast(currentPos, rayDirection, out RaycastHit hit, pointOffset * 1.2f);
+            if (rayHit)
             {
-                if (hit.collider.GetComponent<Walkable>() != null)
+                bool isWalkable = hit.collider.GetComponent<Walkable>() != null;
+                
+                if (isWalkable)
                 {
                     detected[i] = true;
+                    
                     adjacentCubes[i] = hit.collider.GetComponent<Walkable>() != this ? hit.collider.GetComponent<Walkable>() : null;
                 }
             }
@@ -151,7 +159,7 @@ public class Walkable : MonoBehaviour
         } 
     }
 
-    void ClearDetection()
+    protected void ClearDetection()
     {
         for (int i = 0; i < 6; i++)
         {

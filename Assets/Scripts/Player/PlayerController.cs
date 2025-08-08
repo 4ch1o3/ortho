@@ -25,6 +25,7 @@ public class PlayerController : MonoBehaviour
     public Vector3[] axes;
 
     public TMP_Text text;
+    public Animator animator;
 
     public void SetAxes()
     {
@@ -37,6 +38,8 @@ public class PlayerController : MonoBehaviour
 
     void Awake()
     {
+        animator = GetComponent<Animator>();
+        animator.SetBool("isWalking", false);
         if (instance != null)
         {
             Destroy(gameObject);
@@ -60,7 +63,7 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        if (GameManager.instance.isPlatformRotating || GameManager.instance.isPlayerMoving)
+               if (GameManager.instance.isPlatformRotating || GameManager.instance.isPlayerMoving)
         {
             // print($"{GameManager.instance.isPlatformRotating}, {GameManager.instance.isPlayerMoving}");
             return;

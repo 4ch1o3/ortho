@@ -13,7 +13,9 @@ public class Platform : MonoBehaviour
 
     void Awake()
     {
+        cubes.Clear();
         GetWalkableList();
+
     }
 
     void GetWalkableList()
@@ -26,10 +28,20 @@ public class Platform : MonoBehaviour
             {
                 cubes.Add(transform.GetChild(i).GetComponent<Walkable>());
             }
-            else if (transform.GetChild(i).CompareTag("Illusion")) {
+            else if (transform.GetChild(i).CompareTag("Illusion"))
+            {
                 illusionPlane.Add(transform.GetChild(i).gameObject);
             }
         }
+
     }
+
+    void OnDrawGizmos()
+    {
+        if (isFixed) return;
+        Gizmos.color = Color.green;
+        Gizmos.DrawWireCube(transform.position, new Vector3(9f, 9f, 9f));
+    }
+
 
 }

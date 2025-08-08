@@ -2,43 +2,67 @@ using UnityEngine;
 using DG.Tweening;
 using System.Collections.Generic;
 using System.Collections;
-using UnityEditor;
 
 
 public class PlatformController : MonoBehaviour
 {
-    public static Platform currentPlatform;
+    public static PlatformController instance;
+    public Platform currentPlatform;
     public Detector detector;
     CurrentSetter playerCurrentSetter;
     InfoApplier applier;
+
+    public Platform[] initialPlatforms;
+    public Queue<Platform> platformQueue = new Queue<Platform>();
+    Platform pastPlatform;
+    
     bool isRotating = false;
+    public bool playerLandedOnFixed = false;
 
     List<Quaternion> rotations = new List<Quaternion>();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
+        if (gameObject != null)
+        {
+            instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+
         playerCurrentSetter = FindAnyObjectByType<CurrentSetter>();
         applier = FindAnyObjectByType<InfoApplier>();
 
-        Platform[] platforms = FindObjectsByType<Platform>(FindObjectsSortMode.InstanceID);
-        foreach (Platform p in platforms)
+        initialPlatforms = FindObjectsByType<Platform>(FindObjectsSortMode.InstanceID);
+        foreach (Platform p in initialPlatforms)
         {
             if (p.isFixed) continue;
             else
             {
-                currentPlatform = p;
-                break;
+                platformQueue.Enqueue(p);
             }
         }
+        currentPlatform = platformQueue.Peek();
         isRotating = false;
-        applier.Setup(); // initial setup
+    }
+
+    void Start()
+    {
+        if (applier != null)
+        applier.Setup();   
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (!isRotating && !GameManager.instance.isPlayerMoving)
+        UpdateCurrentPlatform();
+
+        if (!isRotating && !GameManager.instance.isPlayerMoving && !currentPlatform.isFixed)
         {
             if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.D))
             {
@@ -55,6 +79,37 @@ public class PlatformController : MonoBehaviour
         }
     }
 
+    void UpdateCurrentPlatform()
+    {
+        if (PlayerController.instance.currentCube == null)
+        {
+            Debug.LogWarning("currentcube null");
+        }
+        Platform playerDetectedPlatform = PlayerController.instance.currentCube.GetComponentInParent<Platform>();
+        if (playerDetectedPlatform == null) return;
+
+        // DETECTED FIXED AT CURRENT POSITION
+        if (!playerLandedOnFixed && playerDetectedPlatform.isFixed)
+        {
+            pastPlatform = platformQueue.Peek();
+            platformQueue.Dequeue();
+            // pastPlatform.gameObject.SetActive( false );
+
+            currentPlatform = platformQueue.Peek();
+            applier.Setup();
+            playerLandedOnFixed = true;
+        }
+        // DETECTED NORMAL AT CURRENT POSITION
+        else if (playerLandedOnFixed && !playerDetectedPlatform.isFixed)
+        {
+            playerLandedOnFixed = false;
+        }
+        else
+        {
+            return;
+        }
+    }
+
     public IEnumerator RotateY()
     {
         if (currentPlatform == null) yield break;
@@ -68,14 +123,13 @@ public class PlatformController : MonoBehaviour
             .SetEase(Ease.InExpo)
             .WaitForCompletion();
 
-        
+
         yield return new WaitForSeconds(0.05f);
-        // Debug.Log(currentPlatform.transform.rotation);
-                
+
         foreach (var cube in currentPlatform.cubes)
             cube.UpdatePoint();
         playerCurrentSetter.SelectCurrent(null);
-        
+
         applier.Setup();
 
         isRotating = false;
@@ -96,7 +150,6 @@ public class PlatformController : MonoBehaviour
 
 
         yield return new WaitForSeconds(0.05f);
-// Debug.Log(currentPlatform.transform.rotation);
 
         foreach (var cube in currentPlatform.cubes)
             cube.UpdatePoint();

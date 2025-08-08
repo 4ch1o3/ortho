@@ -34,13 +34,14 @@ public class TargetInfo
 public class JsonReader : MonoBehaviour
 {
     public static PlatformFromJson json;
-    void Start()
+    void Awake()
     {
-        ReadJson();
+        ReadJson(0);
     }
-    public static void ReadJson()
+    public void ReadJson(int platformId)
     {
-        var loadedJson = Resources.Load<TextAsset>("test");
+        string targetFileName = "platform" + platformId;
+        var loadedJson = Resources.Load<TextAsset>(targetFileName);
         json = JsonUtility.FromJson<PlatformFromJson>(loadedJson.text);
     }
 }

@@ -57,10 +57,12 @@ public class TargetSelector : MonoBehaviour
             Ray mouseRay = Camera.main.ScreenPointToRay(Input.mousePosition);
             RaycastHit mouseHit;
 
+
             // TODO: add indicator on mouse hit
 
             if (Physics.Raycast(mouseRay, out mouseHit))
             {
+
                 Walkable hitCube = mouseHit.transform.GetComponent<Walkable>();
                 // Walkable exists on the position of mouse
                 if (hitCube != null)
@@ -84,6 +86,7 @@ public class TargetSelector : MonoBehaviour
                                 mover.target = null;
                                 target = null;
                             }
+
                         }
 
                         else
@@ -96,10 +99,18 @@ public class TargetSelector : MonoBehaviour
                     }
                     else
                     {
-
+                        print($"{player.currentCube}, {target.cube}, {target.point}");
                     }
 
                 }
+                else
+                {
+                    print(mouseHit.transform.GetComponent<MeshCollider>().name);
+                }
+            }
+            else
+            {
+                print("ray hit nothing");
             }
         }
     }
@@ -110,8 +121,8 @@ public class TargetSelector : MonoBehaviour
         Vector3 cubeLocalAxis = cube.transform.InverseTransformDirection(dir);
         Target target = new Target(cube, dir, cube.GetPoint(cubeLocalAxis));
 
-        print($"dir: {dir}");
-        print($"did set target: {target.point.worldPosition}");
+        // print($"dir: {dir}");
+        // print($"did set target: {target.point.worldPosition}");
         return target;
     }
 }
