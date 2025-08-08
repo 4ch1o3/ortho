@@ -9,7 +9,7 @@ public class GameManager : MonoBehaviour
     public bool isPlayerMoving = false;
 
     bool isRunning = true;
-    public float platformSpeed = 0.2f;
+    float platformSpeed = 1.5f;
 
     int score = 0;
 
@@ -42,13 +42,19 @@ public class GameManager : MonoBehaviour
 
             foreach (GameObject p in platforms)
             {
-                p.transform.position += platformSpeed * Time.fixedDeltaTime * -Vector3.forward;
+                p.transform.position += platformSpeed * Time.fixedDeltaTime * -Vector3.forward * GetSpeedFactor();
             }
         }
         else
         {
             return;
         }
+    }
+
+    float GetSpeedFactor()
+    {
+        if (score < 5) return 1;
+        return ( 1 + score * 0.1f );       
     }
 
     public void AddScore()

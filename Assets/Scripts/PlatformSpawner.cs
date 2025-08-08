@@ -1,4 +1,5 @@
 using System.Collections;
+using UnityEditor;
 using UnityEngine;
 
 // 15개 정도 타입의 플랫폼 미리 prefab화 시켜놓고 % 15로 platform type 찾아서 json 연결 등등...
@@ -7,7 +8,7 @@ public class PlatformSpawner : MonoBehaviour
 {
     public PlatformController controller;
     public Platform platform;
-    public Platform fixedPlatform;
+    private Platform fixedPlatform;
     public Platform[] platforms;
     public Transform spawnerPos;
 
@@ -18,11 +19,22 @@ public class PlatformSpawner : MonoBehaviour
     void Start()
     {
         SpawnInitialPlatform();
+        fixedPlatform = Resources.Load<Platform>("Fixed");
+        if (fixedPlatform == null)
+        {
+            Debug.LogError("fixedplatform not found");
+            EditorApplication.isPlaying = false;
+        }
     }
 
     void SpawnInitialPlatform()
     {
         int randomRotationFactor = Mathf.FloorToInt(Random.Range(-1, 2));
+        while (randomRotationFactor == 0)
+        {
+            randomRotationFactor += Mathf.FloorToInt(Random.Range(-1, 2));
+        }
+
         Quaternion rotation = Quaternion.identity * Quaternion.Euler(0, 90 * randomRotationFactor, 0) * Quaternion.Euler(0, 0, 90 * randomRotationFactor);
 
         lastSpawnedPlatform = Instantiate(platform, spawnerPos.position, rotation);
@@ -38,7 +50,7 @@ public class PlatformSpawner : MonoBehaviour
 
         if (lastSpawnedPlatform.isFixed) // NEXT: normal
         {
-            float interval = (GetLastPlatformSize(lastSpawnedPlatform) + spawnFixedInterval)/ 2;
+            float interval = spawnFixedInterval;
             if (movedDist >= interval)
             {
                 int randomRotationFactor = Mathf.FloorToInt(Random.Range(-1, 2));
@@ -51,8 +63,7 @@ public class PlatformSpawner : MonoBehaviour
         }
         else // NEXT: fixed
         {
-            
-            float interval = (GetLastPlatformSize(lastSpawnedPlatform) + spawnFixedInterval)/ 2;
+            float interval = spawnFixedInterval;
             if (movedDist >= interval)
             {
                 lastSpawnedPlatform = Instantiate(fixedPlatform, spawnerPos.position, Quaternion.identity);

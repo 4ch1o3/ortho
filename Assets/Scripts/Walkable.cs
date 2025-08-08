@@ -145,7 +145,6 @@ public class Walkable : MonoBehaviour
 
         return detected;
     }
-
     public Walkpoint GetPoint(Vector3 localPosition)
     {
         int idx = AxisManager.GetAxisIndex(localPosition);
@@ -164,6 +163,20 @@ public class Walkable : MonoBehaviour
         for (int i = 0; i < 6; i++)
         {
             adjacentCubes[i] = null;
+        }
+    }
+
+    private void OnTriggerEnter(Collider other) {
+        if (other.gameObject.CompareTag("Deadzone"))
+        {
+            if (isFixed)
+            {
+                Destroy(gameObject.GetComponentInParent<Platform>().gameObject);
+                return;
+            }
+
+            EditorApplication.isPaused = true;
+            Debug.Log("Game over");
         }
     }
 
