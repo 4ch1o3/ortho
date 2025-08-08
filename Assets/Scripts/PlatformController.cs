@@ -15,11 +15,10 @@ public class PlatformController : MonoBehaviour
     public Platform[] initialPlatforms;
     public Queue<Platform> platformQueue = new Queue<Platform>();
     Platform pastPlatform;
-    
+
     bool isRotating = false;
     public bool playerLandedOnFixed = false;
 
-    List<Quaternion> rotations = new List<Quaternion>();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -54,7 +53,7 @@ public class PlatformController : MonoBehaviour
     void Start()
     {
         if (applier != null)
-        applier.Setup();   
+            applier.Setup(currentPlatform);
     }
 
     // Update is called once per frame
@@ -93,11 +92,12 @@ public class PlatformController : MonoBehaviour
         {
             pastPlatform = platformQueue.Peek();
             platformQueue.Dequeue();
-            // pastPlatform.gameObject.SetActive( false );
 
             currentPlatform = platformQueue.Peek();
-            applier.Setup();
+            applier.ChangeApplyTarget(currentPlatform);
+            applier.Setup(currentPlatform);
             playerLandedOnFixed = true;
+
         }
         // DETECTED NORMAL AT CURRENT POSITION
         else if (playerLandedOnFixed && !playerDetectedPlatform.isFixed)
@@ -108,6 +108,14 @@ public class PlatformController : MonoBehaviour
         {
             return;
         }
+    }
+
+    public void DisablePastPlatform()
+    {
+        Debug.Log($"disable {pastPlatform}");
+        if (pastPlatform == null) return;
+        pastPlatform.gameObject.SetActive(false);
+        Destroy(pastPlatform.gameObject);
     }
 
     public IEnumerator RotateY()
@@ -130,10 +138,12 @@ public class PlatformController : MonoBehaviour
             cube.UpdatePoint();
         playerCurrentSetter.SelectCurrent(null);
 
-        applier.Setup();
+        applier.ChangeApplyTarget(currentPlatform);
+        applier.Setup(currentPlatform);
 
         isRotating = false;
         GameManager.instance.isPlatformRotating = false;
+        UpdateAllPlatform();
     }
 
     public IEnumerator RotateZ()
@@ -153,11 +163,24 @@ public class PlatformController : MonoBehaviour
 
         foreach (var cube in currentPlatform.cubes)
             cube.UpdatePoint();
-                    // TODO: apply json on walkpoints
+        // TODO: apply json on walkpoints
         playerCurrentSetter.SelectCurrent(null);
-        applier.Setup();
+        applier.Setup(currentPlatform);
 
         isRotating = false;
         GameManager.instance.isPlatformRotating = false;
+        UpdateAllPlatform();
+    }
+
+    void UpdateAllPlatform()
+    {
+        Platform[] allPlatforms = FindObjectsByType<Platform>(FindObjectsSortMode.InstanceID);
+        foreach (Platform p in allPlatforms)
+            {
+                foreach (Walkable w in p.GetComponentsInChildren<Walkable>())
+                {
+                    w.UpdatePoint();
+                }
+        }
     }
 }

@@ -11,7 +11,7 @@ public class UIManager : MonoBehaviour
         gameManager = FindFirstObjectByType<GameManager>();
     }
 
-    void UpdateScore() {
-        scoreText.text = "SCORE " + gameManager.GetScore().ToString();
+    public void UpdateScore() {
+        scoreText.text = "SCORE | " + gameManager.GetScore().ToString();
     }
 }

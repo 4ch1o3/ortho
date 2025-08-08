@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8310783780981504491}
   - component: {fileID: 1072040467247373489}
   - component: {fileID: 6789513266636078554}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Plane_Y1(3)
   m_TagString: Illusion
   m_Icon: {fileID: 0}
@@ -122,7 +122,7 @@ GameObject:
   - component: {fileID: 5217827433328426644}
   - component: {fileID: 7971407290779240141}
   - component: {fileID: 6170701404041451653}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: P_X1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -271,7 +271,7 @@ GameObject:
   - component: {fileID: 1303893388622187203}
   - component: {fileID: 8299221915036125462}
   - component: {fileID: 2158391701045247230}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: P_Z4 (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -420,7 +420,7 @@ GameObject:
   - component: {fileID: 314986013313885201}
   - component: {fileID: 9043628830673213052}
   - component: {fileID: 6922529701207527145}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: P_Z3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -569,7 +569,7 @@ GameObject:
   - component: {fileID: 7337462845787690873}
   - component: {fileID: 2897935363140637661}
   - component: {fileID: 2639083847616566707}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: P_X4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -718,7 +718,7 @@ GameObject:
   - component: {fileID: 1028102357716304638}
   - component: {fileID: 2003495299291174912}
   - component: {fileID: 4425304426252752972}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: P_Z4 (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -867,7 +867,7 @@ GameObject:
   - component: {fileID: 5206560271493443052}
   - component: {fileID: 3097422957764979582}
   - component: {fileID: 3417408171352797932}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: P_Y1 (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1016,7 +1016,7 @@ GameObject:
   - component: {fileID: 1975499613086726841}
   - component: {fileID: 2204417530712571507}
   - component: {fileID: 5077039847563206610}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: P_Z4 (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1165,7 +1165,7 @@ GameObject:
   - component: {fileID: 1390811175732466944}
   - component: {fileID: 7700964256479865848}
   - component: {fileID: 7924647027830087062}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: P_Y1 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1314,7 +1314,7 @@ GameObject:
   - component: {fileID: 5708164670485069231}
   - component: {fileID: 6465270700614047819}
   - component: {fileID: 7663148949013511871}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: P_X3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1463,7 +1463,7 @@ GameObject:
   - component: {fileID: 6121701011209446337}
   - component: {fileID: 725835177371304701}
   - component: {fileID: 8755953149135149029}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: P_Z2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1612,7 +1612,7 @@ GameObject:
   - component: {fileID: 8436349683292596550}
   - component: {fileID: 8204068089163728071}
   - component: {fileID: 3259456289743920769}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: P_X2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1760,7 +1760,7 @@ GameObject:
   - component: {fileID: 1179456617253858355}
   - component: {fileID: 2902567982380483468}
   - component: {fileID: 8369516443494618015}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Plane_Y1(2)
   m_TagString: Illusion
   m_Icon: {fileID: 0}
@@ -1870,7 +1870,7 @@ GameObject:
   - component: {fileID: 4976169211354820778}
   - component: {fileID: 3040773650952659846}
   - component: {fileID: 7594825739297480483}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Origin
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2019,7 +2019,7 @@ GameObject:
   - component: {fileID: 2525264376485306669}
   - component: {fileID: 1114817012226259450}
   - component: {fileID: 8966293140235774258}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: P_Z1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2168,7 +2168,7 @@ GameObject:
   - component: {fileID: 6715743306535264083}
   - component: {fileID: 4110093846842892290}
   - component: {fileID: 1407254591476764924}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: P_Z4 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2317,7 +2317,7 @@ GameObject:
   - component: {fileID: 5789942001538317072}
   - component: {fileID: 4797489820335654069}
   - component: {fileID: 5367757371705048583}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: P_Y1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2521,6 +2521,9 @@ MonoBehaviour:
   illusionPlane: []
   id: 0
   cubes: []
+  bounds:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0, y: 0, z: 0}
 --- !u!1 &8968740163420335234
 GameObject:
   m_ObjectHideFlags: 0
@@ -2534,7 +2537,7 @@ GameObject:
   - component: {fileID: 8845251853852896420}
   - component: {fileID: 6343850091195591928}
   - component: {fileID: 403119715418101349}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: P_Y1 (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2683,7 +2686,7 @@ GameObject:
   - component: {fileID: 7011424143119208792}
   - component: {fileID: 4064476323261890615}
   - component: {fileID: 8893024448660499898}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: P_Z4
   m_TagString: Untagged
   m_Icon: {fileID: 0}

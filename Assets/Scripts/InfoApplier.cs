@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 
@@ -26,11 +27,16 @@ public class InfoApplier : MonoBehaviour
         plane = targetPlatform.illusionPlane;
     }
 
-    public void Setup()
+    public void ChangeApplyTarget(Platform newPlatform)
     {
-        targetPlatform = PlatformController.instance.currentPlatform;
+        targetPlatform = newPlatform;
+        plane = newPlatform.illusionPlane;
+    }
+
+    public void Setup(Platform targetPlatform)
+    {
+        // targetPlatform = PlatformController.instance.currentPlatform;
         Debug.Log($"Setup target: {targetPlatform}");
-        
 
         platformInfo = JsonReader.json;
         if (platformInfo == null)
@@ -46,6 +52,7 @@ public class InfoApplier : MonoBehaviour
         {
             quaternions.Add(new Quaternion(r.value[0], r.value[1], r.value[2], r.value[3]));
         }
+
 
         foreach (Quaternion q in quaternions)
         {
@@ -70,7 +77,8 @@ public class InfoApplier : MonoBehaviour
         foreach (var cube in platformInfo.cubes)
         {
             Walkable editTarget;
-            editTarget = GameObject.Find($"{cube.name}").GetComponent<Walkable>();
+            editTarget = targetPlatform.transform.Find($"{cube.name}").GetComponent<Walkable>();
+            // editTarget = GameObject.Find($"{cube.name}").GetComponent<Walkable>();
 
             foreach (var adjacent in cube.adjacents)
             {

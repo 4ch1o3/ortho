@@ -71,6 +71,8 @@ using UnityEngine;
         // UPDATE DETECTION BEFORE RETURN
         detector.Detect();
         currentSetter.SelectCurrent(null);
+        PlatformController.instance.DisablePastPlatform();
+        
         yield return new WaitForEndOfFrame(); 
     }
 }

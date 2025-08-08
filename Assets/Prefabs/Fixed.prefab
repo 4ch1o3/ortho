@@ -5185,6 +5185,9 @@ MonoBehaviour:
   illusionPlane: []
   id: 0
   cubes: []
+  bounds:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0, y: 0, z: 0}
 --- !u!1 &5851680317550198735
 GameObject:
   m_ObjectHideFlags: 0
@@ -5348,6 +5351,7 @@ GameObject:
   - component: {fileID: 379188922256024489}
   - component: {fileID: 4144399038990153170}
   - component: {fileID: 8809847139972737709}
+  - component: {fileID: 8224000846433140497}
   m_Layer: 0
   m_Name: Checkpoint
   m_TagString: Untagged
@@ -5467,6 +5471,18 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &8224000846433140497
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6025858011593975018}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17a0377cffafa4f8b9349920fc8cea55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6187553301859172070
 GameObject:
   m_ObjectHideFlags: 0

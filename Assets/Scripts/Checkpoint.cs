@@ -16,6 +16,10 @@ public class Checkpoint : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        gameManager.AddScore();
+        if (other.tag == "Player")
+        {
+            gameManager.AddScore();
+            Destroy(gameObject);
+        }
     }
 }

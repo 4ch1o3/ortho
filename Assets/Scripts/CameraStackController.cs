@@ -25,14 +25,9 @@ public class CameraStackController : MonoBehaviour
 
         cameraData = baseCamera.GetUniversalAdditionalCameraData();
         cameraStack = cameraData.cameraStack;
-
-        foreach (Camera c in cameraStack)
-        {
-            Debug.Log(c);
-        }
-
     }
 
+    // TODO: ignore when player is physically behind
     public void RenderPlayerAsTop()
     {
         cameraStack.Remove(playerCamera);

@@ -3,6 +3,7 @@ using UnityEngine;
 public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
+    public UIManager uiManager;
     
     public bool isPlatformRotating = false;
     public bool isPlayerMoving = false;
@@ -10,8 +11,6 @@ public class GameManager : MonoBehaviour
     bool isRunning = true;
     public float platformSpeed = 0.2f;
 
-    // temp
-    bool hasSpawned = false;
     int score = 0;
 
 
@@ -55,6 +54,7 @@ public class GameManager : MonoBehaviour
     public void AddScore()
     {
         score += 1;
+        uiManager.UpdateScore();
     }
 
     public int GetScore()

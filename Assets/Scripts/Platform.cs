@@ -10,11 +10,13 @@ public class Platform : MonoBehaviour
     public int id;
 
     public List<Walkable> cubes = new List<Walkable>();
+    public Bounds bounds;
 
     void Awake()
     {
         cubes.Clear();
         GetWalkableList();
+        CalculateBounds();
 
     }
 
@@ -34,6 +36,17 @@ public class Platform : MonoBehaviour
             }
         }
 
+    }
+
+    
+    Bounds CalculateBounds()
+    {
+        bounds = new Bounds(this.transform.position, Vector3.one);
+        Collider[] colliders = GetComponentsInChildren<Collider>();
+        foreach (Collider c in colliders) {
+            bounds.Encapsulate(c.bounds);
+        }
+        return bounds;
     }
 
     void OnDrawGizmos()

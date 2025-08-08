@@ -9,10 +9,8 @@ public class PlatformSpawner : MonoBehaviour
     public Platform platform;
     public Platform fixedPlatform;
     public Platform[] platforms;
-    private int pivot = 0;
     public Transform spawnerPos;
 
-    public float spawnNormalInterval = 5f;
     public float spawnFixedInterval = 2.5f;
 
     Platform lastSpawnedPlatform;
@@ -40,7 +38,8 @@ public class PlatformSpawner : MonoBehaviour
 
         if (lastSpawnedPlatform.isFixed) // NEXT: normal
         {
-            if (movedDist >= spawnFixedInterval)
+            float interval = (GetLastPlatformSize(lastSpawnedPlatform) + spawnFixedInterval)/ 2;
+            if (movedDist >= interval)
             {
                 int randomRotationFactor = Mathf.FloorToInt(Random.Range(-1, 2));
                 Quaternion rotation = Quaternion.identity * Quaternion.Euler(0, 90 * randomRotationFactor, 0) * Quaternion.Euler(0, 0, 90 * randomRotationFactor);
@@ -52,7 +51,9 @@ public class PlatformSpawner : MonoBehaviour
         }
         else // NEXT: fixed
         {
-            if (movedDist >= spawnNormalInterval)
+            
+            float interval = (GetLastPlatformSize(lastSpawnedPlatform) + spawnFixedInterval)/ 2;
+            if (movedDist >= interval)
             {
                 lastSpawnedPlatform = Instantiate(fixedPlatform, spawnerPos.position, Quaternion.identity);
             }
@@ -60,11 +61,19 @@ public class PlatformSpawner : MonoBehaviour
 
         foreach (Platform p in controller.platformQueue)
         {
-            Debug.Log(p);
             foreach (Walkable w in p.GetComponentsInChildren<Walkable>())
             {
                 w.UpdatePoint();
             }
         }
+    }
+
+    float GetLastPlatformSize(Platform lastSpawnedPlatform)
+    {
+        if (lastSpawnedPlatform.isFixed) return 5f;
+
+        Vector3 lastBoundSize = lastSpawnedPlatform.bounds.size;
+
+        return Mathf.RoundToInt(Mathf.Max(lastBoundSize.x, lastBoundSize.y, lastBoundSize.z));
     }
 }
