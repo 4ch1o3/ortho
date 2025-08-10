@@ -4,13 +4,23 @@ using UnityEngine;
 
 public class CameraController : MonoBehaviour
 {
+    public static CameraController instance;
     public Camera mainCamera;
     public Canvas uiCanvas;
 
     void Awake()
     {
+        if (!instance)
+        {
+            instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+
         mainCamera.transform.position = new Vector3(0, 40, 0);
-        uiCanvas.enabled = false; // 시작할 때 꺼둔다
+        uiCanvas.enabled = false;
     }
 
     void Start()
@@ -25,11 +35,20 @@ public class CameraController : MonoBehaviour
             .SetEase(Ease.OutExpo)
             .WaitForCompletion();
 
-        ShowInterface();
+        ToggleInterface(true);
     }
-    void ShowInterface()
+    void ToggleInterface(bool on)
     {
-        Debug.Log("show");
-        uiCanvas.enabled = true;
+        uiCanvas.enabled = on;
     }
+
+
+    public IEnumerator MoveCameraBeforeGameStart()
+    {
+        ToggleInterface(false);
+        yield return mainCamera.transform
+            .DOMove(new Vector3(0, -40, 0), 2f)
+            .SetEase(Ease.InQuad)
+            .WaitForCompletion(); 
+    } 
 }

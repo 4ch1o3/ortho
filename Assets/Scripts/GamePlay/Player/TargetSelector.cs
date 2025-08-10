@@ -78,7 +78,7 @@ public class TargetSelector : MonoBehaviour
                     if (player.currentCube != null && target.cube != null && target.point != null)
                     {
                         bool pathFound = pathfinder.Bfs(player.currentCube, target.cube, player.currentAxis);
-                        Debug.Log(player.currentAxis);
+                        // Debug.Log(player.currentAxis);
                         if (pathFound)
                         {
                             mover.AlignToTarget();

@@ -2012,7 +2012,7 @@ GameObject:
   - component: {fileID: 300775662}
   - component: {fileID: 300775661}
   m_Layer: 5
-  m_Name: Button_3
+  m_Name: Quit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8177,7 +8177,7 @@ GameObject:
   - component: {fileID: 1167820201}
   - component: {fileID: 1167820200}
   m_Layer: 5
-  m_Name: Button_1
+  m_Name: High score
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9609,7 +9609,7 @@ GameObject:
   - component: {fileID: 1454987188}
   - component: {fileID: 1454987187}
   m_Layer: 5
-  m_Name: Button_2
+  m_Name: Credit
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9942,7 +9942,7 @@ GameObject:
   - component: {fileID: 1484634752}
   - component: {fileID: 1484634755}
   m_Layer: 5
-  m_Name: Button
+  m_Name: Play
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10748,7 +10748,7 @@ GameObject:
   - component: {fileID: 1596785035}
   - component: {fileID: 1596785034}
   - component: {fileID: 1596785033}
-  - component: {fileID: 1596785032}
+  - component: {fileID: 1596785037}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -10756,19 +10756,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1596785032
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1596785031}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0a2cf7e32f1f54d43b4158a8939b1d11, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  scoreText: {fileID: 0}
 --- !u!114 &1596785033
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10852,6 +10839,22 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &1596785037
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1596785031}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d08d0c85aa7042bbb923cce425c53ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gameStartButton: {fileID: 1484634752}
+  highScoreButton: {fileID: 1167820201}
+  showCreditButton: {fileID: 1454987188}
+  quitButton: {fileID: 300775662}
 --- !u!1 &1602808143
 GameObject:
   m_ObjectHideFlags: 0
