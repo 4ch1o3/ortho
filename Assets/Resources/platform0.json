@@ -1,29 +1,33 @@
 {
   "platformId": 0,
-  "type": 0,
-  "quaternions": [
-    { "value": [0, 0, 0, -1] },
-    { "value": [0.5, 0.5, -0.5, -0.5] },
-    { "value": [0.5, 0.5, -0.5, 0.5] },
-    { "value": [0.0, -0.70711, -0.70711, 0.0] },
-    { "value": [0.70711, 0.0, 0.70711, 0.0] },
-    { "value": [0.70711, -0.70711, 0.0, 0.0] }
-  ],
-  "cubes": [
+  "type": 1,
+  "cases": [
     {
-      "name": "P_Y1 (3)",
-      "adjacents": [
-        { "axis": 4, "walkable": "P_Z4 (1)" },
-        { "axis": 5, "walkable": "P_Z3" }
+      "quaternions": [
+        { "value": [0, 0, 0, -1] },
+        { "value": [0.5, 0.5, -0.5, -0.5] },
+        { "value": [0.5, 0.5, -0.5, 0.5] },
+        { "value": [0.0, -0.70711, -0.70711, 0.0] },
+        { "value": [0.70711, 0.0, 0.70711, 0.0] },
+        { "value": [0.70711, -0.70711, 0.0, 0.0] }
+      ],
+      "cubes": [
+        {
+          "name": "P_Y1 (3)",
+          "adjacents": [
+            { "axis": 4, "walkable": "P_Z4 (1)" },
+            { "axis": 5, "walkable": "P_Z3" }
+          ]
+        },
+        {
+          "name": "P_Z3",
+          "adjacents": { "axis": 4, "walkable": "P_Y1 (3)" }
+        },
+        {
+          "name": "P_Z4 (1)",
+          "adjacents": { "axis": 4, "walkable": "P_Y1 (3)" }
+        }
       ]
-    },
-    {
-      "name": "P_Z3",
-      "adjacents": { "axis": 4, "walkable": "P_Y1 (3)" }
-    },
-    {
-      "name": "P_Z4 (1)",
-      "adjacents": { "axis": 4, "walkable": "P_Y1 (3)" }
     }
   ]
 }
