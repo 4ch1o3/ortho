@@ -51,7 +51,7 @@ public class JsonReader : MonoBehaviour
     {
         string targetFileName = "platform" + platformId;
         var loadedJson = Resources.Load<TextAsset>(targetFileName);
-        Debug.Log("$$$Loadedjson" + loadedJson);
+        // Debug.Log("$$$Loadedjson" + loadedJson);
         json = JsonUtility.FromJson<PlatformFromJson>(loadedJson.text);
     }
 }

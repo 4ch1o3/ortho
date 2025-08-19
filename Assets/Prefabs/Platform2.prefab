@@ -13,9 +13,9 @@ GameObject:
   - component: {fileID: 7038810911476244872}
   - component: {fileID: 7066728959356103739}
   - component: {fileID: 3806516356486591046}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: cube_2
-  m_TagString: Untagged
+  m_TagString: Cube
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -241,9 +241,9 @@ GameObject:
   - component: {fileID: 5773005474788328157}
   - component: {fileID: 1026888107532992938}
   - component: {fileID: 4008071216165849485}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: cube_12
-  m_TagString: Untagged
+  m_TagString: Cube
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -390,9 +390,9 @@ GameObject:
   - component: {fileID: 822271053419845613}
   - component: {fileID: 6023598961642426162}
   - component: {fileID: 1975654448255467967}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: cube_23
-  m_TagString: Untagged
+  m_TagString: Cube
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -538,9 +538,9 @@ GameObject:
   - component: {fileID: 3256879645071466434}
   - component: {fileID: 1167412814613666068}
   - component: {fileID: 3627366338431674032}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Quad (1)
-  m_TagString: Untagged
+  m_TagString: Illusion
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -648,9 +648,9 @@ GameObject:
   - component: {fileID: 8750716698093163927}
   - component: {fileID: 3652448486257692635}
   - component: {fileID: 581439724666641505}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: cube_5
-  m_TagString: Untagged
+  m_TagString: Cube
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -797,9 +797,9 @@ GameObject:
   - component: {fileID: 2176702079742768795}
   - component: {fileID: 4510009827361978976}
   - component: {fileID: 5401201255486882567}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: cube_21
-  m_TagString: Untagged
+  m_TagString: Cube
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -946,9 +946,9 @@ GameObject:
   - component: {fileID: 154750319015973365}
   - component: {fileID: 5531279911689139061}
   - component: {fileID: 4445431932973935216}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: cube_4
-  m_TagString: Untagged
+  m_TagString: Cube
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1095,9 +1095,9 @@ GameObject:
   - component: {fileID: 8485076644095930076}
   - component: {fileID: 8967716255448023215}
   - component: {fileID: 2425034934646904138}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: cube_17
-  m_TagString: Untagged
+  m_TagString: Cube
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1244,9 +1244,9 @@ GameObject:
   - component: {fileID: 7542187971850010366}
   - component: {fileID: 8478319895406474146}
   - component: {fileID: 7506954827469601873}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: cube_13
-  m_TagString: Untagged
+  m_TagString: Cube
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1393,9 +1393,9 @@ GameObject:
   - component: {fileID: 8876318234984702824}
   - component: {fileID: 3292152789282000281}
   - component: {fileID: 7816032529583181928}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: cube_11
-  m_TagString: Untagged
+  m_TagString: Cube
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1542,9 +1542,9 @@ GameObject:
   - component: {fileID: 8984403888881108394}
   - component: {fileID: 8740318529971284858}
   - component: {fileID: 1622906048852146140}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: cube_9
-  m_TagString: Untagged
+  m_TagString: Cube
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1691,9 +1691,9 @@ GameObject:
   - component: {fileID: 3687493723995789805}
   - component: {fileID: 2867607240460607503}
   - component: {fileID: 6729901516860345525}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: cube_3
-  m_TagString: Untagged
+  m_TagString: Cube
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1840,9 +1840,9 @@ GameObject:
   - component: {fileID: 2197831676889321143}
   - component: {fileID: 7523062482792236977}
   - component: {fileID: 133060778951753704}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: cube_16
-  m_TagString: Untagged
+  m_TagString: Cube
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1988,9 +1988,9 @@ GameObject:
   - component: {fileID: 1543438225285906457}
   - component: {fileID: 4514191254204732356}
   - component: {fileID: 400374216427659098}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Quad
-  m_TagString: Untagged
+  m_TagString: Illusion
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2098,9 +2098,9 @@ GameObject:
   - component: {fileID: 3263161536974115496}
   - component: {fileID: 5338036697378030555}
   - component: {fileID: 8987624374460412909}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: cube_19
-  m_TagString: Untagged
+  m_TagString: Cube
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2247,9 +2247,9 @@ GameObject:
   - component: {fileID: 3213141655915955956}
   - component: {fileID: 251265440524438488}
   - component: {fileID: 2932342989916091309}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: cube_10
-  m_TagString: Untagged
+  m_TagString: Cube
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2396,9 +2396,9 @@ GameObject:
   - component: {fileID: 6845842547320406295}
   - component: {fileID: 230060058380035574}
   - component: {fileID: 3271731017971252164}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: cube_18
-  m_TagString: Untagged
+  m_TagString: Cube
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2545,9 +2545,9 @@ GameObject:
   - component: {fileID: 1553822391709670970}
   - component: {fileID: 2753975667899206328}
   - component: {fileID: 5367668107567826959}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: cube_1
-  m_TagString: Untagged
+  m_TagString: Cube
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2694,9 +2694,9 @@ GameObject:
   - component: {fileID: 2365868611075434697}
   - component: {fileID: 2917446647477187389}
   - component: {fileID: 5210666366123150096}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: cube_8
-  m_TagString: Untagged
+  m_TagString: Cube
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2843,9 +2843,9 @@ GameObject:
   - component: {fileID: 2280927348842021542}
   - component: {fileID: 5761243589031600910}
   - component: {fileID: 3521840216373118284}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: cube_22
-  m_TagString: Untagged
+  m_TagString: Cube
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2992,9 +2992,9 @@ GameObject:
   - component: {fileID: 1973597359112715160}
   - component: {fileID: 1462276635420964488}
   - component: {fileID: 4573907849808885688}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: cube_14
-  m_TagString: Untagged
+  m_TagString: Cube
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3141,9 +3141,9 @@ GameObject:
   - component: {fileID: 1596564524153171201}
   - component: {fileID: 7628505534284066304}
   - component: {fileID: 9039479061410029338}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: cube_15
-  m_TagString: Untagged
+  m_TagString: Cube
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3290,9 +3290,9 @@ GameObject:
   - component: {fileID: 5355062835871316686}
   - component: {fileID: 802199430850428626}
   - component: {fileID: 1208458929894031650}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: cube_6
-  m_TagString: Untagged
+  m_TagString: Cube
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3439,9 +3439,9 @@ GameObject:
   - component: {fileID: 7733654824250212765}
   - component: {fileID: 4108497629970368105}
   - component: {fileID: 5942561160846222175}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: cube_20
-  m_TagString: Untagged
+  m_TagString: Cube
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3588,9 +3588,9 @@ GameObject:
   - component: {fileID: 3156704992335838830}
   - component: {fileID: 7467845585004642371}
   - component: {fileID: 2219029037792152798}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: cube_7
-  m_TagString: Untagged
+  m_TagString: Cube
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

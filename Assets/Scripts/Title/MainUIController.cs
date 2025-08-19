@@ -27,12 +27,12 @@ public class MainUIController : MonoBehaviour
 
     void showHighScore()
     {
-        Debug.LogWarning("high score not implemented");
+        // Debug.LogWarning("high score not implemented");
     }
 
     void showCredit()
     {
-        Debug.LogWarning("credit not implemented");
+        // Debug.LogWarning("credit not implemented");
     }
 
     void quitGame()

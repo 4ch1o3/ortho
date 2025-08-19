@@ -51,6 +51,8 @@ public class PlayerController : MonoBehaviour
 
 
         SetAxes(); // set player local axis system
+
+        DontDestroyOnLoad(gameObject);
     }
 
     void Start()
@@ -90,7 +92,7 @@ public class PlayerController : MonoBehaviour
         if (collision.gameObject.CompareTag("Deadzone"))
         {
             EditorApplication.isPaused = true;
-            Debug.Log("Game over");
+            // Debug.Log("Game over");
         }
     }
 

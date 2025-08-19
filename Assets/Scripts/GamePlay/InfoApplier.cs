@@ -13,7 +13,7 @@ public class InfoApplier : MonoBehaviour
     Detector detector;
     List<GameObject> plane = new List<GameObject>();
 
-    List<Quaternion> quaternions = new List<Quaternion>();
+    public List<Quaternion> quaternions = new List<Quaternion>();
 
     void Start()
     {
@@ -30,8 +30,9 @@ public class InfoApplier : MonoBehaviour
     public void ChangeApplyTarget(Platform newPlatform)
     {
         targetPlatform = newPlatform;
+        quaternions.Clear();
         jsonReader.ReadJson(targetPlatform.id);
-        Debug.Log("json read try: "+ targetPlatform.id);
+        // Debug.Log("json read try: "+ targetPlatform.id);
         plane = newPlatform.illusionPlane;
     }
 
@@ -41,12 +42,15 @@ public class InfoApplier : MonoBehaviour
         Debug.Log($"Setup target: {targetPlatform}");
 
         platformInfo = JsonReader.json;
+        Debug.Log(platformInfo.targetCases);
         if (platformInfo == null)
         {
-            Debug.Log("null json. stopping");
+            // Debug.Log("null json. stopping");
             EditorApplication.isPaused = true;
             return;
         }
+
+
 
         Quaternion angle = targetPlatform.transform.rotation;
 

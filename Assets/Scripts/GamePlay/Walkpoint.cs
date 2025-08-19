@@ -41,7 +41,7 @@ public class Walkpoint
         if (SceneManager.GetActiveScene() != SceneManager.GetSceneByName("PlayStage")) return;
         if (worldPosition == Vector3.zero)
         {
-            Debug.LogWarning("Invalid point exist");
+            // Debug.LogWarning("Invalid point exist");
             isEnabled = false;
             EditorApplication.isPlaying = false;
         }

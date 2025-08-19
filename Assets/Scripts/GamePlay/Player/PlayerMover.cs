@@ -34,14 +34,14 @@ using UnityEngine;
         if (Vector3.Dot(currentUp, targetUp) > 0.99f) {
             // face to target
             // World
-            Debug.Log("currentUp" + currentUp);
+            // Debug.Log("currentUp" + currentUp);
             return;
         }
 
         Vector3 currentForward = player.transform.forward;
-        Debug.Log("currentForward" + currentForward);
+        // Debug.Log("currentForward" + currentForward);
         Vector3 newForward = Vector3.ProjectOnPlane(currentForward, targetUp);
-        Debug.Log("new Forward" + newForward);
+        // Debug.Log("new Forward" + newForward);
 
         if (newForward.sqrMagnitude < 0.01f)
         {
@@ -58,7 +58,7 @@ using UnityEngine;
     public void FaceToTarget(List<Walkpoint> shortestPath)
     {
         // shortestPath[0] == currentPosition
-        Debug.Log($"first elem in shortestPath: {shortestPath[1].worldPosition}, current: {transform.position}");
+        // Debug.Log($"first elem in shortestPath: {shortestPath[1].worldPosition}, current: {transform.position}");
         Vector3 nextPoint = shortestPath[1].worldPosition;
         Vector3 currentPoint = transform.position;
 
@@ -94,8 +94,8 @@ using UnityEngine;
         // UPDATE DETECTION BEFORE RETURN
         detector.Detect();
         currentSetter.SelectCurrent(null);
-        PlatformController.instance.DisablePastPlatform();
 
         yield return new WaitForEndOfFrame();
+        PlatformController.instance.DisablePastPlatform();
     }
 }

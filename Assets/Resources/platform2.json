@@ -1,7 +1,7 @@
 {
   "platformId": 2,
   "type": 1,
-  "cases": [
+  "targetCases": [
     {
       "quaternions": [
         { "value": [0, 0, 0, -1] },
@@ -15,11 +15,11 @@
       "cubes": [
         {
           "name": "cube_23",
-          "adjacents": [{ "axis": 1, "walkable": "cube4" }]
+          "adjacents": [{ "axis": 1, "walkable": "cube_4" }]
         },
         {
           "name": "cube_4",
-          "adjacents": { "axis": 0, "walkable": "cube23" }
+          "adjacents": { "axis": 0, "walkable": "cube_23" }
         }
       ]
     },
@@ -36,11 +36,11 @@
       "cubes": [
         {
           "name": "cube_1",
-          "adjacents": { "axis": 5, "walkable": "cube12" }
+          "adjacents": { "axis": 5, "walkable": "cube_12" }
         },
         {
           "name": "cube_12",
-          "adjacents": { "axis": 4, "walkable": "cube1" }
+          "adjacents": { "axis": 4, "walkable": "cube_1" }
         }
       ]
     }

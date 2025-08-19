@@ -26,7 +26,7 @@ public class PlatformTester : MonoBehaviour
 
     IEnumerator GetRotationQuaternion()
     {
-        Debug.Log("Quaternion: " + platform.transform.rotation);
+        // Debug.Log("Quaternion: " + platform.transform.rotation);
         yield break;
     }
 }
