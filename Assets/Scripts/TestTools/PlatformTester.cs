@@ -5,6 +5,7 @@ public class PlatformTester : MonoBehaviour
 {
     public Platform platform;
     private Quaternion prevRotation;
+    // int index = 21;
 
     void Start()
     {
@@ -26,7 +27,8 @@ public class PlatformTester : MonoBehaviour
 
     IEnumerator GetRotationQuaternion()
     {
-        // Debug.Log("Quaternion: " + platform.transform.rotation);
+        Debug.Log("Quaternion: " + platform.transform.rotation);
+        // ScreenCapture.CaptureScreenshot($"Screenshots/{index++}-{platform.transform.rotation}-{platform.transform.rotation.eulerAngles}.png");
         yield break;
     }
 }

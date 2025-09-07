@@ -22,5 +22,7 @@ public class Checkpoint : MonoBehaviour
             gameManager.AddScore();
             Destroy(gameObject);
         }
+
+        // Destroy past platform, but check if player's current had been updated
     }
 }

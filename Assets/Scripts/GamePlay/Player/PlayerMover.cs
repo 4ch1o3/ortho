@@ -1,7 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
+
 using DG.Tweening;
-using Unity.VisualScripting;
+
+using UnityEditor;
 using UnityEngine;
     
     public class PlayerMover : MonoBehaviour {
@@ -45,47 +47,53 @@ using UnityEngine;
 
         if (newForward.sqrMagnitude < 0.01f)
         {
-            // Vector3 currentRight = player.transform.right;
-            // newForward = Vector3.ProjectOnPlane(currentRight, targetUp);
-            newForward = currentUp;
+            Vector3 currentRight = player.transform.right;
+            newForward = Vector3.ProjectOnPlane(currentRight, targetUp);
+            // newForward = currentUp;
         }
 
         Quaternion targetRotation = Quaternion.LookRotation(newForward, targetUp);
 
+        EditorApplication.isPaused = true;
         player.transform.rotation = targetRotation;
+        Debug.Log("AlignPlayer:" + player.transform.rotation);
     }
 
-    public void FaceToTarget(List<Walkpoint> shortestPath)
-    {
-        // shortestPath[0] == currentPosition
-        // Debug.Log($"first elem in shortestPath: {shortestPath[1].worldPosition}, current: {transform.position}");
-        Vector3 nextPoint = shortestPath[1].worldPosition;
-        Vector3 currentPoint = transform.position;
-
-        // new forward
-        Vector3 diff = new Vector3(nextPoint.x - currentPoint.x, nextPoint.y - currentPoint.y, nextPoint.z - currentPoint.z);
-
-        Quaternion yawRotation = Quaternion.LookRotation(diff);
-        player.transform.rotation = yawRotation;
-    }
 
     public IEnumerator MovePlayer(List<Walkpoint> shortestPath)
     {
+        // EditorApplication.isPaused = true;
         player.isMoving = true;
         GameManager.instance.isPlayerMoving = true;
         player.animator.SetBool("isWalking", true);
 
-        foreach (Walkpoint point in shortestPath)
-        {
-            while (Vector3.Distance(transform.position, point.worldPosition) > 0.01f)
-            {
-                transform.position = Vector3.MoveTowards(transform.position, point.worldPosition, Time.deltaTime * moveSpeed * 10);
 
-                player.currentPoint = point;
+        for (int i = 1; i < shortestPath.Count; i++)
+        {
+            Vector3 nextPointPos = shortestPath[i].worldPosition;
+
+            // ERROR WHEN MOVING PERPENDICULAR FACES
+            /** Rotation to next node */
+            Vector3 newForward = AxisManager.SnapAxis(nextPointPos - transform.position);
+            Debug.Log($"{newForward}");
+
+
+            Debug.Log("MovePlayer:" + player.transform.rotation);
+            transform.rotation = Quaternion.LookRotation(newForward, transform.up);
+            /***/
+
+            while (Vector3.Distance(transform.position, nextPointPos) > 0.01f)
+            {
+                // Debug.Log($"upwards: {transform.up}, forward: {transform.forward}\nnextPointPos(world): {nextPointPos}, current: {transform.position}");
+                transform.position = Vector3.MoveTowards(transform.position, nextPointPos, Time.deltaTime * moveSpeed * 10);
+
+                player.currentPoint = shortestPath[i];
 
                 yield return null;
             }
+
         }
+
         player.isMoving = false;
         GameManager.instance.isPlayerMoving = false;
         player.animator.SetBool("isWalking", false);

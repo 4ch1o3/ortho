@@ -30,12 +30,14 @@ public class CameraStackController : MonoBehaviour
     // TODO: ignore when player is physically behind
     public void RenderPlayerAsTop()
     {
+        Debug.Log("add player to top of stack");
         cameraStack.Remove(playerCamera);
         cameraStack.Add(playerCamera);
     }
 
     public void RenderPlanesAsTop()
     {
+        Debug.Log("add plane to top of stack");
         cameraStack.Remove(planeCamera);
         cameraStack.Add(planeCamera);
     }

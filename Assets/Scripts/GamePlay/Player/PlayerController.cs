@@ -52,7 +52,6 @@ public class PlayerController : MonoBehaviour
 
         SetAxes(); // set player local axis system
 
-        DontDestroyOnLoad(gameObject);
     }
 
     void Start()
@@ -65,7 +64,9 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-               if (GameManager.instance.isPlatformRotating || GameManager.instance.isPlayerMoving)
+        // if not testing
+        // text.text = $"transform.up: {transform.up}\ntransform.fw: {transform.forward}";
+        if (GameManager.instance.isPlatformRotating || GameManager.instance.isPlayerMoving)
         {
             // print($"{GameManager.instance.isPlatformRotating}, {GameManager.instance.isPlayerMoving}");
             return;
@@ -117,5 +118,7 @@ public class PlayerController : MonoBehaviour
                 // 
             }
         }
+        Gizmos.color = Color.blue;
+        Gizmos.DrawLine(gameObject.transform.position, gameObject.transform.position + gameObject.transform.forward);
     }
 }

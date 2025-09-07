@@ -86,6 +86,7 @@ public class TargetSelector : MonoBehaviour
 
                             if (player.currentAxis == target.axis)
                             {
+                                // mover.AlignToTarget();
                                 StartCoroutine(mover.MovePlayer(pathfinder.shortestPath));
 
                                 currentSetter.SelectCurrent(null);
@@ -111,7 +112,7 @@ public class TargetSelector : MonoBehaviour
                 }
                 else
                 {
-                    // print(mouseHit.transform.GetComponent<MeshCollider>().name);
+                    print(mouseHit.transform.GetComponent<MeshCollider>().name);
                 }
             }
             else

@@ -80,7 +80,7 @@ public class PlatformSpawner : MonoBehaviour
         {
             foreach (Walkable w in p.GetComponentsInChildren<Walkable>())
             {
-                w.UpdatePoint();
+                // w.UpdatePoint();
             }
         }
     }

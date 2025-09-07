@@ -21,11 +21,11 @@
         },
         {
           "name": "P_Z3",
-          "adjacents": { "axis": 4, "walkable": "P_Y1 (3)" }
+          "adjacents": [{ "axis": 4, "walkable": "P_Y1 (3)" }]
         },
         {
           "name": "P_Z4 (1)",
-          "adjacents": { "axis": 4, "walkable": "P_Y1 (3)" }
+          "adjacents": [{ "axis": 4, "walkable": "P_Y1 (3)" }]
         }
       ]
     }

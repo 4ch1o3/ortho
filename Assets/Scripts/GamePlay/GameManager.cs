@@ -9,7 +9,7 @@ public class GameManager : MonoBehaviour
     public bool isPlayerMoving = false;
 
     bool isRunning = true;
-    float platformSpeed = 1.5f;
+    public float platformSpeed = 1.5f;
 
     int score = 0;
 

@@ -159,7 +159,7 @@ public class PlatformController : MonoBehaviour
 
         isRotating = false;
         GameManager.instance.isPlatformRotating = false;
-        UpdateAllPlatform();
+        // UpdateAllPlatform();
     }
 
     public IEnumerator RotateZ()
@@ -179,26 +179,31 @@ public class PlatformController : MonoBehaviour
 
         foreach (var cube in currentPlatform.cubes)
             cube.UpdatePoint();
-        // TODO: apply json on walkpoints
+
 
         if (SceneManager.GetActiveScene() != SceneManager.GetSceneByName("PlayStage")) { isRotating = false; yield break; }
         playerCurrentSetter.SelectCurrent(null);
+
+        applier.ChangeApplyTarget(currentPlatform);
         applier.Setup(currentPlatform);
 
         isRotating = false;
         GameManager.instance.isPlatformRotating = false;
-        UpdateAllPlatform();
+        // UpdateAllPlatform();
     }
 
     void UpdateAllPlatform()
     {
+        Debug.LogWarning("update called");
         Platform[] allPlatforms = FindObjectsByType<Platform>(FindObjectsSortMode.InstanceID);
         foreach (Platform p in allPlatforms)
+        {
+
+
+            foreach (Walkable w in p.GetComponentsInChildren<Walkable>())
             {
-                foreach (Walkable w in p.GetComponentsInChildren<Walkable>())
-                {
-                    w.UpdatePoint();
-                }
+                w.UpdatePoint();
+            }
         }
     }
 }

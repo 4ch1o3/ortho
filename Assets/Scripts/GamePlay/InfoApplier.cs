@@ -39,18 +39,14 @@ public class InfoApplier : MonoBehaviour
     public void Setup(Platform targetPlatform)
     {
         // targetPlatform = PlatformController.instance.currentPlatform;
-        Debug.Log($"Setup target: {targetPlatform}");
 
         platformInfo = JsonReader.json;
-        Debug.Log(platformInfo.targetCases);
         if (platformInfo == null)
         {
             // Debug.Log("null json. stopping");
             EditorApplication.isPaused = true;
             return;
         }
-
-
 
         Quaternion angle = targetPlatform.transform.rotation;
 
@@ -67,7 +63,7 @@ public class InfoApplier : MonoBehaviour
                 TogglePlane();
                 CameraStackController.instance.RenderPlanesAsTop();
 
-                if (Quaternion.Angle(q, angle) == 0)
+                if (Quaternion.Angle(q, angle) < 0.01f)
                 {
                     isIllusionAngle = true;
                     TogglePlane();
@@ -83,17 +79,19 @@ public class InfoApplier : MonoBehaviour
 
     private void UpdateWalkable()
     {
+        Debug.Log(targetPlatform);
         foreach (var targetCase in platformInfo.targetCases)
         {
             foreach (var cube in targetCase.cubes)
             {
                 Walkable editTarget;
                 editTarget = targetPlatform.transform.Find($"{cube.name}").GetComponent<Walkable>();
-                // editTarget = GameObject.Find($"{cube.name}").GetComponent<Walkable>();
+                editTarget = GameObject.Find($"{cube.name}").GetComponent<Walkable>();
 
                 foreach (var adjacent in cube.adjacents)
                 {
                     editTarget.adjacentCubes[adjacent.axis] = GameObject.Find($"{adjacent.walkable}").GetComponent<Walkable>();
+                    Debug.Log($"{editTarget}, {adjacent.walkable}");
                 }
             }
         }
