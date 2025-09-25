@@ -93,6 +93,10 @@ public class TargetSelector : MonoBehaviour
                                 mover.target = null;
                                 target = null;
                             }
+                            else
+                            {
+                                Debug.Log("axis");
+                            }
 
                         }
 

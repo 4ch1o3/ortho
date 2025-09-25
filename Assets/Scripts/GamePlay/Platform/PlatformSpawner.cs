@@ -33,6 +33,7 @@ public class PlatformSpawner : MonoBehaviour
         int index = Random.Range(1, 2);
         return platforms[index];
     }
+    
     void SpawnInitialPlatform()
     {
         int randomRotationFactor = Mathf.FloorToInt(Random.Range(-1, 2));

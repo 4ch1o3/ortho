@@ -6,6 +6,9 @@ public class Platform : MonoBehaviour
 {
     public bool isActive = false;
     public bool isFixed = false;
+    public bool canRotateY = true;
+    public bool canRotateZ = true;
+    
     public List<GameObject> illusionPlane = new List<GameObject>();
     public int id;
 
@@ -16,7 +19,7 @@ public class Platform : MonoBehaviour
     {
         cubes.Clear();
         GetWalkableList();
-        CalculateBounds();
+        // CalculateBounds();
     }
 
     void GetWalkableList()
@@ -38,15 +41,15 @@ public class Platform : MonoBehaviour
     }
 
     
-    Bounds CalculateBounds()
-    {
-        bounds = new Bounds(this.transform.position, Vector3.one);
-        Collider[] colliders = GetComponentsInChildren<Collider>();
-        foreach (Collider c in colliders) {
-            bounds.Encapsulate(c.bounds);
-        }
-        return bounds;
-    }
+    // Bounds CalculateBounds()
+    // {
+    //     bounds = new Bounds(this.transform.position, Vector3.one);
+    //     Collider[] colliders = GetComponentsInChildren<Collider>();
+    //     foreach (Collider c in colliders) {
+    //         bounds.Encapsulate(c.bounds);
+    //     }
+    //     return bounds;
+    // }
 
     void OnDrawGizmos()
     {

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Collections;
 using UnityEngine.SceneManagement;
 using System;
+using UnityEditor;
 
 
 public class PlatformController : MonoBehaviour
@@ -11,6 +12,7 @@ public class PlatformController : MonoBehaviour
     public static PlatformController instance;
     public Platform currentPlatform;
     public Detector detector;
+    public PlayerController player;
     CurrentSetter playerCurrentSetter;
     InfoApplier applier;
     JsonReader jsonReader;
@@ -67,13 +69,13 @@ public class PlatformController : MonoBehaviour
 
         if (!isRotating && !GameManager.instance.isPlayerMoving && !currentPlatform.isFixed)
         {
-            if (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.D))
+            if (currentPlatform.canRotateY && Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.D))
             {
                 GameManager.instance.isPlatformRotating = true;
                 // Rotate Y axis
                 StartCoroutine(RotateY());
             }
-            if (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.S))
+            if (currentPlatform.canRotateZ && Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.S))
             {
                 GameManager.instance.isPlatformRotating = true;
                 // Rotate Z axis
@@ -84,10 +86,20 @@ public class PlatformController : MonoBehaviour
 
     void UpdateCurrentPlatform()
     {
+        // Debug.Log($"PlatformController Update(): current: {currentPlatform}");
         if (SceneManager.GetActiveScene() != SceneManager.GetSceneByName("PlayStage")) return;
+
         if (PlayerController.instance.currentCube == null && !PlayerController.instance.isMoving)
         {
-            // // Debug.LogWarning("currentcube null");
+            try
+            {
+                playerCurrentSetter.SelectCurrent(null);
+            }
+            catch (Exception e)
+            {
+                EditorApplication.isPaused = true;
+                // Debug.Log(e);
+            }
         }
 
         try
@@ -95,37 +107,56 @@ public class PlatformController : MonoBehaviour
             Platform playerDetectedPlatform = PlayerController.instance.currentCube.GetComponentInParent<Platform>();
             if (playerDetectedPlatform == null) return;
 
+            // `playerDetectedPlatform` updates well
+            // `playerLandedOnFixed` doesn't updates well
             // DETECTED FIXED AT CURRENT POSITION
-            if (!playerLandedOnFixed && playerDetectedPlatform.isFixed)
+            Debug.Log($"playerDetectedPlatform: {playerDetectedPlatform}");
+
+            // if (!playerLandedOnFixed && playerDetectedPlatform.isFixed)
+            // {
+            //     pastPlatform = platformQueue.Peek();
+            //     platformQueue.Dequeue();
+
+            //     currentPlatform = platformQueue.Peek();
+            //     Debug.Log($"currentPlatform: {currentPlatform}, currentCube: {player.currentCube}");
+            //     applier.ChangeApplyTarget(currentPlatform);
+            //     applier.Setup(currentPlatform);
+            //     playerLandedOnFixed = true;
+
+            // }
+            // // DETECTED NORMAL AT CURRENT POSITION
+            // else if (playerLandedOnFixed && !playerDetectedPlatform.isFixed)
+            // {
+            //     playerLandedOnFixed = false;
+            // }
+            // else
+            // {
+            //     return;
+            // }
+
+            Debug.Log($"queue front: {platformQueue.Peek()}");
+            // TODO: Update ONCE.
+            if (playerDetectedPlatform.isFixed)
+            // and not updated
             {
-                pastPlatform = platformQueue.Peek();
+                pastPlatform = currentPlatform;
+                Debug.Log($"now past: {pastPlatform}");
                 platformQueue.Dequeue();
 
                 currentPlatform = platformQueue.Peek();
-                applier.ChangeApplyTarget(currentPlatform);
-                applier.Setup(currentPlatform);
-                playerLandedOnFixed = true;
+                Debug.Log($"now current: {currentPlatform}");
+            }
 
-            }
-            // DETECTED NORMAL AT CURRENT POSITION
-            else if (playerLandedOnFixed && !playerDetectedPlatform.isFixed)
-            {
-                playerLandedOnFixed = false;
-            }
-            else
-            {
-                return;
-            }
         }
         catch (NullReferenceException)
         {
-            
+
         }
     }
 
     public void DisablePastPlatform()
     {
-        // Debug.Log($"disable {pastPlatform}");
+        Debug.Log($"disable {pastPlatform}");
         if (pastPlatform == null) return;
         pastPlatform.gameObject.SetActive(false);
         Destroy(pastPlatform.gameObject);

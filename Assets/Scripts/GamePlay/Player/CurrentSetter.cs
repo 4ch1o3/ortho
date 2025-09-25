@@ -1,3 +1,4 @@
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -12,6 +13,7 @@ public class CurrentSetter : MonoBehaviour
     {
         pathfinder = player.GetComponent<Pathfinder>();
     }
+    
     public void SelectCurrent(Target target)
     {
         detector.Detect();
@@ -24,9 +26,16 @@ public class CurrentSetter : MonoBehaviour
             player.currentAxis = detector.detectedAxis[3];
 
             // TODO: ALIGN AXIS WHEN ROTATED
+            if (player.currentCube == null)
+            {
+                Debug.Log($"[{detector.detectedCube[0]}, {detector.detectedCube[1]}, {detector.detectedCube[2]}, {detector.detectedCube[3]}, {detector.detectedCube[4]}, {detector.detectedCube[5]} ]");
+                EditorApplication.isPaused = true;
+            }
             Vector3 cubeLocalAxis = player.currentCube.transform.InverseTransformDirection(player.currentAxis);
 
             player.currentPoint = player.currentCube.GetPoint(cubeLocalAxis);
+
+            Debug.Log($"currentcube: {player.currentCube}");
         }
 
         else

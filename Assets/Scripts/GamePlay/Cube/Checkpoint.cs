@@ -20,9 +20,19 @@ public class Checkpoint : MonoBehaviour
         if (other.tag == "Player")
         {
             gameManager.AddScore();
-            Destroy(gameObject);
+            Debug.Log("Want to destroy platform now");
+            // Destroy(gameObject);
+
+            PlayerController player = other.transform.GetComponent<PlayerController>();
+            if (player)
+            {
+                player.currentCube.GetComponentInParent<Platform>();
+                
+            }
         }
 
+
         // Destroy past platform, but check if player's current had been updated
+
     }
 }

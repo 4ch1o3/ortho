@@ -108,17 +108,20 @@ public class PlayerController : MonoBehaviour
                 if (currentPoint != null)
                 {
                     Gizmos.DrawSphere(currentPoint.worldPosition, 0.2f);
+                    Gizmos.color = Color.yellow;
+                    Gizmos.DrawCube(currentCube.transform.position, Vector3.one);
                 }
 
                 Gizmos.DrawWireCube(currentCube.transform.position, Vector3.one);
                 Gizmos.DrawLine(currentCube.transform.position, currentAxis * 1.2f + currentCube.transform.position);
+
             }
             catch (NullReferenceException)
             {
                 // 
             }
         }
-        Gizmos.color = Color.blue;
-        Gizmos.DrawLine(gameObject.transform.position, gameObject.transform.position + gameObject.transform.forward);
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawLine(gameObject.transform.position + gameObject.transform.up * 1.5f, gameObject.transform.position + gameObject.transform.forward + gameObject.transform.up * 1.5f);
     }
 }

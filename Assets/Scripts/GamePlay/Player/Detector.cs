@@ -1,4 +1,5 @@
 
+using UnityEditor;
 using UnityEngine;
 
 public class Detector : MonoBehaviour
@@ -14,6 +15,8 @@ public class Detector : MonoBehaviour
     // WORLD SPACE
     public Vector3[] detectedAxis = new Vector3[6]; // default: Vector3.zero
     public Walkpoint[] detectedPoint = new Walkpoint[6]; // default: null
+
+    bool isAllNull = true;
 
     
     void GetLocalAxes()
@@ -50,13 +53,12 @@ public class Detector : MonoBehaviour
 
             // HIT
             if (Physics.Raycast(playerRay, out playerHit, 0.51f))
-
-
             {
                 Walkable hitCube = playerHit.transform.GetComponent<Walkable>();
 
                 if (hitCube == null) continue;
 
+                isAllNull = false;
                 detectedCube[i] = hitCube;
 
                 // STORE WORLD SPACE
@@ -69,9 +71,15 @@ public class Detector : MonoBehaviour
             // NO HIT BY PLAYER RAY
             else
             {
-                // currentSetter.SelectCurrent(null);
+                // Debug.LogWarning($"Player Ray cannot detect anything in axis {i}");
             }
 
+        }
+
+        if (isAllNull)
+        {
+            Debug.LogWarning("Detection are all null");
+            EditorApplication.isPlaying = false;
         }
     }
 
