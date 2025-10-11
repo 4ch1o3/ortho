@@ -185,8 +185,8 @@ public class Walkable : MonoBehaviour
                 return;
             }
 
-            EditorApplication.isPaused = true;
-            Debug.Log("Game over");
+           
+            GameManager.instance.EndGame();
         }
     }
 

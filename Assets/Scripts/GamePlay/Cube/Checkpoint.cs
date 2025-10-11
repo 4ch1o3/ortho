@@ -20,13 +20,13 @@ public class Checkpoint : MonoBehaviour
         if (other.tag == "Player")
         {
             gameManager.AddScore();
-            Debug.Log("Want to destroy platform now");
             Destroy(gameObject);
 
             PlayerController player = other.transform.GetComponent<PlayerController>();
             if (player)
             {
-                Debug.Log($"[Checkpoint] player platform: { player.currentCube.GetComponentInParent<Platform>() }"); 
+                Debug.Log($"[Checkpoint] player platform: {player.currentCube.GetComponentInParent<Platform>()}");
+                player.animator.SetBool("isLeaving", true);
             }
             PlatformController.instance.DisablePastPlatform();
         }

@@ -139,9 +139,8 @@ public class PlatformController : MonoBehaviour
         Debug.Log($"disable {pastPlatform}");
         if (pastPlatform == null) return;
         Debug.Log($"[DisablePast] current platform: {currentPlatform}");
-        Debug.Log($"player: {player.GetComponentInParent<Walkable>().GetComponentInParent<Platform>()}");
-        pastPlatform.gameObject.SetActive(false);
-        Destroy(pastPlatform.gameObject);
+
+
     }
 
     public IEnumerator RotateY()
@@ -202,25 +201,7 @@ public class PlatformController : MonoBehaviour
         if (SceneManager.GetActiveScene() != SceneManager.GetSceneByName("PlayStage")) { isRotating = false; yield break; }
         playerCurrentSetter.SelectCurrent();
 
-        
-
         isRotating = false;
         GameManager.instance.isPlatformRotating = false;
-        // UpdateAllPlatform();
-    }
-
-    void UpdateAllPlatform()
-    {
-        Debug.LogWarning("update called");
-        Platform[] allPlatforms = FindObjectsByType<Platform>(FindObjectsSortMode.InstanceID);
-        foreach (Platform p in allPlatforms)
-        {
-
-
-            foreach (Walkable w in p.GetComponentsInChildren<Walkable>())
-            {
-                w.UpdatePoint();
-            }
-        }
     }
 }

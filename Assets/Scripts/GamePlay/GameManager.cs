@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameManager : MonoBehaviour
 {
@@ -68,9 +69,21 @@ public class GameManager : MonoBehaviour
         return score;
     }
 
-    void EndGame()
+    public void EndGame()
     {
+        // call once
+        if (!isRunning) return;
+
+        Debug.Log("Game over");
         isRunning = false;
-        Time.timeScale = 0f;    
+        Time.timeScale = 0f;
+        Destroy(PlayerController.instance.gameObject);
+        uiManager.ShowGameOverPanel();
+
+    }
+
+    public void RestartGame()
+    {
+        SceneManager.LoadScene("PlayStage");
     }
 }

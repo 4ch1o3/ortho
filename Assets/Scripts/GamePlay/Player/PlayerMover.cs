@@ -70,8 +70,6 @@ using UnityEngine;
             /** Rotation to next node */
             Vector3 newForward = AxisManager.SnapAxis(nextPointPos - transform.position);
 
-
-            Debug.Log("MovePlayer:" + player.transform.rotation);
             transform.rotation = Quaternion.LookRotation(newForward, transform.up);
             /***/
 
@@ -102,8 +100,12 @@ using UnityEngine;
     public void JumpToNextPlatform(Platform platform, Walkable cube, Vector3 worldDirection)
     {
         // end jumping animation
+        player.animator.SetBool("isArriving", true);
+        player.animator.SetBool("isLeaving", false);
         player.currentCube = cube;
         player.currentAxis = worldDirection;
         player.currentPoint = cube.GetPoint(worldDirection);
+
+        player.animator.SetBool("isArriving", false);
     }
 }
