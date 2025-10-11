@@ -22,20 +22,34 @@ MonoBehaviour:
     - {x: 0.70710677, y: -0.70710677, z: -0.00000003090862, w: -0.00000003090862}
     - {x: 0.70710677, y: -0.00000003090862, z: -0.70710677, w: -0.00000003090862}
     walkableConnections:
-    - fromCube: {fileID: 5007286262211405734, guid: 95b9d5fe130b247a7a5479c0aa4cc882, type: 3}
-      toCube: {fileID: 4784626914808211433, guid: 4ffd6689422bd4ee5acb9ba999b3bf1d, type: 3}
+    - fromCube: {fileID: 1510656431071421644, guid: 95b9d5fe130b247a7a5479c0aa4cc882, type: 3}
+      toCube: {fileID: 26615700142644927, guid: d9fe7a6e334294e85ae6133d1ad32258, type: 3}
+      axis: 4
+    - fromCube: {fileID: 1510656431071421644, guid: 95b9d5fe130b247a7a5479c0aa4cc882, type: 3}
+      toCube: {fileID: 9203373233171219212, guid: 4ffd6689422bd4ee5acb9ba999b3bf1d, type: 3}
       axis: 5
     illusionPlaneSet:
-    - {fileID: 8212151673300808842, guid: 8b071d21800ff49b38c92af3750443e7, type: 3}
-    - {fileID: 1812066726614153154, guid: 1faa2ceb67c294df1b6ffb1be766aece, type: 3}
-    isPlayerOnTop: 1
+    - {fileID: 7890779201281091590, guid: 8b071d21800ff49b38c92af3750443e7, type: 3}
+    - {fileID: 7796007921770793929, guid: 1faa2ceb67c294df1b6ffb1be766aece, type: 3}
+    - {fileID: 4186542140155313258, guid: 119a82b3b142f4c478ae981b1ba1c95a, type: 3}
+    - {fileID: 5145258022199564050, guid: 3c2ebbc52d2ff473180ee8c3ee97c0db, type: 3}
+    - {fileID: 5908160672449890246, guid: cbd1b6d0ea167460ebeaf6af22f55095, type: 3}
+    - {fileID: 7748185107136295511, guid: cdfd0c7fea1f44ceca4c3c2eaeb25465, type: 3}
+    - {fileID: 1646546557527121337, guid: e8ae2f9ebe81a4f5a9d39dd83fe60ad6, type: 3}
+    - {fileID: 7780651542606704379, guid: 2afd69b88fd65409794d9521c2d97cce, type: 3}
+    - {fileID: 6224465058888471992, guid: 8910a24fe3a1a442ca0227e619776aa2, type: 3}
+    - {fileID: 803029326022314324, guid: 9acc95e3c43724d09b2ca0ad849f56cd, type: 3}
+    - {fileID: 236425041001721603, guid: 3093282836ce64f80a46afc7f376ff7e, type: 3}
+    isPlayerOnTop: 0
   - illusionAngles:
     - {x: 0.00000003090862, y: 0.70710677, z: 0.70710677, w: -0.00000003090862}
     walkableConnections:
-    - fromCube: {fileID: 5007286262211405734, guid: 95b9d5fe130b247a7a5479c0aa4cc882, type: 3}
-      toCube: {fileID: 4784626914808211433, guid: 4ffd6689422bd4ee5acb9ba999b3bf1d, type: 3}
+    - fromCube: {fileID: 0}
+      toCube: {fileID: 0}
       axis: 5
-    illusionPlaneSet:
-    - {fileID: 8212151673300808842, guid: 8b071d21800ff49b38c92af3750443e7, type: 3}
-    - {fileID: 1812066726614153154, guid: 1faa2ceb67c294df1b6ffb1be766aece, type: 3}
+    illusionPlaneSet: []
     isPlayerOnTop: 0
+  canRotateY: 1
+  canRotateZ: 1
+  startCube: {fileID: 1561381724485162582, guid: 59552bfb0f9be4011b1733b2a4d631b9, type: 3}
+  startLocalAxis: {x: -1, y: 0, z: 0}

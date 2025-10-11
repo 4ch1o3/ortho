@@ -23,6 +23,7 @@ public class PlatformController : MonoBehaviour
 
     bool isRotating = false;
     public bool playerLandedOnFixed = false;
+    private bool hasPlayerLeftCurrent = false;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -69,13 +70,13 @@ public class PlatformController : MonoBehaviour
 
         if (!isRotating && !GameManager.instance.isPlayerMoving && !currentPlatform.isFixed)
         {
-            if (currentPlatform.canRotateY && Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.D))
+            if (currentPlatform.GetComponent<IllusionStateApplier>().platformData.canRotateY && Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.D))
             {
                 GameManager.instance.isPlatformRotating = true;
                 // Rotate Y axis
                 StartCoroutine(RotateY());
             }
-            if (currentPlatform.canRotateZ && Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.S))
+            if (currentPlatform.GetComponent<IllusionStateApplier>().platformData.canRotateZ && Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.S))
             {
                 GameManager.instance.isPlatformRotating = true;
                 // Rotate Z axis
@@ -89,75 +90,56 @@ public class PlatformController : MonoBehaviour
         // Debug.Log($"PlatformController Update(): current: {currentPlatform}");
         if (SceneManager.GetActiveScene() != SceneManager.GetSceneByName("PlayStage")) return;
 
-        if (PlayerController.instance.currentCube == null && !PlayerController.instance.isMoving)
+        if (PlayerController.instance.currentCube == null)
         {
-            try
+            return;
+        }
+
+        Platform playerDetectedPlatform = PlayerController.instance.currentCube.GetComponentInParent<Platform>();
+        if (playerDetectedPlatform == null)
+        {
+            Debug.LogWarning("[PlatformController/UpdateCurrentPlatform] Cannot find parent platform");
+        }
+
+        if (playerDetectedPlatform == currentPlatform)
+        {
+            if (hasPlayerLeftCurrent)
             {
-                playerCurrentSetter.SelectCurrent(null);
+                Debug.Log("Player has returned to current controllable platform");
+                hasPlayerLeftCurrent = false;
             }
-            catch (Exception e)
+            return;
+        }
+
+        if (playerDetectedPlatform.isFixed && !hasPlayerLeftCurrent)
+        {
+            hasPlayerLeftCurrent = true;
+
+            if (platformQueue.Count > 0)
             {
-                EditorApplication.isPaused = true;
-                // Debug.Log(e);
+                pastPlatform = platformQueue.Dequeue();
+                Debug.Log($"[PlatformController/UpdateCurrentPlatform] past platform: {pastPlatform.name}");
+
+                if (platformQueue.Count > 0)
+                {
+                    currentPlatform = platformQueue.Peek();
+                }
+                else
+                {
+                    Debug.Log($"[PlatformController/UpdateCurrentPlatform] No platform left in the queue");
+                    currentPlatform = null;
+                }
             }
         }
 
-        try
-        {
-            Platform playerDetectedPlatform = PlayerController.instance.currentCube.GetComponentInParent<Platform>();
-            if (playerDetectedPlatform == null) return;
-
-            // `playerDetectedPlatform` updates well
-            // `playerLandedOnFixed` doesn't updates well
-            // DETECTED FIXED AT CURRENT POSITION
-            Debug.Log($"playerDetectedPlatform: {playerDetectedPlatform}");
-
-            // if (!playerLandedOnFixed && playerDetectedPlatform.isFixed)
-            // {
-            //     pastPlatform = platformQueue.Peek();
-            //     platformQueue.Dequeue();
-
-            //     currentPlatform = platformQueue.Peek();
-            //     Debug.Log($"currentPlatform: {currentPlatform}, currentCube: {player.currentCube}");
-            //     applier.ChangeApplyTarget(currentPlatform);
-            //     applier.Setup(currentPlatform);
-            //     playerLandedOnFixed = true;
-
-            // }
-            // // DETECTED NORMAL AT CURRENT POSITION
-            // else if (playerLandedOnFixed && !playerDetectedPlatform.isFixed)
-            // {
-            //     playerLandedOnFixed = false;
-            // }
-            // else
-            // {
-            //     return;
-            // }
-
-            Debug.Log($"queue front: {platformQueue.Peek()}");
-            // TODO: Update ONCE.
-            if (playerDetectedPlatform.isFixed)
-            // and not updated
-            {
-                pastPlatform = currentPlatform;
-                Debug.Log($"now past: {pastPlatform}");
-                platformQueue.Dequeue();
-
-                currentPlatform = platformQueue.Peek();
-                Debug.Log($"now current: {currentPlatform}");
-            }
-
-        }
-        catch (NullReferenceException)
-        {
-
-        }
     }
 
     public void DisablePastPlatform()
     {
         Debug.Log($"disable {pastPlatform}");
         if (pastPlatform == null) return;
+        Debug.Log($"[DisablePast] current platform: {currentPlatform}");
+        Debug.Log($"player: {player.GetComponentInParent<Walkable>().GetComponentInParent<Platform>()}");
         pastPlatform.gameObject.SetActive(false);
         Destroy(pastPlatform.gameObject);
     }
@@ -181,12 +163,13 @@ public class PlatformController : MonoBehaviour
         foreach (var cube in currentPlatform.cubes)
             cube.UpdatePoint();
 
+        if (currentPlatform.GetComponent<IllusionStateApplier>())
+        {
+            currentPlatform.GetComponent<IllusionStateApplier>().OnRotationFinished();
+        }
 
         if (SceneManager.GetActiveScene() != SceneManager.GetSceneByName("PlayStage")) { isRotating = false; yield break; }
-        playerCurrentSetter.SelectCurrent(null);
-
-        applier.ChangeApplyTarget(currentPlatform);
-        applier.Setup(currentPlatform);
+        playerCurrentSetter.SelectCurrent();
 
         isRotating = false;
         GameManager.instance.isPlatformRotating = false;
@@ -211,12 +194,15 @@ public class PlatformController : MonoBehaviour
         foreach (var cube in currentPlatform.cubes)
             cube.UpdatePoint();
 
+        if (currentPlatform.GetComponent<IllusionStateApplier>())
+        {
+            currentPlatform.GetComponent<IllusionStateApplier>().OnRotationFinished();
+        }
 
         if (SceneManager.GetActiveScene() != SceneManager.GetSceneByName("PlayStage")) { isRotating = false; yield break; }
-        playerCurrentSetter.SelectCurrent(null);
+        playerCurrentSetter.SelectCurrent();
 
-        applier.ChangeApplyTarget(currentPlatform);
-        applier.Setup(currentPlatform);
+        
 
         isRotating = false;
         GameManager.instance.isPlatformRotating = false;

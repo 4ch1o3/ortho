@@ -59,9 +59,6 @@ public class TargetSelector : MonoBehaviour
             Ray mouseRay = Camera.main.ScreenPointToRay(Input.mousePosition);
             RaycastHit mouseHit;
 
-
-            // TODO: add indicator on mouse hit
-
             if (Physics.Raycast(mouseRay, out mouseHit))
             {
 
@@ -69,11 +66,12 @@ public class TargetSelector : MonoBehaviour
                 // Walkable exists on the position of mouse
                 if (hitCube != null)
                 {
-                    // DONT MAKE TARGET WHEN NORMAL IS NOT IN PLAYER'S DETECTED AXIS
-
-                    // MAKE TARGET
                     target = SetTarget(hitCube, mouseHit.normal);
-                    currentSetter.SelectCurrent(target);
+                    if (!currentSetter.SelectCurrent(target, mouseHit.normal))
+                    {
+                        Debug.Log("[TargetSelector] SelectCurrent Failed.");
+                        return;
+                    }
 
                     if (player.currentCube != null && target.cube != null && target.point != null)
                     {
@@ -89,7 +87,7 @@ public class TargetSelector : MonoBehaviour
                                 // mover.AlignToTarget();
                                 StartCoroutine(mover.MovePlayer(pathfinder.shortestPath));
 
-                                currentSetter.SelectCurrent(null);
+                                currentSetter.SelectCurrent();
                                 mover.target = null;
                                 target = null;
                             }

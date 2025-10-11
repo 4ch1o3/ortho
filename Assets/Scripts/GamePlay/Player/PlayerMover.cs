@@ -27,6 +27,8 @@ using UnityEngine;
     public void AlignToTarget()
     {
         target = player.GetComponent<TargetSelector>().target;
+        Debug.Log("[PlayerMover] target:" + target.axis);
+
         if (target == null) return;
 
         Vector3 currentUp = player.transform.up;
@@ -92,8 +94,16 @@ using UnityEngine;
 
         // UPDATE DETECTION BEFORE RETURN
         detector.Detect();
-        currentSetter.SelectCurrent(null);
+        currentSetter.SelectCurrent();
 
         yield return new WaitForEndOfFrame();
+    }
+
+    public void JumpToNextPlatform(Platform platform, Walkable cube, Vector3 worldDirection)
+    {
+        // end jumping animation
+        player.currentCube = cube;
+        player.currentAxis = worldDirection;
+        player.currentPoint = cube.GetPoint(worldDirection);
     }
 }

@@ -6,8 +6,7 @@ public class Platform : MonoBehaviour
 {
     public bool isActive = false;
     public bool isFixed = false;
-    public bool canRotateY = true;
-    public bool canRotateZ = true;
+
     
     public List<GameObject> illusionPlane = new List<GameObject>();
     public int id;

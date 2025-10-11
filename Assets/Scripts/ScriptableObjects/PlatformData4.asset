@@ -14,4 +14,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   platformId: 4
   platformType: 1
-  illusionStates: []
+  illusionStates:
+  - illusionAngles:
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: 0.49999997, y: 0.49999997, z: 0.49999997, w: -0.49999997}
+    - {x: -0.49999997, y: -0.49999997, z: 0.49999997, w: -0.49999997}
+    - {x: 0.00000003090862, y: 0.70710677, z: 0.70710677, w: -0.00000003090862}
+    - {x: 0.70710677, y: -0.00000003090862, z: -0.70710677, w: -0.00000003090862}
+    - {x: 0.70710677, y: -0.70710677, z: -0.000000061817246, w: -1.0658141e-14}
+    walkableConnections:
+    - fromCube: {fileID: -5948738940509374886, guid: 9afc1840637e74fd3bacdb31b9ddda11, type: 3}
+      toCube: {fileID: 668882546287154178, guid: 25fcbb3f5cb1d46f9a98a00b4dfc0d2d, type: 3}
+      axis: 1
+    illusionPlaneSet: []
+    isPlayerOnTop: 0
+  - illusionAngles:
+    - {x: 0.49999997, y: 0.49999997, z: 0.49999997, w: -0.49999997}
+    - {x: 0, y: 0, z: 0.70710677, w: 0.70710677}
+    - {x: 0.70710677, y: 0, z: 0, w: 0.70710677}
+    - {x: -0.70710677, y: -0.00000003090862, z: -0.70710677, w: 0.00000003090862}
+    - {x: 0.00000003090862, y: 0.70710677, z: 0.70710677, w: -0.00000003090862}
+    - {x: -0.49999997, y: 0.49999997, z: 0.49999997, w: 0.49999997}
+    walkableConnections:
+    - fromCube: {fileID: -5948738940509374886, guid: 9afc1840637e74fd3bacdb31b9ddda11, type: 3}
+      toCube: {fileID: 8611058670749479880, guid: b4cf94e337e704afd9c4b999073e1c02, type: 3}
+      axis: 3
+    illusionPlaneSet: []
+    isPlayerOnTop: 0
+  canRotateY: 1
+  canRotateZ: 1
+  startCube: {fileID: -7745388944877509512, guid: df4abc097341e4028ac95f197afa4650, type: 3}
+  startLocalAxis: {x: 1, y: 0, z: 0}

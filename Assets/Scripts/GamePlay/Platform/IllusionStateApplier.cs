@@ -34,11 +34,10 @@ public class IllusionStateApplier : MonoBehaviour
 
         foreach (var state in platformData.illusionStates)
         {
-            Debug.Log($"[StateApplier] [{string.Join(", ", state.illusionAngles.Select(q => q.ToString()))}] and {currentRotation}");
+            // Debug.Log($"[StateApplier] [{string.Join(", ", state.illusionAngles.Select(q => q.ToString()))}] and {currentRotation}");
 
             if (state.illusionAngles.Any(q => Quaternion.Angle(q, currentRotation) < 0.01f))
             {
-                Debug.Log("[StateApplier] something is true");
                 ApplyIllusion(state);
                 isIllusionActive = true;
                 break;
@@ -48,6 +47,7 @@ public class IllusionStateApplier : MonoBehaviour
         // NO CONDITION FOUND
         if (!isIllusionActive)
         {
+            Debug.Log("[StateApplier] no condition found, set planes to false");
             foreach (var plane in platform.illusionPlane)
             {
                 plane.SetActive(false);
@@ -57,6 +57,7 @@ public class IllusionStateApplier : MonoBehaviour
 
     private void ApplyIllusion(IllusionState state)
     {
+        Debug.Log($"[IllusionStateApplier] ApplyIllusion on {platform}");
         if (state.isPlayerOnTop)
         {
             CameraStackController.instance.RenderPlayerAsTop();
@@ -66,24 +67,34 @@ public class IllusionStateApplier : MonoBehaviour
             CameraStackController.instance.RenderPlanesAsTop();
         }
 
-        foreach (var plane in state.illusionPlaneSet)
+        foreach (var plane in platform.illusionPlane)
         {
-            plane.SetActive(true);
-            Debug.Log($"[StateApplier] {string.Join(", ", state.illusionPlaneSet.Select(q => q.ToString()))} planes should be shown");
+            if (state.illusionPlaneSet.Any(statePlane => statePlane.name == plane.name))
+            {
+                plane.SetActive(true);
+            }
         }
 
         foreach (var connection in state.walkableConnections)
         {
-            connection.fromCube.adjacentCubes[connection.axis] = connection.toCube;
-            // positive axis
-            if (connection.axis % 2 == 0)
+            Walkable fromCube = platform.cubes.FirstOrDefault(c => c.name == connection.fromCube.name);
+            Walkable toCube = platform.cubes.FirstOrDefault(c => c.name == connection.toCube.name);
+
+            if (fromCube != null && toCube != null)
             {
-                connection.toCube.adjacentCubes[connection.axis + 1] = connection.fromCube;
-            }
-            // negative axis
-            else
-            {
-                connection.toCube.adjacentCubes[connection.axis - 1] = connection.fromCube;
+                fromCube.adjacentCubes[connection.axis] = toCube;
+                Debug.Log($"result: {fromCube.name}, {fromCube.adjacentCubes[connection.axis]} on {connection.axis}");
+
+                if (connection.axis % 2 == 0) // Positive axis
+                {
+                    toCube.adjacentCubes[connection.axis + 1] = fromCube;
+                    Debug.Log($"result: {toCube.name}, {toCube.adjacentCubes[connection.axis + 1]} on {connection.axis+1}");
+                }
+                else // Negative axis
+                {
+                    toCube.adjacentCubes[connection.axis - 1] = fromCube;
+                    Debug.Log($"result: {toCube.name}, {toCube.adjacentCubes[connection.axis - 1]} on {connection.axis-1}");
+                }
             }
         }
     }
@@ -97,10 +108,10 @@ public class IllusionStateApplier : MonoBehaviour
             plane.SetActive(false);
         }
 
-        foreach (var cube in platform.cubes)
-        {
-            cube.ClearAdjacent();
-        }
+        // foreach (var cube in platform.cubes)
+        // {
+        //     cube.ClearAdjacent();
+        // }
 
         Debug.Log($"Platform {platform} illusion state CLEARED");
     }

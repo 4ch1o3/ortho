@@ -1,6 +1,7 @@
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.SocialPlatforms;
 
 public class CurrentSetter : MonoBehaviour
 {
@@ -13,62 +14,88 @@ public class CurrentSetter : MonoBehaviour
     {
         pathfinder = player.GetComponent<Pathfinder>();
     }
-    
-    public void SelectCurrent(Target target)
+
+    public bool SelectCurrent()
     {
         detector.Detect();
-        // print("SelectCurrent called");
-        // DEFAULT CASE
 
-        if (target == null)
+        Walkable bestCube = null;
+        Vector3 bestPoint = Vector3.zero;
+        Vector3 bestAxis = Vector3.zero;
+        float bestScore = -1f;
+        for (int i = 0; i < 6; i++)
         {
-            player.currentCube = detector.detectedCube[3];
-            player.currentAxis = detector.detectedAxis[3];
-
-            // TODO: ALIGN AXIS WHEN ROTATED
-            if (player.currentCube == null)
+            if (detector.detectedCube[i] != null)
             {
-                Debug.Log($"[{detector.detectedCube[0]}, {detector.detectedCube[1]}, {detector.detectedCube[2]}, {detector.detectedCube[3]}, {detector.detectedCube[4]}, {detector.detectedCube[5]} ]");
-                EditorApplication.isPaused = true;
-            }
-            Vector3 cubeLocalAxis = player.currentCube.transform.InverseTransformDirection(player.currentAxis);
+                float alignmentScore = Vector3.Dot(transform.up, detector.detectedAxis[i]);
 
-            player.currentPoint = player.currentCube.GetPoint(cubeLocalAxis);
-
-            Debug.Log($"currentcube: {player.currentCube}");
-        }
-
-        else
-        {
-            // GET AXIS(LOCAL POINT) OF TARGET
-            // FIND IF A DETECTION ALIGNS WITH THE TARGET
-            // IF TRUE SET INDEX 
-            for (int i = 0; i < 6; i++)
-            {
-                Vector3 axis = detector.detectedAxis[i];
-                if (axis == target.axis && player.currentCube != target.cube)
+                if (alignmentScore > bestScore)
                 {
-                    player.currentCube = detector.detectedCube[i];
-
-                    // ROTATE FIRST AND UPDATE CURRENT AXIS
-                    mover.AlignToTarget();
-
-                    // WORLD
-                    player.currentAxis = detector.detectedAxis[i];
-
-                    Vector3 localAxis = transform.InverseTransformDirection(player.currentAxis);
-                    // GET POINT IN WALKABLE-LOCAL SPACE
-                    player.currentPoint = player.currentCube.GetPoint(localAxis);
-
-                    if (player.currentPoint != null)
-                    {
-                        // MOVE TO NEW CURRENT POSITION
-                        player.transform.position = player.currentPoint.worldPosition;
-                    }
-
-
+                    bestScore = alignmentScore;
+                    bestCube = detector.detectedCube[i];
+                    bestPoint = detector.detectedPoint[i].worldPosition;
+                    bestAxis = detector.detectedAxis[i];
                 }
             }
         }
+
+        if (bestCube != null)
+        {
+            player.currentCube = bestCube;
+            player.currentAxis = bestAxis;
+            Vector3 localAxis = transform.InverseTransformDirection(bestAxis);
+            player.currentPoint = player.currentCube.GetPoint(localAxis);
+            Debug.Log($"[CurrentSetter] New current selected: {bestCube.name}");
+            return true;
+        }
+        else
+        {
+            Debug.LogWarning("[CurrentSetter] Failed to find any walkable ground.");
+            return false;
+
+        }
+    }
+
+    // targetAxis is world direction
+    public bool SelectCurrent(Target target, Vector3 targetAxis)
+    {
+        detector.Detect();
+
+        if (target == null || player.currentCube == null) return SelectCurrent();
+        
+        if (target.cube.GetPoint(targetAxis) == null)
+        {
+            Debug.Log("[SelectCurrent] there is no point");
+            return false;
+        }
+
+        // VALID target cube, axis, and currentCube
+        // search if targetaxis is included in detection
+        int targetAxisIndex = -1;
+        for (int i = 0; i < 6; i++)
+        {
+            Debug.Log($"[SelectCurrent] ith detection: {detector.detectedAxis[i]}, target: {targetAxis}");
+            if (detector.detectedAxis[i] == targetAxis)
+            {
+                targetAxisIndex = i;
+                break;
+            }
+        }
+
+        if (targetAxisIndex != -1)
+        {
+            player.currentCube = detector.detectedCube[targetAxisIndex];
+            player.currentAxis = detector.detectedAxis[targetAxisIndex];
+            // Vector3 localAxis = transform.InverseTransformDirection(player.currentAxis);
+            // player.currentPoint = player.currentCube.GetPoint(localAxis);
+            player.currentPoint = detector.detectedPoint[targetAxisIndex];
+
+            Debug.Log($"[CurrentSetter] currentCube: {player.currentCube}, current Axis(world): {player.currentAxis}, point: {player.currentPoint}");
+            player.transform.position = player.currentPoint.worldPosition;
+
+            return true;
+        }
+
+        return false;
     }
 }

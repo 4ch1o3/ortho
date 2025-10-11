@@ -72,6 +72,8 @@ public class Walkable : MonoBehaviour
             points[i].isEnabled = true;
             points[i].localPosition = AxisManager.GetAxisByIndex(i);
         }
+
+        
     }
 
 
@@ -106,6 +108,14 @@ public class Walkable : MonoBehaviour
             else
             {
                 continue;
+            }
+        }
+        if (isFixed)
+        {
+            for (int i = 0; i < 6; i++)
+            {
+                if (i == 2) continue;
+                points[i].isEnabled = false;
             }
         }
     }

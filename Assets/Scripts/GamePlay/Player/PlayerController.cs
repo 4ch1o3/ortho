@@ -59,7 +59,7 @@ public class PlayerController : MonoBehaviour
         Vector3 initialPosition = transform.position;
         transform.position = initialPosition; // init
         detector.Detect();
-        currentSetter.SelectCurrent(null);
+        currentSetter.SelectCurrent();
     }
 
     void Update()

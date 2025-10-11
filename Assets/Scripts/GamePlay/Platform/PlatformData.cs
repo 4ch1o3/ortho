@@ -27,4 +27,8 @@ public class PlatformData : ScriptableObject
     public int platformId;
     public int platformType;
     public List<IllusionState> illusionStates;
+    public bool canRotateY;
+    public bool canRotateZ;
+    public Walkable startCube;
+    public Vector3 startLocalAxis;
 }
