@@ -116,7 +116,7 @@ public class Walkable : MonoBehaviour
         // USE RAYCAST
         // CLEAR UP POINTS
         bool[] detected = { false, false, false, false, false, false }; // no detection
-        ClearDetection();
+        ClearAdjacent();
 
         for (int i = 0; i < 6; i++)
         {
@@ -158,7 +158,7 @@ public class Walkable : MonoBehaviour
         } 
     }
 
-    protected void ClearDetection()
+    public void ClearAdjacent()
     {
         for (int i = 0; i < 6; i++)
         {

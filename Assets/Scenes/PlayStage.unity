@@ -1716,6 +1716,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentPlatform: {fileID: 0}
   detector: {fileID: 1738129289}
+  player: {fileID: 0}
   initialPlatforms: []
   playerLandedOnFixed: 0
 --- !u!114 &1436383395

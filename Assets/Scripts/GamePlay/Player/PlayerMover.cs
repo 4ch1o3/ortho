@@ -95,6 +95,5 @@ using UnityEngine;
         currentSetter.SelectCurrent(null);
 
         yield return new WaitForEndOfFrame();
-        PlatformController.instance.DisablePastPlatform();
     }
 }

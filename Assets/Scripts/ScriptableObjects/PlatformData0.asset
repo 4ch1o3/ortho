@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37508694a2e1f4ada9e9469a737c5bfe, type: 3}
+  m_Name: PlatformData0
+  m_EditorClassIdentifier: 
+  platformId: 0
+  platformType: 1
+  illusionStates:
+  - illusionAngles:
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: 0.49999997, y: 0.49999997, z: 0.49999997, w: -0.49999997}
+    - {x: -0.49999997, y: -0.49999997, z: 0.49999997, w: -0.49999997}
+    - {x: 0.70710677, y: -0.70710677, z: -0.00000003090862, w: -0.00000003090862}
+    - {x: 0.70710677, y: -0.00000003090862, z: -0.70710677, w: -0.00000003090862}
+    walkableConnections:
+    - fromCube: {fileID: 5007286262211405734, guid: 95b9d5fe130b247a7a5479c0aa4cc882, type: 3}
+      toCube: {fileID: 4784626914808211433, guid: 4ffd6689422bd4ee5acb9ba999b3bf1d, type: 3}
+      axis: 5
+    illusionPlaneSet:
+    - {fileID: 8212151673300808842, guid: 8b071d21800ff49b38c92af3750443e7, type: 3}
+    - {fileID: 1812066726614153154, guid: 1faa2ceb67c294df1b6ffb1be766aece, type: 3}
+    isPlayerOnTop: 1
+  - illusionAngles:
+    - {x: 0.00000003090862, y: 0.70710677, z: 0.70710677, w: -0.00000003090862}
+    walkableConnections:
+    - fromCube: {fileID: 5007286262211405734, guid: 95b9d5fe130b247a7a5479c0aa4cc882, type: 3}
+      toCube: {fileID: 4784626914808211433, guid: 4ffd6689422bd4ee5acb9ba999b3bf1d, type: 3}
+      axis: 5
+    illusionPlaneSet:
+    - {fileID: 8212151673300808842, guid: 8b071d21800ff49b38c92af3750443e7, type: 3}
+    - {fileID: 1812066726614153154, guid: 1faa2ceb67c294df1b6ffb1be766aece, type: 3}
+    isPlayerOnTop: 0
