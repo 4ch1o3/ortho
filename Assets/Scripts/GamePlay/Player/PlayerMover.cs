@@ -75,7 +75,7 @@ using UnityEngine;
 
             while (Vector3.Distance(transform.position, nextPointPos) > 0.01f)
             {
-                transform.position = Vector3.MoveTowards(transform.position, nextPointPos, Time.deltaTime * moveSpeed * 10);
+                transform.position = Vector3.MoveTowards(transform.position, nextPointPos, Time.fixedDeltaTime * moveSpeed * 5);
 
                 player.currentCube = shortestPath[i].parent;
                 player.currentPoint = shortestPath[i];

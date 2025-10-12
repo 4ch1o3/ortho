@@ -1,8 +1,9 @@
 using System.Collections;
-using Unity.VisualScripting;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+
 
 public class MainUIController : MonoBehaviour
 {
@@ -11,12 +12,20 @@ public class MainUIController : MonoBehaviour
     public Button showCreditButton;
     public Button quitButton;
 
+    public TMP_Text panelTitle;
+    public TMP_Text panelContent;
+    public GameObject panel;
+    public Button panelCloseButton;
+    public Image buttonLayout;
+
     void Start()
     {
         gameStartButton.onClick.AddListener(() => StartCoroutine(playStart()));
         highScoreButton.onClick.AddListener(showHighScore);
         showCreditButton.onClick.AddListener(showCredit);
         quitButton.onClick.AddListener(quitGame);
+        panelCloseButton.onClick.AddListener(closePanel);
+        panel.SetActive(false);
     }
 
     IEnumerator playStart()
@@ -25,16 +34,42 @@ public class MainUIController : MonoBehaviour
         SceneManager.LoadScene("PlayStage");
     }
 
+    public void closePanel()
+    {
+        panel.SetActive(false);
+        toggleButtons(true);
+    }
+
     void showHighScore()
     {
-        // Debug.LogWarning("high score not implemented");
+        panelTitle.text = "HIGH SCORE";
+        if (PlayerPrefs.HasKey("highScore"))
+        {
+            panelContent.text = "High Score: " + PlayerPrefs.GetInt("highScore");
+        }
+        else
+        {
+            panelContent.text = "No record. Get your first high score!";
+        }
+
+        
+        toggleButtons(false);
+        panel.SetActive(true);
     }
 
     void showCredit()
     {
-        // Debug.LogWarning("credit not implemented");
+        toggleButtons(false);
+        panelTitle.text = "CREDIT";
+        panelContent.text = "Designed & Developed by po7ato";
+
+        panel.SetActive(true);
     }
 
+    void toggleButtons(bool enable)
+    {
+        buttonLayout.gameObject.SetActive(enable);
+    }
     void quitGame()
     {
         #if UNITY_STANDALONE

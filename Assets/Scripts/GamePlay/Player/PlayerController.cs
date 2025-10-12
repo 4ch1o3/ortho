@@ -42,6 +42,7 @@ public class PlayerController : MonoBehaviour
         animator.SetBool("isWalking", false);
         if (instance != null)
         {
+            Debug.Log("[PlayerController] playercontroller is not null, destroying");
             Destroy(gameObject);
         }
         else
@@ -88,15 +89,15 @@ public class PlayerController : MonoBehaviour
         return false;
     }
 
-    void OnCollisionEnter(Collision collision)
+    void OnTriggerEnter(Collider other)
     {
-        if (collision.gameObject.CompareTag("Deadzone"))
+        Debug.Log("[PlayerController] trigger");
+        if (other.gameObject.CompareTag("Deadzone"))
         {
-            EditorApplication.isPaused = true;
-            // Debug.Log("Game over");
-        }
+            Debug.Log("Deadzone detected");
+            GameManager.instance.EndGame();
+        }        
     }
-
     void OnDrawGizmos()
     {
         if (EditorApplication.isPlaying)

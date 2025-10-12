@@ -10,6 +10,8 @@ TagManager:
   - Deadzone
   - Illusion
   - Spawn Threshold
+  - CubeDeadzone
+  - PastDeadzone
   layers:
   - Default
   - TransparentFX

@@ -1,4 +1,5 @@
 #if UNITY_EDITOR
+using Unity.VisualScripting;
 using UnityEditor;
 #endif
 
@@ -72,8 +73,6 @@ public class Walkable : MonoBehaviour
             points[i].isEnabled = true;
             points[i].localPosition = AxisManager.GetAxisByIndex(i);
         }
-
-        
     }
 
 
@@ -176,17 +175,18 @@ public class Walkable : MonoBehaviour
         }
     }
 
-    private void OnTriggerEnter(Collider other) {
-        if (other.gameObject.CompareTag("Deadzone"))
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.CompareTag("CubeDeadzone") && isFixed)
         {
-            if (isFixed)
-            {
-                Destroy(gameObject.GetComponentInParent<Platform>().gameObject);
-                return;
-            }
+            Destroy(gameObject.GetComponentInParent<Platform>().gameObject);
+            return;
+        }
 
-           
-            GameManager.instance.EndGame();
+        if (other.gameObject.CompareTag("PastDeadzone"))
+        {
+            Destroy(gameObject);
+            return;
         }
     }
 

@@ -40,7 +40,7 @@ MonoBehaviour:
     - {fileID: 6224465058888471992, guid: 8910a24fe3a1a442ca0227e619776aa2, type: 3}
     - {fileID: 803029326022314324, guid: 9acc95e3c43724d09b2ca0ad849f56cd, type: 3}
     - {fileID: 236425041001721603, guid: 3093282836ce64f80a46afc7f376ff7e, type: 3}
-    isPlayerOnTop: 0
+    isPlayerOnTop: 1
   - illusionAngles:
     - {x: 0.00000003090862, y: 0.70710677, z: 0.70710677, w: -0.00000003090862}
     walkableConnections:

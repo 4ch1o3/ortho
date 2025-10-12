@@ -5,7 +5,7 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
     public UIManager uiManager;
-    
+
     public bool isPlatformRotating = false;
     public bool isPlayerMoving = false;
 
@@ -13,6 +13,7 @@ public class GameManager : MonoBehaviour
     public float platformSpeed = 1.5f;
 
     int score = 0;
+    int highScore = 0;
 
 
     // singleton gamemanager
@@ -25,8 +26,22 @@ public class GameManager : MonoBehaviour
         }
         instance = this;
 
+        uiManager.gameOverPanel.SetActive(false);
+        CameraStackController.instance.planeCamera.enabled = false;
+        isRunning = true;
+        Time.timeScale = 1f;
+
         // GetWalkableList();
         // DontDestroyOnLoad(gameObject);
+    }
+
+    void Start()
+    {
+        if (PlayerPrefs.HasKey("highScore"))
+        {
+            highScore = PlayerPrefs.GetInt("highScore");
+        }
+
     }
 
 
@@ -77,9 +92,15 @@ public class GameManager : MonoBehaviour
         Debug.Log("Game over");
         isRunning = false;
         Time.timeScale = 0f;
-        Destroy(PlayerController.instance.gameObject);
-        uiManager.ShowGameOverPanel();
+        // Destroy(PlayerController.instance.gameObject);
 
+        bool isHigh = highScore < score;
+        if (isHigh)
+        {
+            PlayerPrefs.SetInt("highScore", score);
+        }
+        CameraStackController.instance.planeCamera.enabled = false;
+        uiManager.ShowGameOverPanel(isHigh);
     }
 
     public void RestartGame()
