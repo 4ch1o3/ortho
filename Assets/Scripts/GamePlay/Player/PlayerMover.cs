@@ -1,20 +1,22 @@
 using System.Collections;
 using System.Collections.Generic;
-
+using System.Linq;
 using DG.Tweening;
 
 using UnityEditor;
 using UnityEngine;
-    
-    public class PlayerMover : MonoBehaviour {
+using UnityEngine.Scripting.APIUpdating;
+using UnityEngine.SocialPlatforms;
 
-    public float moveSpeed = 2f;
+public class PlayerMover : MonoBehaviour {
+
+    public float moveSpeed = 5f;
     public PlayerController player;
     Pathfinder pathfinder;
     CurrentSetter currentSetter;
     Detector detector;
     public Target target;
-    
+    public Coroutine moveCoroutine;
 
     void Start()
     {
@@ -27,15 +29,17 @@ using UnityEngine;
     public void AlignToTarget()
     {
         target = player.GetComponent<TargetSelector>().target;
-        Debug.Log("[PlayerMover] target:" + target.axis);
+
 
         if (target == null) return;
 
         Vector3 currentUp = player.transform.up;
+        // World space axis
         Vector3 targetUp = target.axis;
 
         // on the same normal
-        if (Vector3.Dot(currentUp, targetUp) > 0.99f) {
+        if (Vector3.Dot(currentUp, targetUp) > 0.99f)
+        {
             return;
         }
 
@@ -51,31 +55,61 @@ using UnityEngine;
         Quaternion targetRotation = Quaternion.LookRotation(newForward, targetUp);
 
         player.transform.rotation = targetRotation;
-        Debug.Log("AlignPlayer:" + player.transform.rotation);
+        // Debug.Log("AlignPlayer:" + player.transform.rotation);
     }
 
-
-    public IEnumerator MovePlayer(List<Walkpoint> shortestPath)
+    public void AlignToTarget(Vector3 up)
     {
+        Vector3 currentUp = player.transform.up;
+
+        // on the same normal
+        if (Vector3.Dot(currentUp, up) > 0.99f) {
+            return;
+        }
+
+        Vector3 currentForward = player.transform.forward;
+        Vector3 newForward = Vector3.ProjectOnPlane(currentForward, up);
+
+        if (newForward.sqrMagnitude < 0.01f)
+        {
+            Vector3 currentRight = player.transform.right;
+            newForward = Vector3.ProjectOnPlane(currentRight, up);
+        }
+
+        Quaternion targetRotation = Quaternion.LookRotation(newForward, up);
+
+        player.transform.rotation = targetRotation;
+        Debug.Log("[AlignPlayer] to " + player.transform.rotation);
+    }
+
+    public void MovePlayer(List<Walkpoint> shortestPath)
+    {
+        if (moveCoroutine != null)
+        {
+            StopCoroutine(moveCoroutine);
+        }
+
+        moveCoroutine = StartCoroutine(MovePlayerCoroutine(shortestPath));
+    }
+    IEnumerator MovePlayerCoroutine(List<Walkpoint> shortestPath)
+    {
+
         player.isMoving = true;
-        GameManager.instance.isPlayerMoving = true;
+        // GameManager.instance.isPlayerMoving = true;
         player.animator.SetBool("isWalking", true);
 
 
         for (int i = 1; i < shortestPath.Count; i++)
         {
-            Vector3 nextPointPos = shortestPath[i].worldPosition;
-
-            // ERROR WHEN MOVING PERPENDICULAR FACES
-            /** Rotation to next node */
-            Vector3 newForward = AxisManager.SnapAxis(nextPointPos - transform.position);
-
-            transform.rotation = Quaternion.LookRotation(newForward, transform.up);
-            /***/
-
-            while (Vector3.Distance(transform.position, nextPointPos) > 0.01f)
+            while (Vector3.Distance(transform.position, shortestPath[i].worldPosition) > 0.01f)
             {
-                transform.position = Vector3.MoveTowards(transform.position, nextPointPos, Time.fixedDeltaTime * moveSpeed * 5);
+                Vector3 nextPointPos = shortestPath[i].worldPosition;
+
+                /** Rotation to next node */
+                Vector3 newForward = AxisManager.SnapAxis(nextPointPos - transform.position);
+
+                transform.rotation = Quaternion.LookRotation(newForward, transform.up);
+                transform.position = Vector3.MoveTowards(transform.position, nextPointPos, Time.deltaTime * moveSpeed);
 
                 player.currentCube = shortestPath[i].parent;
                 player.currentPoint = shortestPath[i];
@@ -86,7 +120,7 @@ using UnityEngine;
         }
 
         player.isMoving = false;
-        GameManager.instance.isPlayerMoving = false;
+        // GameManager.instance.isPlayerMoving = false;
         player.animator.SetBool("isWalking", false);
         pathfinder.Clear();
 
@@ -97,15 +131,61 @@ using UnityEngine;
         yield return new WaitForEndOfFrame();
     }
 
-    public void JumpToNextPlatform(Platform platform, Walkable cube, Vector3 worldDirection)
+    public bool ForceQuitMoving()
     {
-        // end jumping animation
-        player.animator.SetBool("isArriving", true);
-        player.animator.SetBool("isLeaving", false);
-        player.currentCube = cube;
-        player.currentAxis = worldDirection;
-        player.currentPoint = cube.GetPoint(worldDirection);
+        Debug.Log("[Jump] coroutine called");
+        if (moveCoroutine != null)
+        {
+            Debug.Log("[PlayerMover] previous coroutine is not finished. force quitting.");
+            
+            player.animator.SetBool("isLeaving", true);
+            player.animator.SetBool("isWalking", false);
+            StopCoroutine(moveCoroutine);
+            moveCoroutine = null;
+            pathfinder.Clear();
+            return true;
+        }
 
+        return false;
+    }
+
+    public IEnumerator JumpToNextPlatform()
+    {
+        if (!PlatformController.instance.isPastPlatformAlive())
+        {
+            Debug.LogWarning("[JumpNext] past platform invalid");
+        }
+
+        (Walkable cube, Vector3 localDirection) = PlatformController.instance.GetStartingPoint();
+
+        Walkable nextCube = PlatformController.instance.currentPlatform.cubes.FirstOrDefault(c => c.name == cube.name);
+        Vector3 nextAxis = localDirection;
+        Walkpoint nextPoint = nextCube.GetPoint(nextAxis);
+
+        // Debug.Log($"{ PlatformController.instance.isPastPlatformAlive() }");
+
+        Debug.Log("[Jump] player leaving...");
+        
+        Debug.Log($"[Jump] next | cube: {nextCube.name}, axis: {nextAxis}, point: {nextPoint.worldPosition}");
+        yield return new WaitForSeconds(0.0625f);
+        Debug.Log("[Jump] yield return finished");
+        player.animator.SetBool("isLeaving", false);
+        player.animator.SetBool("isArriving", true);
+
+        player.currentCube = nextCube;
+        player.currentAxis = nextAxis;
+        player.currentPoint = nextPoint;
+
+        AlignToTarget(player.currentCube.transform.TransformDirection(player.currentAxis));
+        player.transform.position = player.currentPoint.worldPosition;
         player.animator.SetBool("isArriving", false);
+
+        player.currentSetter.SelectCurrent();
+
+        // at last, disable past platform
+        PlatformController.instance.DropPastPlatform();
+        player.isMoving = false;
+
+        yield return null;
     }
 }

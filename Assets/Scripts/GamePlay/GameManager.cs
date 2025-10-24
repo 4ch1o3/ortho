@@ -7,7 +7,6 @@ public class GameManager : MonoBehaviour
     public UIManager uiManager;
 
     public bool isPlatformRotating = false;
-    public bool isPlayerMoving = false;
 
     bool isRunning = true;
     public float platformSpeed = 1.5f;

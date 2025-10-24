@@ -12,19 +12,23 @@ public class Detector : MonoBehaviour
 
     [Header("Detection")]
     public Walkable[] detectedCube = new Walkable[6]; // default: null
-    // WORLD SPACE
+    /// <summary>
+    /// Stores world-space direction axis by detected world normal.
+    /// Each index corresponds to directions of player local space.
+    /// </summary>
     public Vector3[] detectedAxis = new Vector3[6]; // default: Vector3.zero
     public Walkpoint[] detectedPoint = new Walkpoint[6]; // default: null
 
     bool isAllNull = true;
 
     
+    /// <summary>
+    /// Initialize player's axis space with 
+    /// </summary>
     void GetLocalAxes()
     {
-        // NOT INITIALIZAED
         if (player.axes == null) return;
 
-        // PLAYER INITIALIZED
         else
         {
             for (int i = 0; i < 6; i++)
@@ -33,13 +37,10 @@ public class Detector : MonoBehaviour
             }
         }
     }
-    // DETECT SURROUND AND STORE IF DETECTION IS WALKABLE
-    // USE RAYCAST
-    // CALLED EVERY FRAME BY PLAYERCONTROLLER INSTACE
+
     public void Detect()
     {
         ResetDetection();
-        // CONVERT AXES FIRST
         GetLocalAxes();
 
         Vector3 playerRayStart = transform.position + 0.5f * transform.up;

@@ -26,7 +26,9 @@ MonoBehaviour:
     - fromCube: {fileID: 2621768421783969595, guid: 1faef2f5612a7475882b8164ca8b7841, type: 3}
       toCube: {fileID: 1813662796178074293, guid: 3d06ff0ea5dc6484b9678cc4ff0dc481, type: 3}
       axis: 1
-    illusionPlaneSet: []
+    illusionPlaneSet:
+    - {fileID: 2171195445468093177, guid: a8080ed13ccb44664ba4597fa54f3267, type: 3}
+    - {fileID: 2020178556870742185, guid: 04e5202045a504334ae505eb3e44bfd5, type: 3}
     isPlayerOnTop: 0
   - illusionAngles:
     - {x: 0.49999997, y: -0.49999997, z: 0.49999997, w: 0.49999997}

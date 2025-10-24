@@ -5,6 +5,7 @@ using System.Collections;
 using UnityEngine.SceneManagement;
 using System;
 using UnityEditor;
+using Unity.VisualScripting;
 
 
 public class PlatformController : MonoBehaviour
@@ -20,6 +21,7 @@ public class PlatformController : MonoBehaviour
     public Platform[] initialPlatforms;
     public Queue<Platform> platformQueue = new Queue<Platform>();
     Platform pastPlatform;
+    Platform pastFixedPlatform;
 
     bool isRotating = false;
     public bool playerLandedOnFixed = false;
@@ -41,8 +43,6 @@ public class PlatformController : MonoBehaviour
 
 
         playerCurrentSetter = FindAnyObjectByType<CurrentSetter>();
-        jsonReader = FindAnyObjectByType<JsonReader>();
-        applier = FindAnyObjectByType<InfoApplier>();
 
         initialPlatforms = FindObjectsByType<Platform>(FindObjectsSortMode.InstanceID);
         foreach (Platform p in initialPlatforms)
@@ -68,7 +68,7 @@ public class PlatformController : MonoBehaviour
     {
         UpdateCurrentPlatform();
 
-        if (!isRotating && !GameManager.instance.isPlayerMoving && !currentPlatform.isFixed)
+        if (!isRotating && !player.isMoving && !currentPlatform.isFixed)
         {
             if (currentPlatform.GetComponent<IllusionStateApplier>().platformData.canRotateY && Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.D))
             {
@@ -83,11 +83,20 @@ public class PlatformController : MonoBehaviour
                 StartCoroutine(RotateZ());
             }
         }
+        {
+            
+        }
+    }
+
+    public bool ForceUpdatePlatform()
+    {
+        UpdateCurrentPlatform();
+        return true;
     }
 
     void UpdateCurrentPlatform()
     {
-        // Debug.Log($"PlatformController Update(): current: {currentPlatform}");
+        // Debug.Log($"[UpdateCurrentPlatform] Update(): current: {currentPlatform}");
         if (SceneManager.GetActiveScene() != SceneManager.GetSceneByName("PlayStage")) return;
 
         if (PlayerController.instance.currentCube == null)
@@ -95,7 +104,7 @@ public class PlatformController : MonoBehaviour
             return;
         }
 
-        Platform playerDetectedPlatform = PlayerController.instance.currentCube.GetComponentInParent<Platform>();
+        Platform playerDetectedPlatform = PlayerController.instance.currentCube.transform.parent.gameObject.GetComponent<Platform>();
         if (playerDetectedPlatform == null)
         {
             Debug.LogWarning("[PlatformController/UpdateCurrentPlatform] Cannot find parent platform");
@@ -107,6 +116,10 @@ public class PlatformController : MonoBehaviour
             {
                 Debug.Log("Player has returned to current controllable platform");
                 hasPlayerLeftCurrent = false;
+                playerCurrentSetter.SelectCurrent();
+
+                DropPastPlatform(pastFixedPlatform);
+                pastFixedPlatform = null;
             }
             return;
         }
@@ -118,7 +131,10 @@ public class PlatformController : MonoBehaviour
             if (platformQueue.Count > 0)
             {
                 pastPlatform = platformQueue.Dequeue();
+                // disconnect with platform
+                player.transform.parent = null;
                 Debug.Log($"[PlatformController/UpdateCurrentPlatform] past platform: {pastPlatform.name}");
+                pastFixedPlatform = playerDetectedPlatform;
 
                 if (platformQueue.Count > 0)
                 {
@@ -134,10 +150,36 @@ public class PlatformController : MonoBehaviour
 
     }
 
-    public void DisablePastPlatform()
+    // return cube and local axis defined on current platform's platform data
+    public (Walkable, Vector3) GetStartingPoint()
+    {
+        if (currentPlatform == null)
+        {
+            throw new NullReferenceException("[PlatformController] Cannot access starting point. Currentplatform is null");
+        }
+
+        PlatformData data = currentPlatform.GetComponent<IllusionStateApplier>().platformData;
+
+        return (data.startCube, data.startLocalAxis);
+
+    }
+
+    public bool isPastPlatformAlive()
+    {
+        return pastPlatform != null;
+    }
+
+    void DropPastPlatform(Platform platform)
+    {
+        platform.transform.DOMoveY(-40f, 1.4f).SetEase(Ease.InSine).WaitForCompletion();
+        Destroy(platform);
+    }
+
+    public void DropPastPlatform()
     {
         Debug.Log($"disable {pastPlatform}");
         if (pastPlatform == null) return;
+
         Debug.Log($"[DisablePast] current platform: {currentPlatform}");
 
         foreach (var plane in pastPlatform.illusionPlane)
@@ -147,6 +189,7 @@ public class PlatformController : MonoBehaviour
         
         pastPlatform.transform.DOMoveY(-40f, 1.4f).SetEase(Ease.InSine).WaitForCompletion();
         Destroy(pastPlatform);
+        pastPlatform = null;
     }
 
     public IEnumerator RotateY()
@@ -209,5 +252,17 @@ public class PlatformController : MonoBehaviour
 
         isRotating = false;
         GameManager.instance.isPlatformRotating = false;
+    }
+
+    void OnDrawGizmos()
+    {
+        if (EditorApplication.isPlaying)
+        {
+            if (currentPlatform)
+            {
+                Gizmos.color = Color.yellow;
+                Gizmos.DrawWireCube(currentPlatform.transform.position, new Vector3(10, 10, 10));
+            }
+        }
     }
 }

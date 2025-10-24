@@ -45,7 +45,9 @@ public class CurrentSetter : MonoBehaviour
             player.currentAxis = bestAxis;
             Vector3 localAxis = transform.InverseTransformDirection(bestAxis);
             player.currentPoint = player.currentCube.GetPoint(localAxis);
-            Debug.Log($"[CurrentSetter] New current selected: {bestCube.name}");
+            Debug.Log($"[CurrentSetter] New current selected: {bestCube.name}, {bestAxis}, {localAxis}");
+
+            player.transform.parent = player.currentCube.transform;
             return true;
         }
         else
@@ -61,11 +63,18 @@ public class CurrentSetter : MonoBehaviour
     {
         detector.Detect();
 
-        if (target == null || player.currentCube == null) return SelectCurrent();
-        
-        if (target.cube.GetPoint(targetAxis) == null)
+        Vector3 cubeLocalTargetAxis;
+        if (target == null || player.currentCube == null)
         {
-            Debug.Log("[SelectCurrent] there is no point");
+            Debug.Log($"[SelectCurrent] target: {target}, currentCube: {player.currentCube}");
+            return SelectCurrent();
+        }
+
+
+        cubeLocalTargetAxis = target.cube.transform.InverseTransformDirection(targetAxis);
+        if (target.cube.GetPoint(cubeLocalTargetAxis) == null)
+        {
+            Debug.Log($"[SelectCurrent] there is no point on {target.cube}, {cubeLocalTargetAxis}");
             return false;
         }
 
@@ -74,7 +83,7 @@ public class CurrentSetter : MonoBehaviour
         int targetAxisIndex = -1;
         for (int i = 0; i < 6; i++)
         {
-            Debug.Log($"[SelectCurrent] ith detection: {detector.detectedAxis[i]}, target: {targetAxis}");
+            // Debug.Log($"[SelectCurrent] ith detection: {detector.detectedAxis[i]}, target: {targetAxis}");
             if (detector.detectedAxis[i] == targetAxis)
             {
                 targetAxisIndex = i;
@@ -86,11 +95,12 @@ public class CurrentSetter : MonoBehaviour
         {
             player.currentCube = detector.detectedCube[targetAxisIndex];
             player.currentAxis = detector.detectedAxis[targetAxisIndex];
-            // Vector3 localAxis = transform.InverseTransformDirection(player.currentAxis);
-            // player.currentPoint = player.currentCube.GetPoint(localAxis);
-            player.currentPoint = detector.detectedPoint[targetAxisIndex];
+            
+            
+            player.currentPoint = player.currentCube.GetPoint(cubeLocalTargetAxis);
+            // player.currentPoint = detector.detectedPoint[targetAxisIndex];
 
-            Debug.Log($"[CurrentSetter] currentCube: {player.currentCube}, current Axis(world): {player.currentAxis}, point: {player.currentPoint}");
+            // Debug.Log($"[CurrentSetter] currentCube: {player.currentCube}, current Axis(world): {player.currentAxis}, point: {player.currentPoint.localPosition}");
             player.transform.position = player.currentPoint.worldPosition;
 
             return true;

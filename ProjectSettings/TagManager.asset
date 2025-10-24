@@ -12,6 +12,7 @@ TagManager:
   - Spawn Threshold
   - CubeDeadzone
   - PastDeadzone
+  - PlayerMesh
   layers:
   - Default
   - TransparentFX

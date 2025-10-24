@@ -37,10 +37,9 @@ public class TargetSelector : MonoBehaviour
 
     void Update()
     {
-        if (GameManager.instance.isPlatformRotating || GameManager.instance.isPlayerMoving) return;
+        if (GameManager.instance.isPlatformRotating || player.isMoving) return;
 
         if (player == null) return;
-
 
         if (player.currentCube != null)
         {
@@ -61,7 +60,6 @@ public class TargetSelector : MonoBehaviour
 
             if (Physics.Raycast(mouseRay, out mouseHit))
             {
-
                 Walkable hitCube = mouseHit.transform.GetComponent<Walkable>();
                 // Walkable exists on the position of mouse
                 if (hitCube != null)
@@ -84,8 +82,8 @@ public class TargetSelector : MonoBehaviour
 
                             if (player.currentAxis == target.axis)
                             {
-                                // mover.AlignToTarget();
-                                StartCoroutine(mover.MovePlayer(pathfinder.shortestPath));
+                                
+                                player.mover.MovePlayer(pathfinder.shortestPath);
 
                                 currentSetter.SelectCurrent();
                                 mover.target = null;
@@ -108,19 +106,25 @@ public class TargetSelector : MonoBehaviour
                     }
                     else
                     {
+                        // something is null
                         print($"{player.currentCube}, {target.cube}, {target.point}");
                     }
-
                 }
                 else
                 {
+                    // DEBUG: clicked other collider
                     print(mouseHit.transform.GetComponent<MeshCollider>().name);
                 }
             }
             else
             {
+                // DEBUG: clicked but no collider detected
                 print("ray hit nothing");
             }
+        }
+        else if (Input.GetMouseButton(0) && player.isMoving)
+        {
+            Debug.Log($"[TargetSelector] is Moving: {player.isMoving}");
         }
     }
 
@@ -130,8 +134,6 @@ public class TargetSelector : MonoBehaviour
         Vector3 cubeLocalAxis = cube.transform.InverseTransformDirection(dir);
         Target target = new Target(cube, dir, cube.GetPoint(cubeLocalAxis));
 
-        // print($"dir: {dir}");
-        // print($"did set target: {target.point.worldPosition}");
         return target;
     }
 }

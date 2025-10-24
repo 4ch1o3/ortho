@@ -17,6 +17,9 @@ public class PlayerController : MonoBehaviour
     public Walkable currentCube;
     public Vector3 currentAxis;
     public Walkpoint currentPoint;
+
+    private Walkable prevCube;
+    
     // Vector3 currentPoint;
 
     [Header("Status")]
@@ -27,6 +30,9 @@ public class PlayerController : MonoBehaviour
     public TMP_Text text;
     public Animator animator;
 
+    /// <summary>
+    /// Initialized player's axes with Vector3 standard axes.
+    /// </summary>
     public void SetAxes()
     {
         axes = new Vector3[] {
@@ -49,10 +55,7 @@ public class PlayerController : MonoBehaviour
         {
             instance = this;
         }
-
-
-        SetAxes(); // set player local axis system
-
+        SetAxes();
     }
 
     void Start()
@@ -65,11 +68,8 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
-        // if not testing
-        // text.text = $"transform.up: {transform.up}\ntransform.fw: {transform.forward}";
-        if (GameManager.instance.isPlatformRotating || GameManager.instance.isPlayerMoving)
+        if (GameManager.instance.isPlatformRotating || isMoving)
         {
-            // print($"{GameManager.instance.isPlatformRotating}, {GameManager.instance.isPlayerMoving}");
             return;
         }
     }

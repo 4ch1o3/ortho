@@ -4,6 +4,8 @@ using UnityEngine;
 public class Checkpoint : MonoBehaviour
 {
     GameManager gameManager;
+    bool isTriggerEntered = false;
+    bool isTriggerExited = false;
     void Start()
     {
         gameManager = FindFirstObjectByType<GameManager>();
@@ -14,21 +16,48 @@ public class Checkpoint : MonoBehaviour
         }
     }
 
-    void OnTriggerExit(Collider other)
+    void OnTriggerEnter(Collider other)
     {
-        Debug.Log("trigger exit");
-        if (other.tag == "Player")
-        {
-            gameManager.AddScore();
-            Destroy(gameObject);
+        if (isTriggerEntered) return;
+        isTriggerEntered = true;
 
-            PlayerController player = other.transform.GetComponent<PlayerController>();
+        if (other.CompareTag("PlayerMesh"))
+        {
+            PlayerController player = other.transform.parent.gameObject.GetComponent<PlayerController>();
             if (player)
             {
-                Debug.Log($"[Checkpoint] player platform: {player.currentCube.GetComponentInParent<Platform>()}");
-                player.animator.SetBool("isLeaving", true);
+                // shouldn't be false
+                if (!player.mover.ForceQuitMoving())
+                {
+                    Debug.LogError("[TriggerEnter] force quiiting failed");
+                    EditorApplication.isPaused = true;
+                }
+                
+                player.isMoving = true;
+                PlatformController.instance.ForceUpdatePlatform();
+                Debug.Log($"[Checkpoint] current Platform: {PlatformController.instance.currentPlatform}");
             }
-            PlatformController.instance.DisablePastPlatform();
         }
+    }
+
+    void OnTriggerExit(Collider other)
+    {
+        if (isTriggerExited) return;
+        isTriggerExited = true;
+
+        if (other.CompareTag("PlayerMesh"))
+        {
+            PlayerController player = other.transform.parent.gameObject.GetComponent<PlayerController>();
+            if (player)
+            {
+                // Debug.LogWarning("[Trigger] player trigger enter");
+                gameManager.AddScore();
+
+                // Debug.Log($"[Checkpoint/OnTrigger] {other.transform.parent.gameObject}");
+                // this line is equal to `this.StartCoroutine();`
+                StartCoroutine(PlayerController.instance.mover.JumpToNextPlatform());
+            }
+        }
+        // Destroy(gameObject);
     }
 }

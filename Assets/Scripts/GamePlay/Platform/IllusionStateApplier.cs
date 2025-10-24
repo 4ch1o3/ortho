@@ -83,7 +83,7 @@ public class IllusionStateApplier : MonoBehaviour
             if (fromCube != null && toCube != null)
             {
                 fromCube.adjacentCubes[connection.axis] = toCube;
-                Debug.Log($"result: {fromCube.name}, {fromCube.adjacentCubes[connection.axis]} on {connection.axis}");
+                // Debug.Log($"result: {fromCube.name}, {fromCube.adjacentCubes[connection.axis]} on {connection.axis}");
 
                 if (connection.axis % 2 == 0) // Positive axis
                 {

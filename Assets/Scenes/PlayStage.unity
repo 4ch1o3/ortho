@@ -2642,7 +2642,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   currentPlatform: {fileID: 0}
   detector: {fileID: 1738129289}
-  player: {fileID: 0}
+  player: {fileID: 1738129296}
   initialPlatforms: []
   playerLandedOnFixed: 0
 --- !u!114 &1436383395
@@ -2659,7 +2659,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   uiManager: {fileID: 324609497}
   isPlatformRotating: 0
-  isPlayerMoving: 0
   platformSpeed: 1.5
 --- !u!4 &1436383396
 Transform:
@@ -3579,6 +3578,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8e8042325357e48be94a9cf5db886257, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1738129296 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 724484799362747351, guid: 53bd6a252435c48afa2ae65a2d078e89, type: 3}
+  m_PrefabInstance: {fileID: 3959740310212716542}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b399c121042be804987987b388683039, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &1772958877
@@ -4681,7 +4691,7 @@ Camera:
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 128
+    m_Bits: 384
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
@@ -4789,16 +4799,28 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.y
       value: 180
       objectReference: {fileID: 0}
+    - target: {fileID: 487005434084286938, guid: 53bd6a252435c48afa2ae65a2d078e89, type: 3}
+      propertyPath: m_TagString
+      value: PlayerMesh
+      objectReference: {fileID: 0}
     - target: {fileID: 724484799362747351, guid: 53bd6a252435c48afa2ae65a2d078e89, type: 3}
       propertyPath: text
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 2102594401162623862, guid: 53bd6a252435c48afa2ae65a2d078e89, type: 3}
+      propertyPath: moveSpeed
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 3138649908323634503, guid: 53bd6a252435c48afa2ae65a2d078e89, type: 3}
-      propertyPath: m_IncludeLayers.m_Bits
-      value: 0
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7084634116368238134, guid: 53bd6a252435c48afa2ae65a2d078e89, type: 3}
       propertyPath: m_Name
+      value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 7084634116368238134, guid: 53bd6a252435c48afa2ae65a2d078e89, type: 3}
+      propertyPath: m_TagString
       value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 8463128117385028265, guid: 53bd6a252435c48afa2ae65a2d078e89, type: 3}
