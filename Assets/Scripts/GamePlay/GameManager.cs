@@ -98,7 +98,9 @@ public class GameManager : MonoBehaviour
         {
             PlayerPrefs.SetInt("highScore", score);
         }
+        // disable all overlay cameras and then show panel
         CameraStackController.instance.planeCamera.enabled = false;
+        CameraStackController.instance.playerCamera.enabled = false;
         uiManager.ShowGameOverPanel(isHigh);
     }
 

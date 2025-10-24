@@ -17,6 +17,7 @@ public class CurrentSetter : MonoBehaviour
 
     public bool SelectCurrent()
     {
+        // player.animator.SetBool("isArriving", false);
         detector.Detect();
 
         Walkable bestCube = null;

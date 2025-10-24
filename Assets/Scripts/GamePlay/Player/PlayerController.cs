@@ -18,8 +18,7 @@ public class PlayerController : MonoBehaviour
     public Vector3 currentAxis;
     public Walkpoint currentPoint;
 
-    private Walkable prevCube;
-    
+    public ParticleSystem tpEffect;
     // Vector3 currentPoint;
 
     [Header("Status")]
@@ -45,6 +44,8 @@ public class PlayerController : MonoBehaviour
     void Awake()
     {
         animator = GetComponent<Animator>();
+        tpEffect.Pause();
+
         animator.SetBool("isWalking", false);
         if (instance != null)
         {
@@ -87,6 +88,15 @@ public class PlayerController : MonoBehaviour
                 return true;
         }
         return false;
+    }
+
+    public void EmitTpParticle()
+    {
+        tpEffect.gameObject.transform.position = this.transform.position;
+
+        // Disconnect with parent(player)'s position so make system stays at the last position
+        tpEffect.gameObject.SetActive(true);
+        tpEffect.Play();
     }
 
     void OnTriggerEnter(Collider other)

@@ -91,6 +91,7 @@ public class PlayerMover : MonoBehaviour {
 
         moveCoroutine = StartCoroutine(MovePlayerCoroutine(shortestPath));
     }
+
     IEnumerator MovePlayerCoroutine(List<Walkpoint> shortestPath)
     {
 
@@ -138,8 +139,6 @@ public class PlayerMover : MonoBehaviour {
         {
             Debug.Log("[PlayerMover] previous coroutine is not finished. force quitting.");
             
-            player.animator.SetBool("isLeaving", true);
-            player.animator.SetBool("isWalking", false);
             StopCoroutine(moveCoroutine);
             moveCoroutine = null;
             pathfinder.Clear();
@@ -164,13 +163,16 @@ public class PlayerMover : MonoBehaviour {
 
         // Debug.Log($"{ PlatformController.instance.isPastPlatformAlive() }");
 
+        player.EmitTpParticle();
+
         Debug.Log("[Jump] player leaving...");
         
         Debug.Log($"[Jump] next | cube: {nextCube.name}, axis: {nextAxis}, point: {nextPoint.worldPosition}");
-        yield return new WaitForSeconds(0.0625f);
         Debug.Log("[Jump] yield return finished");
-        player.animator.SetBool("isLeaving", false);
-        player.animator.SetBool("isArriving", true);
+
+        player.animator.SetBool("isLeaving", true);
+        player.animator.SetBool("isWalking", false);
+        yield return new WaitForSeconds(0.25f);
 
         player.currentCube = nextCube;
         player.currentAxis = nextAxis;
@@ -178,7 +180,11 @@ public class PlayerMover : MonoBehaviour {
 
         AlignToTarget(player.currentCube.transform.TransformDirection(player.currentAxis));
         player.transform.position = player.currentPoint.worldPosition;
+        player.animator.SetBool("isLeaving", false);
+        player.animator.SetBool("isArriving", true);
+        yield return new WaitForSeconds(0.75f);
         player.animator.SetBool("isArriving", false);
+
 
         player.currentSetter.SelectCurrent();
 
