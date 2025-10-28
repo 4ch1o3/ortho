@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8919957077542471071}
   - component: {fileID: 1303680641170656867}
   - component: {fileID: 7353223658788032214}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Particle System
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4900,7 +4900,7 @@ GameObject:
   - component: {fileID: 5491543498823195316}
   - component: {fileID: 3134691821191062948}
   - component: {fileID: 6059694402072168379}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5051,7 +5051,7 @@ GameObject:
   - component: {fileID: 4144399038990153170}
   - component: {fileID: 8809847139972737709}
   - component: {fileID: 8224000846433140497}
-  m_Layer: 0
+  m_Layer: 2
   m_Name: Checkpoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5195,7 +5195,7 @@ GameObject:
   - component: {fileID: 628739039807451143}
   - component: {fileID: 6417125113826312932}
   - component: {fileID: 2361810340677550650}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Cube (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

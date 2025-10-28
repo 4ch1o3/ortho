@@ -202,9 +202,9 @@ public class Walkable : MonoBehaviour
             // WORLD POSITION
             Vector3 gizmoPos = points[i].worldPosition;
 
-            if (i <= 1) Gizmos.color = new Color32(255, 86, 74, 255); // x, r
-            else if (i <= 3) Gizmos.color = new Color32(109, 189, 57, 255); // y, b
-            else Gizmos.color = new Color32(67, 152, 217, 255); // z, b
+            if (i == 0 || i == 1) Gizmos.color = new Color32(255, 86, 74, 255); // x, r
+            else if (i == 2 || i == 3) Gizmos.color = new Color32(109, 189, 57, 255); // y, b
+            else if (i == 4 || i == 5) Gizmos.color = new Color32(67, 152, 217, 255); // z, b
 
             Gizmos.DrawSphere(gizmoPos, .1f);
         }

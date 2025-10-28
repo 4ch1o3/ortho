@@ -94,38 +94,43 @@ public class PlayerMover : MonoBehaviour {
 
     IEnumerator MovePlayerCoroutine(List<Walkpoint> shortestPath)
     {
-
         player.isMoving = true;
-        // GameManager.instance.isPlayerMoving = true;
         player.animator.SetBool("isWalking", true);
-
 
         for (int i = 1; i < shortestPath.Count; i++)
         {
+            float segmentDist = Vector3.Distance(shortestPath[i - 1].worldPosition, shortestPath[i].worldPosition);
+            bool isIllusionDist = segmentDist > 1.1f;
+
             while (Vector3.Distance(transform.position, shortestPath[i].worldPosition) > 0.01f)
             {
                 Vector3 nextPointPos = shortestPath[i].worldPosition;
 
                 /** Rotation to next node */
-                Vector3 newForward = AxisManager.SnapAxis(nextPointPos - transform.position);
+                if (!isIllusionDist)
+                {
+                    Vector3 direction = nextPointPos - transform.position;
 
-                transform.rotation = Quaternion.LookRotation(newForward, transform.up);
-                transform.position = Vector3.MoveTowards(transform.position, nextPointPos, Time.deltaTime * moveSpeed);
+                    if (direction.sqrMagnitude > 0.01f)
+                    {
+                        Vector3 newForward = AxisManager.SnapAxis(direction);
+                        transform.rotation = Quaternion.LookRotation(newForward, transform.up);
+                    }
+                }
+                
+                transform.position = Vector3.MoveTowards(transform.position, nextPointPos, Time.deltaTime * moveSpeed * segmentDist);
 
                 player.currentCube = shortestPath[i].parent;
                 player.currentPoint = shortestPath[i];
 
                 yield return null;
             }
-
         }
 
         player.isMoving = false;
-        // GameManager.instance.isPlayerMoving = false;
         player.animator.SetBool("isWalking", false);
         pathfinder.Clear();
 
-        // UPDATE DETECTION BEFORE RETURN
         detector.Detect();
         currentSetter.SelectCurrent();
 

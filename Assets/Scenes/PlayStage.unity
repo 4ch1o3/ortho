@@ -3837,6 +3837,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 858023980624513233, guid: 7fb15a09dc1b5484a816258115243f48, type: 3}
+      propertyPath: m_Layer
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 5030389235268591033, guid: 7fb15a09dc1b5484a816258115243f48, type: 3}
       propertyPath: m_LocalPosition.x
       value: 10
@@ -3876,6 +3880,10 @@ PrefabInstance:
     - target: {fileID: 5030389235268591033, guid: 7fb15a09dc1b5484a816258115243f48, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 7114178921212416123, guid: 7fb15a09dc1b5484a816258115243f48, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 8175900243763304500, guid: 7fb15a09dc1b5484a816258115243f48, type: 3}
       propertyPath: m_Name
@@ -4880,6 +4888,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2079786192742735062, guid: 1b02026c65b84471f964d163202acefe, type: 3}
+      propertyPath: lengthInSec
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 2079786192742735062, guid: 1b02026c65b84471f964d163202acefe, type: 3}
+      propertyPath: InitialModule.startLifetime.scalar
+      value: 0.7
+      objectReference: {fileID: 0}
     - target: {fileID: 3744883068945944575, guid: 1b02026c65b84471f964d163202acefe, type: 3}
       propertyPath: m_Name
       value: teleport_particle

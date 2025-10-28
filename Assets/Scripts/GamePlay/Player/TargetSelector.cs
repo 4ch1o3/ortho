@@ -85,7 +85,7 @@ public class TargetSelector : MonoBehaviour
                                 
                                 player.mover.MovePlayer(pathfinder.shortestPath);
 
-                                currentSetter.SelectCurrent();
+                                // currentSetter.SelectCurrent();
                                 mover.target = null;
                                 target = null;
                             }

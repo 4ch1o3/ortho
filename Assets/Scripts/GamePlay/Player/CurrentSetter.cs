@@ -1,3 +1,4 @@
+using System;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -34,7 +35,6 @@ public class CurrentSetter : MonoBehaviour
                 {
                     bestScore = alignmentScore;
                     bestCube = detector.detectedCube[i];
-                    bestPoint = detector.detectedPoint[i].worldPosition;
                     bestAxis = detector.detectedAxis[i];
                 }
             }
@@ -42,14 +42,26 @@ public class CurrentSetter : MonoBehaviour
 
         if (bestCube != null)
         {
+            
             player.currentCube = bestCube;
             player.currentAxis = bestAxis;
             Vector3 localAxis = transform.InverseTransformDirection(bestAxis);
-            player.currentPoint = player.currentCube.GetPoint(localAxis);
-            Debug.Log($"[CurrentSetter] New current selected: {bestCube.name}, {bestAxis}, {localAxis}");
 
-            player.transform.parent = player.currentCube.transform;
-            return true;
+            if (Vector3.Dot(player.currentAxis, player.transform.up) > 0.99f)
+            {
+                player.currentPoint = player.currentCube.GetPoint(localAxis);
+                Debug.Log($"[CurrentSetter] New current selected: {bestCube.name}, {bestAxis}, {localAxis}");
+
+                player.transform.parent = player.currentCube.transform;
+                return true;
+            }
+            else
+            {
+                Debug.Log($"let's stop here");
+                EditorApplication.isPaused = true;
+                return false;
+            }
+            
         }
         else
         {
