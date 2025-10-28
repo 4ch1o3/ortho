@@ -54,7 +54,7 @@ public class Platform : MonoBehaviour
     {
         if (isFixed) return;
         Gizmos.color = Color.green;
-        Gizmos.DrawWireCube(transform.position, new Vector3(9f, 9f, 9f));
+        // Gizmos.DrawWireCube(transform.position, new Vector3(9f, 9f, 9f));
     }
 
     
