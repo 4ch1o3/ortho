@@ -1,6 +1,5 @@
 using UnityEngine;
 using System.Linq;
-using Unity.VisualScripting;
 
 public class IllusionStateApplier : MonoBehaviour
 {
@@ -101,7 +100,7 @@ public class IllusionStateApplier : MonoBehaviour
 
     private void ClearIllusion()
     {
-        CameraStackController.instance.RenderPlayerAsTop();
+        // CameraStackController.instance.RenderPlayerAsTop();
 
         foreach (var plane in platform.illusionPlane)
         {

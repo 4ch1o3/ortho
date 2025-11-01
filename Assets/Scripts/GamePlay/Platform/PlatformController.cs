@@ -261,7 +261,7 @@ public class PlatformController : MonoBehaviour
             if (currentPlatform)
             {
                 Gizmos.color = Color.yellow;
-                Gizmos.DrawWireCube(currentPlatform.transform.position, new Vector3(10, 10, 10));
+                // Gizmos.DrawWireCube(currentPlatform.transform.position, new Vector3(10, 10, 10));
             }
         }
     }

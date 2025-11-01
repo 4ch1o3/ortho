@@ -27,10 +27,9 @@ public class CameraStackController : MonoBehaviour
         cameraStack = cameraData.cameraStack;
     }
 
-    // TODO: ignore when player is physically behind
     public void RenderPlayerAsTop()
     {
-        playerCamera.enabled = true;
+        // playerCamera.enabled = true;
         Debug.Log("add player to top of stack");
         cameraStack.Remove(playerCamera);
         cameraStack.Add(playerCamera);
@@ -38,7 +37,7 @@ public class CameraStackController : MonoBehaviour
 
     public void RenderPlanesAsTop()
     {
-        playerCamera.enabled = false;
+        // playerCamera.enabled = false;
         Debug.Log("add plane to top of stack");
         cameraStack.Remove(planeCamera);
         cameraStack.Add(planeCamera);

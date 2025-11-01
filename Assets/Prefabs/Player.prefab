@@ -61,7 +61,7 @@ MonoBehaviour:
     isEnabled: 0
     localPosition: {x: 0, y: 0, z: 0}
     worldPosition: {x: 0, y: 0, z: 0}
-  tpEffect: {fileID: 0}
+  tpEffect: {fileID: 2079786192742735062, guid: 1b02026c65b84471f964d163202acefe, type: 3}
   isMoving: 0
   axes: []
   text: {fileID: 0}

@@ -214,8 +214,12 @@ public class Walkable : MonoBehaviour
             if (!adj) continue;
             for(int i = 0; i < 6; i++)
             {
-                if (points[i] != null && adj.points[i] != null)
+                if (points[i] != null && adj.points[i] != null && points[i].isEnabled && adj.points[i].isEnabled)
                 {
+                    if (i == 0 || i == 1) Gizmos.color = new Color32(255, 86, 74, 255); // x, r
+                    
+                    else if (i == 2 || i == 3) Gizmos.color = new Color32(109, 189, 57, 255); // y, b
+                    else if (i == 4 || i == 5) Gizmos.color = new Color32(67, 152, 217, 255); // z, b
                     Gizmos.DrawLine(points[i].worldPosition, adj.points[i].worldPosition);
                 }
             }
