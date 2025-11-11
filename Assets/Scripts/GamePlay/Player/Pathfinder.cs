@@ -13,6 +13,7 @@ public class Pathfinder : MonoBehaviour
 
 
     // search path with given axis direction
+    // dir is world direction
     public bool Bfs(Walkable startCube, Walkable targetCube, Vector3 dir)
     {
         if (startCube == targetCube || dir == Vector3.zero) { Debug.Log($"Start=target or direction {dir}"); return false; };
@@ -96,6 +97,8 @@ public class Pathfinder : MonoBehaviour
 
         shortestPath.Add(current);
         shortestPath.Reverse();
+
+        
     }
 
     public void Clear()
@@ -104,5 +107,17 @@ public class Pathfinder : MonoBehaviour
         dist = 0;
         visited.Clear();
         predecessor.Clear();
+    }
+
+    void OnDrawGizmos()
+    {
+        if (shortestPath.Count > 0)
+        {
+            foreach (var point in shortestPath)
+            {
+                Gizmos.DrawSphere(point.worldPosition, 0.2f);
+            }
+
+        }
     }
 }

@@ -93,7 +93,7 @@ public class IllusionStateApplier : MonoBehaviour
             {
                 if (Vector3.Dot(normal, (PlayerController.instance.currentAxis)) > 0.99f) 
                 {
-                    Debug.Log($"{normal}, {PlayerController.instance.transform.TransformDirection(PlayerController.instance.currentAxis)}");
+                    Debug.Log($"{normal}, {(PlayerController.instance.currentAxis)}");
                     CameraStackController.instance.RenderPlayerAsTop();
                     break;
                 }
