@@ -39,7 +39,7 @@ public class TargetSelector : MonoBehaviour
     {
         if (GameManager.instance.isPlatformRotating || player.isMoving)
         {
-            Debug.Log($"platform is rotating or player is moving: {GameManager.instance.isPlatformRotating}, {player.isMoving}");
+            // Debug.Log($"platform is rotating or player is moving: {GameManager.instance.isPlatformRotating}, {player.isMoving}");
             return;
         }
 
@@ -74,6 +74,7 @@ public class TargetSelector : MonoBehaviour
                 if (hitCube != null)
                 {
                     target = SetTarget(hitCube, mouseHit.normal);
+                    Debug.Log($"{target.cube}, {target.axis}, {target.point.worldPosition}");
                     if (!currentSetter.SelectCurrent(target, mouseHit.normal))
                     {
                         Debug.Log("[TargetSelector] SelectCurrent Failed.");
@@ -122,7 +123,8 @@ public class TargetSelector : MonoBehaviour
                 else
                 {
                     // DEBUG: clicked other collider
-                    print(mouseHit.transform.GetComponent<MeshCollider>().name);
+                    // DEBUG: cannot print when player is clicked
+                    // print(mouseHit.transform.GetComponent<MeshCollider>().name);
                 }
             }
             else

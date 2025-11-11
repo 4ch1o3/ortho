@@ -125,7 +125,7 @@ public class PlayerController : MonoBehaviour
                 {
                     Gizmos.DrawSphere(currentPoint.worldPosition, 0.2f);
                     Gizmos.color = Color.yellow;
-                    Gizmos.DrawCube(currentCube.transform.position, Vector3.one);
+                    Gizmos.DrawWireCube(currentCube.transform.position, Vector3.one);
                 }
 
                 Gizmos.DrawWireCube(currentCube.transform.position, Vector3.one);

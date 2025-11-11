@@ -42,7 +42,7 @@ public class CurrentSetter : MonoBehaviour
 
         if (bestCube != null)
         {
-            
+
             player.currentCube = bestCube;
             player.currentAxis = bestAxis;
             Vector3 localAxis = transform.InverseTransformDirection(bestAxis);
@@ -83,7 +83,6 @@ public class CurrentSetter : MonoBehaviour
             return SelectCurrent();
         }
 
-
         cubeLocalTargetAxis = target.cube.transform.InverseTransformDirection(targetAxis);
         if (target.cube.GetPoint(cubeLocalTargetAxis) == null)
         {
@@ -106,14 +105,14 @@ public class CurrentSetter : MonoBehaviour
 
         if (targetAxisIndex != -1)
         {
+            Debug.Log($"[CurrentSetter] successfully found targetaxisindex: {targetAxisIndex}");
             player.currentCube = detector.detectedCube[targetAxisIndex];
             player.currentAxis = detector.detectedAxis[targetAxisIndex];
-            
+
+            cubeLocalTargetAxis = player.currentCube.transform.InverseTransformDirection(targetAxis);
             
             player.currentPoint = player.currentCube.GetPoint(cubeLocalTargetAxis);
-            // player.currentPoint = detector.detectedPoint[targetAxisIndex];
 
-            // Debug.Log($"[CurrentSetter] currentCube: {player.currentCube}, current Axis(world): {player.currentAxis}, point: {player.currentPoint.localPosition}");
             player.transform.position = player.currentPoint.worldPosition;
 
             return true;
