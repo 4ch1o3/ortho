@@ -37,9 +37,17 @@ public class TargetSelector : MonoBehaviour
 
     void Update()
     {
-        if (GameManager.instance.isPlatformRotating || player.isMoving) return;
+        if (GameManager.instance.isPlatformRotating || player.isMoving)
+        {
+            Debug.Log($"platform is rotating or player is moving: {GameManager.instance.isPlatformRotating}, {player.isMoving}");
+            return;
+        }
 
-        if (player == null) return;
+        if (player == null)
+        {
+            Debug.Log("null player");
+            return;
+        }
 
         if (player.currentCube != null)
         {
@@ -57,6 +65,7 @@ public class TargetSelector : MonoBehaviour
         {
             Ray mouseRay = Camera.main.ScreenPointToRay(Input.mousePosition);
             RaycastHit mouseHit;
+            Debug.Log("click catch");
 
             if (Physics.Raycast(mouseRay, out mouseHit))
             {
@@ -98,7 +107,7 @@ public class TargetSelector : MonoBehaviour
 
                         else
                         {
-                            // print("failed");
+                            print("failed");
                             pathfinder.Clear();
                             mover.target = null;
                             target = null;
@@ -126,6 +135,7 @@ public class TargetSelector : MonoBehaviour
         {
             Debug.Log($"[TargetSelector] is Moving: {player.isMoving}");
         }
+        
     }
 
     // MAKE TARGET WITH GIVEN HITINFO (WORLD DIR)

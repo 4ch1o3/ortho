@@ -23,7 +23,7 @@ public class PlayerMover : MonoBehaviour {
         pathfinder = player.GetComponent<Pathfinder>();
         currentSetter = player.GetComponent<CurrentSetter>();
         detector = player.GetComponent<Detector>();
-        
+
     }
 
     public void AlignToTarget()
@@ -96,6 +96,7 @@ public class PlayerMover : MonoBehaviour {
     {
         player.isMoving = true;
         player.animator.SetBool("isWalking", true);
+        player.PlayWalkingSound();
 
         for (int i = 1; i < shortestPath.Count; i++)
         {
@@ -127,6 +128,7 @@ public class PlayerMover : MonoBehaviour {
             }
         }
 
+        player.StopWalkingSound();
         player.isMoving = false;
         player.animator.SetBool("isWalking", false);
         pathfinder.Clear();

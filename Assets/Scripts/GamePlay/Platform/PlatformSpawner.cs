@@ -2,8 +2,6 @@ using System.Collections;
 using UnityEditor;
 using UnityEngine;
 
-// 15개 정도 타입의 플랫폼 미리 prefab화 시켜놓고 % 15로 platform type 찾아서 json 연결 등등...
-// platform 만들기가 우선
 public class PlatformSpawner : MonoBehaviour
 {
     public PlatformController controller;
@@ -39,10 +37,10 @@ public class PlatformSpawner : MonoBehaviour
     
     void SpawnInitialPlatform()
     {
-        int randomRotationFactor = Mathf.FloorToInt(Random.Range(-1, 2));
+        int randomRotationFactor = Random.Range(-1, 2);
         while (randomRotationFactor == 0)
         {
-            randomRotationFactor += Mathf.FloorToInt(Random.Range(-1, 2));
+            randomRotationFactor += Random.Range(-1, 2);
         }
 
         Quaternion rotation = Quaternion.identity * Quaternion.Euler(0, 90 * randomRotationFactor, 0) * Quaternion.Euler(0, 0, 90 * randomRotationFactor);
@@ -60,7 +58,7 @@ public class PlatformSpawner : MonoBehaviour
 
         if (lastSpawnedPlatform.isFixed) // NEXT: normal
         {
-            float interval = spawnFixedInterval;
+            float interval = 9f;
             if (movedDist >= interval)
             {
                 int randomRotationFactor = Mathf.FloorToInt(Random.Range(-1, 2));

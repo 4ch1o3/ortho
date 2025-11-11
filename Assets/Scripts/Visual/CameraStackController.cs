@@ -29,16 +29,15 @@ public class CameraStackController : MonoBehaviour
 
     public void RenderPlayerAsTop()
     {
-        // playerCamera.enabled = true;
-        Debug.Log("add player to top of stack");
+        playerCamera.enabled = true;
+        Debug.Log("add player camera to top of stack");
         cameraStack.Remove(playerCamera);
         cameraStack.Add(playerCamera);
     }
 
     public void RenderPlanesAsTop()
     {
-        // playerCamera.enabled = false;
-        Debug.Log("add plane to top of stack");
+        Debug.Log("add plane camera to top of stack");
         cameraStack.Remove(planeCamera);
         cameraStack.Add(planeCamera);
     }

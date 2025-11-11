@@ -15,9 +15,6 @@ public class PlatformController : MonoBehaviour
     public Detector detector;
     public PlayerController player;
     CurrentSetter playerCurrentSetter;
-    InfoApplier applier;
-    JsonReader jsonReader;
-
     public Platform[] initialPlatforms;
     public Queue<Platform> platformQueue = new Queue<Platform>();
     Platform pastPlatform;
@@ -59,8 +56,7 @@ public class PlatformController : MonoBehaviour
 
     void Start()
     {
-        if (applier != null)
-            applier.Setup(currentPlatform);
+        
     }
 
     // Update is called once per frame
@@ -216,10 +212,11 @@ public class PlatformController : MonoBehaviour
             currentPlatform.GetComponent<IllusionStateApplier>().OnRotationFinished();
         }
 
-        if (SceneManager.GetActiveScene() != SceneManager.GetSceneByName("PlayStage")) { isRotating = false; yield break; }
+        // if (SceneManager.GetActiveScene() != SceneManager.GetSceneByName("PlayStage")) { isRotating = false; yield break; }
         playerCurrentSetter.SelectCurrent();
 
         isRotating = false;
+        Debug.Log($"should be false: {isRotating}");
         GameManager.instance.isPlatformRotating = false;
         // UpdateAllPlatform();
     }
@@ -247,10 +244,11 @@ public class PlatformController : MonoBehaviour
             currentPlatform.GetComponent<IllusionStateApplier>().OnRotationFinished();
         }
 
-        if (SceneManager.GetActiveScene() != SceneManager.GetSceneByName("PlayStage")) { isRotating = false; yield break; }
+        // if (SceneManager.GetActiveScene() != SceneManager.GetSceneByName("PlayStage")) { isRotating = false; yield break; }
         playerCurrentSetter.SelectCurrent();
 
         isRotating = false;
+        Debug.Log($"should be false, {isRotating}");
         GameManager.instance.isPlatformRotating = false;
     }
 
@@ -261,7 +259,7 @@ public class PlatformController : MonoBehaviour
             if (currentPlatform)
             {
                 Gizmos.color = Color.yellow;
-                // Gizmos.DrawWireCube(currentPlatform.transform.position, new Vector3(10, 10, 10));
+                Gizmos.DrawWireCube(currentPlatform.transform.position, new Vector3(10, 10, 10));
             }
         }
     }

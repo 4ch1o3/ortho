@@ -29,6 +29,8 @@ public class PlayerController : MonoBehaviour
     public TMP_Text text;
     public Animator animator;
 
+    public AudioSource walkingAudio;
+
     /// <summary>
     /// Initialized player's axes with Vector3 standard axes.
     /// </summary>
@@ -45,6 +47,7 @@ public class PlayerController : MonoBehaviour
     {
         animator = GetComponent<Animator>();
         tpEffect.Pause();
+        walkingAudio = GetComponent<AudioSource>();
 
         animator.SetBool("isWalking", false);
         if (instance != null)
@@ -61,6 +64,7 @@ public class PlayerController : MonoBehaviour
 
     void Start()
     {
+        
         Vector3 initialPosition = transform.position;
         transform.position = initialPosition; // init
         detector.Detect();
@@ -71,6 +75,7 @@ public class PlayerController : MonoBehaviour
     {
         if (GameManager.instance.isPlatformRotating || isMoving)
         {
+            StopWalkingSound();
             return;
         }
     }
@@ -135,4 +140,15 @@ public class PlayerController : MonoBehaviour
         Gizmos.color = Color.cyan;
         Gizmos.DrawLine(gameObject.transform.position + gameObject.transform.up * 1.5f, gameObject.transform.position + gameObject.transform.forward + gameObject.transform.up * 1.5f);
     }
+
+    public void PlayWalkingSound()
+    {
+        walkingAudio.Play();
+    }
+
+    public void StopWalkingSound()
+    {
+        walkingAudio.Stop();
+    }
+    
 }

@@ -18,7 +18,6 @@ public class IllusionState
     public List<WalkableConnection> walkableConnections;
     // In case of setting some of the planes active
     public List<GameObject> illusionPlaneSet;
-    public bool isPlayerOnTop;
 }
 
 [CreateAssetMenu(fileName = "PlatformData", menuName = "Scriptable Objects/PlatformData")]

@@ -5,6 +5,8 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
     public UIManager uiManager;
+    AudioSource audioSource;
+
 
     public bool isPlatformRotating = false;
 
@@ -25,8 +27,8 @@ public class GameManager : MonoBehaviour
         }
         instance = this;
 
+        audioSource = GetComponent<AudioSource>();
         uiManager.gameOverPanel.SetActive(false);
-        CameraStackController.instance.planeCamera.enabled = false;
         isRunning = true;
         Time.timeScale = 1f;
 
@@ -36,6 +38,8 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+        Debug.Log("play");
+        audioSource.Play();
         if (PlayerPrefs.HasKey("highScore"))
         {
             highScore = PlayerPrefs.GetInt("highScore");
@@ -68,7 +72,7 @@ public class GameManager : MonoBehaviour
 
     float GetSpeedFactor()
     {
-        if (score < 5) return 1;
+        if (score % 3 < 2) return 1;
         return ( 1 + score * 0.1f );       
     }
 
@@ -89,6 +93,7 @@ public class GameManager : MonoBehaviour
         if (!isRunning) return;
 
         Debug.Log("Game over");
+        audioSource.Stop();
         isRunning = false;
         Time.timeScale = 0f;
         // Destroy(PlayerController.instance.gameObject);

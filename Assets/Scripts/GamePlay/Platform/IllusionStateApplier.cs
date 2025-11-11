@@ -1,11 +1,13 @@
 using UnityEngine;
 using System.Linq;
+using System.Collections.Generic;
 
 public class IllusionStateApplier : MonoBehaviour
 {
     public PlatformData platformData;
 
     private Platform platform;
+    private List<Vector3> planeNormals = new List<Vector3>();
 
     void Awake()
     {
@@ -25,6 +27,7 @@ public class IllusionStateApplier : MonoBehaviour
 
     void UpdateIllusionState()
     {
+        int stateIdx = 0;
         if (platformData == null) return;
 
         Quaternion currentRotation = transform.rotation;
@@ -37,10 +40,12 @@ public class IllusionStateApplier : MonoBehaviour
 
             if (state.illusionAngles.Any(q => Quaternion.Angle(q, currentRotation) < 0.01f))
             {
+                Debug.Log($"[IllusionStateApplier] state index: {stateIdx}");
                 ApplyIllusion(state);
                 isIllusionActive = true;
                 break;
             }
+            stateIdx++;
         }
 
         // NO CONDITION FOUND
@@ -57,22 +62,50 @@ public class IllusionStateApplier : MonoBehaviour
     private void ApplyIllusion(IllusionState state)
     {
         Debug.Log($"[IllusionStateApplier] ApplyIllusion on {platform}");
-        if (state.isPlayerOnTop)
-        {
-            CameraStackController.instance.RenderPlayerAsTop();
-        }
-        else
-        {
-            CameraStackController.instance.RenderPlanesAsTop();
-        }
+        // if (state.isPlayerOnTop)
+        // {
 
+        //     CameraStackController.instance.RenderPlayerAsTop();
+        // }
+        // else
+        // {
+        //     CameraStackController.instance.RenderPlanesAsTop();
+        // }
+
+        PlayerController.instance.currentSetter.SelectCurrent();
         foreach (var plane in platform.illusionPlane)
         {
             if (state.illusionPlaneSet.Any(statePlane => statePlane.name == plane.name))
             {
+                MeshFilter planeMeshFilter = plane.GetComponent<MeshFilter>();
                 plane.SetActive(true);
+
+                Debug.Log($"{plane.transform.TransformDirection(planeMeshFilter.mesh.normals[0])}");
+
+                planeNormals.Add(plane.transform.TransformDirection(planeMeshFilter.mesh.normals[0]));
+
             }
         }
+
+        if (planeNormals.Count() != 0)
+        {
+            foreach (Vector3 normal in planeNormals)
+            {
+                if (Vector3.Dot(normal, (PlayerController.instance.currentAxis)) > 0.99f) 
+                {
+                    Debug.Log($"{normal}, {PlayerController.instance.transform.TransformDirection(PlayerController.instance.currentAxis)}");
+                    CameraStackController.instance.RenderPlayerAsTop();
+                    break;
+                }
+                else
+                {
+                    Debug.Log($"{normal}, {PlayerController.instance.transform.TransformDirection(PlayerController.instance.currentAxis)}");
+                }
+
+                CameraStackController.instance.RenderPlanesAsTop();
+            }
+        }
+        
 
         foreach (var connection in state.walkableConnections)
         {
@@ -100,17 +133,13 @@ public class IllusionStateApplier : MonoBehaviour
 
     private void ClearIllusion()
     {
-        // CameraStackController.instance.RenderPlayerAsTop();
+        planeNormals.Clear();
 
+        CameraStackController.instance.playerCamera.enabled = false;
         foreach (var plane in platform.illusionPlane)
         {
             plane.SetActive(false);
         }
-
-        // foreach (var cube in platform.cubes)
-        // {
-        //     cube.ClearAdjacent();
-        // }
 
         Debug.Log($"Platform {platform} illusion state CLEARED");
     }

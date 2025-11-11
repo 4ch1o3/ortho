@@ -15,7 +15,7 @@ public class Pathfinder : MonoBehaviour
     // search path with given axis direction
     public bool Bfs(Walkable startCube, Walkable targetCube, Vector3 dir)
     {
-        if (startCube == targetCube || dir == Vector3.zero) {  return false; };
+        if (startCube == targetCube || dir == Vector3.zero) { Debug.Log($"Start=target or direction {dir}"); return false; };
 
         if (startCube != player.currentCube)
         {
@@ -28,6 +28,7 @@ public class Pathfinder : MonoBehaviour
         Debug.DrawRay(targetCube.transform.position, dir * 10, Color.green);
 
         dir = targetCube.transform.InverseTransformDirection(dir);
+        Debug.Log($"({targetCube}, {dir})");
 
         Walkpoint targetPoint = targetCube.GetPoint(dir);
         Walkpoint startPoint = startCube.GetPoint(dir);
@@ -47,7 +48,7 @@ public class Pathfinder : MonoBehaviour
         {
             Walkable node;
             (node, dir, dist) = q.Dequeue();
-            // print($"({node}, {dir}, {dist})");
+            print($"({node}, {dir}, {dist})");
 
             Walkpoint point = node.GetPoint(dir); // find walkpoint on the same direction
 
@@ -61,7 +62,6 @@ public class Pathfinder : MonoBehaviour
 
             foreach (Walkable adj in node.adjacentCubes)
             {
-                
                 if (adj == null) continue; // search other adjacent node
 
                 Walkpoint adjPoint = adj.GetPoint(dir);
@@ -79,6 +79,7 @@ public class Pathfinder : MonoBehaviour
             }
         }
         // didn't find avaliable route
+        Debug.Log("[Pathfinder] queue empty");
         Clear();
         return false;
     }

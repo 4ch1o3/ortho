@@ -21,7 +21,7 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: m_PlatformMat
-  m_Shader: {fileID: -6465566751694194690, guid: 674fb7ec025a14a01ab0916829d48e5c, type: 3}
+  m_Shader: {fileID: 4800000, guid: ebd24c0c034fe4f558bbbc1328936a02, type: 3}
   m_Parent: {fileID: 2100000, guid: 1484bbdf238924767a027d1ea7046adc, type: 2}
   m_ModifiedSerializedProperties: 2
   m_ValidKeywords: []
@@ -36,7 +36,11 @@ Material:
   m_LockedProperties: 
   m_SavedProperties:
     serializedVersion: 3
-    m_TexEnvs: []
+    m_TexEnvs:
+    - _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
     - _EnvironmentReflections: 1
