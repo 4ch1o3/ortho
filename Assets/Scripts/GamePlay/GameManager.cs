@@ -5,7 +5,7 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
     public UIManager uiManager;
-    AudioSource audioSource;
+    AudioSource? audioSource;
 
 
     public bool isPlatformRotating = false;
@@ -39,7 +39,7 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         Debug.Log("play");
-        audioSource.Play();
+        audioSource?.Play();
         if (PlayerPrefs.HasKey("highScore"))
         {
             highScore = PlayerPrefs.GetInt("highScore");

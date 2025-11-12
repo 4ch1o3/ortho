@@ -29,7 +29,7 @@ public class PlayerController : MonoBehaviour
     public TMP_Text text;
     public Animator animator;
 
-    public AudioSource walkingAudio;
+    public AudioSource? walkingAudio;
 
     /// <summary>
     /// Initialized player's axes with Vector3 standard axes.
@@ -143,12 +143,12 @@ public class PlayerController : MonoBehaviour
 
     public void PlayWalkingSound()
     {
-        walkingAudio.Play();
+        walkingAudio?.Play();
     }
 
     public void StopWalkingSound()
     {
-        walkingAudio.Stop();
+        walkingAudio?.Stop();
     }
     
 }
