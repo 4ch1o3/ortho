@@ -14,6 +14,7 @@ public class PlatformSpawner : MonoBehaviour
 
     Platform lastSpawnedPlatform;
 
+    Walkable rightmostCube;
 
     void Start()
     {
@@ -29,9 +30,9 @@ public class PlatformSpawner : MonoBehaviour
     Platform SelectRandomPlatform()
     {
         // TEST
-        int index = Random.Range(0, 2);
+        // int index = Random.Range(0, 2);
         // BUILD
-        // int index = Random.Range(0, 4);
+        int index = Random.Range(0, 4);
         return platforms[index];
     }
     
@@ -45,7 +46,7 @@ public class PlatformSpawner : MonoBehaviour
 
         Quaternion rotation = Quaternion.identity * Quaternion.Euler(0, 90 * randomRotationFactor, 0) * Quaternion.Euler(0, 0, 90 * randomRotationFactor);
 
-        lastSpawnedPlatform = Instantiate(SelectRandomPlatform(), spawnerPos.position, rotation);
+        lastSpawnedPlatform = Instantiate(platforms[1], spawnerPos.position, rotation);
 
         controller.platformQueue.Enqueue(lastSpawnedPlatform);
     }
@@ -61,12 +62,43 @@ public class PlatformSpawner : MonoBehaviour
             float interval = 9f;
             if (movedDist >= interval)
             {
-                int randomRotationFactor = Mathf.FloorToInt(Random.Range(-1, 2));
-                Quaternion rotation = Quaternion.identity * Quaternion.Euler(0, 90 * randomRotationFactor, 0) * Quaternion.Euler(0, 0, 90 * randomRotationFactor);
+                int yRandomRotationFactor = Mathf.FloorToInt(Random.Range(-1, 4));
+                int zRandomRotationFactor = Mathf.FloorToInt(Random.Range(-1, 4));
+                while (yRandomRotationFactor == 0 && zRandomRotationFactor == 0)
+                {
+                    yRandomRotationFactor += Random.Range(-1, 2);
+                }
 
-                lastSpawnedPlatform = Instantiate(SelectRandomPlatform(), spawnerPos.position, rotation);
+                Platform nextPlatform = SelectRandomPlatform();
+                Quaternion rotation;
+                switch (nextPlatform.id)
+                {
+                    case 1: // Y only
+                        while (yRandomRotationFactor == 0)
+                        {
+                            yRandomRotationFactor += Random.Range(-1, 2) % 3;
+                        }
+                        rotation = Quaternion.Euler(0, 90 * yRandomRotationFactor, 0);
+                        break;
+                    case 2: // Z only
+                        while (zRandomRotationFactor == 0)
+                        {
+                            zRandomRotationFactor += Random.Range(-1, 2) % 3;
+                        }
+                        rotation = Quaternion.Euler(0, 0, 90 * zRandomRotationFactor);
+                        break;
+                    default:
+                        while (yRandomRotationFactor == 0 && zRandomRotationFactor == 0)
+                        {
+                            yRandomRotationFactor += Random.Range(-1, 2) % 3;
+                        }
+                        rotation = Quaternion.identity * Quaternion.Euler(0, 90 * yRandomRotationFactor, 0) * Quaternion.Euler(0, 0, 90 * zRandomRotationFactor);
+                        break;
+                }
+
+                Debug.Log($"id: {nextPlatform.id} rot: {rotation.eulerAngles}");
+                lastSpawnedPlatform = Instantiate(nextPlatform, spawnerPos.position, rotation);
                 PlatformController.instance.platformQueue.Enqueue(lastSpawnedPlatform);
-
             }
         }
         else // NEXT: fixed

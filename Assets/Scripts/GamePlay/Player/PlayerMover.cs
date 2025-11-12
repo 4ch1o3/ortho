@@ -128,9 +128,9 @@ public class PlayerMover : MonoBehaviour {
             }
         }
 
-        player.StopWalkingSound();
         player.isMoving = false;
         player.animator.SetBool("isWalking", false);
+        player.StopWalkingSound();
         pathfinder.Clear();
 
         detector.Detect();
@@ -147,6 +147,7 @@ public class PlayerMover : MonoBehaviour {
             Debug.Log("[PlayerMover] previous coroutine is not finished. force quitting.");
             
             StopCoroutine(moveCoroutine);
+            player.StopWalkingSound();
             moveCoroutine = null;
             pathfinder.Clear();
             return true;
@@ -172,6 +173,7 @@ public class PlayerMover : MonoBehaviour {
 
         player.EmitTpParticle();
 
+
         Debug.Log("[Jump] player leaving...");
         
         Debug.Log($"[Jump] next | cube: {nextCube.name}, axis: {nextAxis}, point: {nextPoint.worldPosition}");
@@ -183,10 +185,12 @@ public class PlayerMover : MonoBehaviour {
 
         player.currentCube = nextCube;
         player.currentAxis = nextAxis;
-        player.currentPoint = nextPoint;
 
         AlignToTarget(player.currentCube.transform.TransformDirection(player.currentAxis));
+        
+        player.currentPoint = nextPoint;
         player.transform.position = player.currentPoint.worldPosition;
+        
         player.animator.SetBool("isLeaving", false);
         player.animator.SetBool("isArriving", true);
         yield return new WaitForSeconds(0.75f);

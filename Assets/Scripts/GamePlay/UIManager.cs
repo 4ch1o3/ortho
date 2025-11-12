@@ -30,6 +30,7 @@ public class UIManager : MonoBehaviour
 
     public void ShowGameOverPanel(bool isHighScore)
     {
+        AudioSource gameOverSfx = gameOverPanel.GetComponent<AudioSource>();
         finalScoreText.text += gameManager.GetScore().ToString();
         if (isHighScore)
         {
@@ -43,6 +44,7 @@ public class UIManager : MonoBehaviour
             }
         }
         gameOverPanel.SetActive(true);
+        gameOverSfx.Play();
     }
 
     public void playAgain()

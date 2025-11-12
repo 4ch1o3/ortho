@@ -1,14 +1,18 @@
+ 
+
 using UnityEditor;
 using UnityEngine;
 
 public class Checkpoint : MonoBehaviour
 {
     GameManager gameManager;
+    AudioSource effectSound;
     bool isTriggerEntered = false;
     bool isTriggerExited = false;
     void Start()
     {
         gameManager = FindFirstObjectByType<GameManager>();
+        effectSound = GetComponent<AudioSource>();
         if (!gameManager)
         {
             // Debug.LogError("Game manager not found.");
@@ -54,7 +58,9 @@ public class Checkpoint : MonoBehaviour
                 gameManager.AddScore();
 
                 // Debug.Log($"[Checkpoint/OnTrigger] {other.transform.parent.gameObject}");
+
                 // this line is equal to `this.StartCoroutine();`
+                effectSound.Play();
                 StartCoroutine(PlayerController.instance.mover.JumpToNextPlatform());
             }
         }

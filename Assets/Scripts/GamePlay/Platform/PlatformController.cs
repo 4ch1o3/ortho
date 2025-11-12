@@ -5,8 +5,6 @@ using System.Collections;
 using UnityEngine.SceneManagement;
 using System;
 using UnityEditor;
-using Unity.VisualScripting;
-
 
 public class PlatformController : MonoBehaviour
 {
@@ -19,6 +17,7 @@ public class PlatformController : MonoBehaviour
     public Queue<Platform> platformQueue = new Queue<Platform>();
     Platform pastPlatform;
     Platform pastFixedPlatform;
+    RotationInfoUI infoPlane;
 
     bool isRotating = false;
     public bool playerLandedOnFixed = false;
@@ -56,7 +55,10 @@ public class PlatformController : MonoBehaviour
 
     void Start()
     {
-        
+        if (currentPlatform.GetComponentInChildren<RotationInfoUI>() != null)
+        {
+            infoPlane = currentPlatform.GetComponentInChildren<RotationInfoUI>();
+        }
     }
 
     // Update is called once per frame
@@ -66,14 +68,22 @@ public class PlatformController : MonoBehaviour
 
         if (!isRotating && !player.isMoving && !currentPlatform.isFixed)
         {
-            if (currentPlatform.GetComponent<IllusionStateApplier>().platformData.canRotateY && Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.D))
+            if (currentPlatform.GetComponent<IllusionStateApplier>().platformData.canRotateY && (Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.D)))
             {
+                if (infoPlane != null)
+                {
+                    infoPlane.gameObject.SetActive(false);
+                }
                 GameManager.instance.isPlatformRotating = true;
                 // Rotate Y axis
                 StartCoroutine(RotateY());
             }
-            if (currentPlatform.GetComponent<IllusionStateApplier>().platformData.canRotateZ && Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.S))
+            if (currentPlatform.GetComponent<IllusionStateApplier>().platformData.canRotateZ && (Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.S)))
             {
+                if (infoPlane != null)
+                {
+                    infoPlane.gameObject.SetActive(false);
+                }
                 GameManager.instance.isPlatformRotating = true;
                 // Rotate Z axis
                 StartCoroutine(RotateZ());
@@ -135,6 +145,11 @@ public class PlatformController : MonoBehaviour
                 if (platformQueue.Count > 0)
                 {
                     currentPlatform = platformQueue.Peek();
+                    
+                    if (currentPlatform.GetComponentInChildren<RotationInfoUI>() != null)
+                    {
+                        infoPlane = currentPlatform.GetComponentInChildren<RotationInfoUI>();
+                    } 
                 }
                 else
                 {
@@ -196,6 +211,7 @@ public class PlatformController : MonoBehaviour
 
 
         currentPlatform.DOComplete();
+        currentPlatform.PlayTurnSound();
 
         yield return currentPlatform.transform.DORotate(new Vector3(0, 90 * multiplier, 0), .3f, RotateMode.WorldAxisAdd)
             .SetEase(Ease.InExpo)
@@ -228,6 +244,7 @@ public class PlatformController : MonoBehaviour
         isRotating = true;
 
         currentPlatform.DOComplete();
+        currentPlatform.PlayTurnSound();
 
         yield return currentPlatform.transform.DORotate(new Vector3(0, 0, 90 * multiplier), .3f, RotateMode.WorldAxisAdd)
             .SetEase(Ease.InExpo)

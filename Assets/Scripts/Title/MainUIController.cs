@@ -18,8 +18,12 @@ public class MainUIController : MonoBehaviour
     public Button panelCloseButton;
     public Image buttonLayout;
 
+    AudioSource clickSfx;
+
     void Start()
     {
+        clickSfx = GetComponent<AudioSource>();
+
         gameStartButton.onClick.AddListener(() => StartCoroutine(playStart()));
         highScoreButton.onClick.AddListener(showHighScore);
         showCreditButton.onClick.AddListener(showCredit);
@@ -30,12 +34,14 @@ public class MainUIController : MonoBehaviour
 
     IEnumerator playStart()
     {
+        PlayClickSound();
         yield return StartCoroutine(CameraController.instance.MoveCameraBeforeGameStart());
         SceneManager.LoadScene("PlayStage");
     }
 
     public void closePanel()
     {
+        PlayClickSound();
         panel.SetActive(false);
         toggleButtons(true);
     }
@@ -52,7 +58,7 @@ public class MainUIController : MonoBehaviour
             panelContent.text = "No record. Get your first high score!";
         }
 
-        
+        PlayClickSound();
         toggleButtons(false);
         panel.SetActive(true);
     }
@@ -63,6 +69,7 @@ public class MainUIController : MonoBehaviour
         panelTitle.text = "CREDIT";
         panelContent.text = "Designed & Developed by po7ato";
 
+        PlayClickSound();
         panel.SetActive(true);
     }
 
@@ -70,8 +77,15 @@ public class MainUIController : MonoBehaviour
     {
         buttonLayout.gameObject.SetActive(enable);
     }
+    
+    void PlayClickSound()
+    {
+        clickSfx.Play();
+    }
+
     void quitGame()
     {
+        PlayClickSound();
         #if UNITY_STANDALONE
         Application.Quit();
         #endif

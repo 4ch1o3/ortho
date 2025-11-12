@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 1789177266572465723}
   - component: {fileID: 8624682404816828282}
   - component: {fileID: 6765630923011022035}
-  - component: {fileID: 8930933757667367017}
   - component: {fileID: 8068116441484489620}
   m_Layer: 8
   m_Name: cube_22
@@ -90,45 +89,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &6765630923011022035
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9061908182791591497}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b2c89e5af35b4ad787a7869c283f934, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  points:
-  - isEnabled: 0
-    localPosition: {x: 0, y: 0, z: 0}
-    worldPosition: {x: 0, y: 0, z: 0}
-  - isEnabled: 0
-    localPosition: {x: 0, y: 0, z: 0}
-    worldPosition: {x: 0, y: 0, z: 0}
-  - isEnabled: 0
-    localPosition: {x: 0, y: 0, z: 0}
-    worldPosition: {x: 0, y: 0, z: 0}
-  - isEnabled: 0
-    localPosition: {x: 0, y: 0, z: 0}
-    worldPosition: {x: 0, y: 0, z: 0}
-  - isEnabled: 0
-    localPosition: {x: 0, y: 0, z: 0}
-    worldPosition: {x: 0, y: 0, z: 0}
-  - isEnabled: 0
-    localPosition: {x: 0, y: 0, z: 0}
-    worldPosition: {x: 0, y: 0, z: 0}
-  adjacentCubes:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  isFixed: 0
---- !u!114 &8930933757667367017
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

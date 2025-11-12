@@ -16,6 +16,7 @@ public class Pathfinder : MonoBehaviour
     // dir is world direction
     public bool Bfs(Walkable startCube, Walkable targetCube, Vector3 dir)
     {
+        Clear();
         if (startCube == targetCube || dir == Vector3.zero) { Debug.Log($"Start=target or direction {dir}"); return false; };
 
         if (startCube != player.currentCube)
@@ -28,20 +29,25 @@ public class Pathfinder : MonoBehaviour
         dir = AxisManager.SnapAxis(dir);
         Debug.DrawRay(targetCube.transform.position, dir * 10, Color.green);
 
-        dir = targetCube.transform.InverseTransformDirection(dir);
-        Debug.Log($"({targetCube}, {dir})");
+        Vector3 localDir;
+        localDir = targetCube.transform.InverseTransformDirection(dir);
+        Vector3 startLocalDir = startCube.transform.InverseTransformDirection(dir);
+        Debug.Log($"({targetCube}, {localDir})");
 
-        Walkpoint targetPoint = targetCube.GetPoint(dir);
-        Walkpoint startPoint = startCube.GetPoint(dir);
+        Walkpoint targetPoint = targetCube.GetPoint(localDir);
+        Walkpoint startPoint = startCube.GetPoint(startLocalDir);
 
         if (targetPoint == null || startPoint == null) 
         {
+            Debug.Log($"target: {targetPoint} start: {startPoint}");
+
             return false;
         }
 
         // position, axis direction, distance
         Queue<(Walkable, Vector3, int)> q = new Queue<(Walkable, Vector3, int)>();
 
+        // save world direction
         q.Enqueue((startCube, dir, 0));
         visited.Add(startCube);
 
@@ -51,7 +57,8 @@ public class Pathfinder : MonoBehaviour
             (node, dir, dist) = q.Dequeue();
             print($"({node}, {dir}, {dist})");
 
-            Walkpoint point = node.GetPoint(dir); // find walkpoint on the same direction
+            localDir = node.transform.InverseTransformDirection(dir);
+            Walkpoint point = node.GetPoint(localDir); // find walkpoint on the same direction
 
             // arrive
             if (point == targetPoint)
@@ -65,7 +72,7 @@ public class Pathfinder : MonoBehaviour
             {
                 if (adj == null) continue; // search other adjacent node
 
-                Walkpoint adjPoint = adj.GetPoint(dir);
+                Walkpoint adjPoint = adj.GetPoint(adj.transform.InverseTransformDirection(dir));
 
                 if (adjPoint != null) // this node HAS point on the required direction
                 {
@@ -115,6 +122,7 @@ public class Pathfinder : MonoBehaviour
         {
             foreach (var point in shortestPath)
             {
+                Gizmos.color = Color.cyan;
                 Gizmos.DrawSphere(point.worldPosition, 0.2f);
             }
 

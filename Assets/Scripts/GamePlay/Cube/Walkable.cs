@@ -1,4 +1,5 @@
 #if UNITY_EDITOR
+using System.Drawing;
 using Unity.VisualScripting;
 using UnityEditor;
 #endif
@@ -53,6 +54,12 @@ public class Walkable : MonoBehaviour
         {
             p.UpdateWorldPos(); // update WORLD position every frame
         }
+
+        if (isFixed)
+        {
+            DetectCubes();
+            UpdatePoint();
+        }
     }
 
     void SetAxes() {
@@ -76,10 +83,12 @@ public class Walkable : MonoBehaviour
     }
 
 
+    /// <summary>
+    /// Enable or disable by physically adjancent cubes.
+    /// This should be called once right after rotation of the parent platform.
+    /// </summary>
     public void UpdatePoint()
     {
-        // ENABLE OR DISABLE BY PHYSICALLY ADJANCENT CUBES
-        // SHOULD BE CALLED ONCE RIGHT AFTER ROTATION OF THE PARENT PLATFORM
         bool[] detected = DetectCubes();
 
         for (int i = 0; i < 6; i++)
@@ -133,6 +142,8 @@ public class Walkable : MonoBehaviour
             // LOCAL AXES DOESN'T CHANGE ITS VALUE, SO NEED TO CONVERT INTO WORLD SPACE.
             // RAY CASTS TO THE DIRECTION IN WORLD SPACE
             Vector3 rayDirection = transform.TransformDirection(localAxes[i]);
+            // Vector3 rayDirection = localAxes[i];
+            // Debug.Log($"[Walkable] {gameObject.name} {i}th: Raydirection {rayDirection}, {localAxes[i]}");
 
             bool rayHit = Physics.Raycast(currentPos, rayDirection, out RaycastHit hit, pointOffset * 1.2f);
             if (rayHit)
@@ -198,13 +209,16 @@ public class Walkable : MonoBehaviour
         // DRAW ENABLED WALKPOINTS
         for (int i = 0; i < 6; i++)
         {
+            Vector3 localDirection = localAxes[i];
+            Vector3 worldDirection = transform.TransformDirection(localDirection);
+                    
             if (points[i] == null || !points[i].isEnabled) continue;
             // WORLD POSITION
             Vector3 gizmoPos = points[i].worldPosition;
 
-            if (i == 0 || i == 1) Gizmos.color = new Color32(255, 86, 74, 255); // x, r
-            else if (i == 2 || i == 3) Gizmos.color = new Color32(109, 189, 57, 255); // y, b
-            else if (i == 4 || i == 5) Gizmos.color = new Color32(67, 152, 217, 255); // z, b
+            if (Vector3.Dot(points[i].localPosition, new Vector3(1, 0, 0)) > 0.99f || Vector3.Dot(points[i].localPosition, new Vector3(-1, 0, 0)) > 0.99f) Gizmos.color = new Color32(255, 86, 74, 255); // x, r
+            else if (Vector3.Dot(points[i].localPosition, new Vector3(0, 1, 0)) > 0.99f || Vector3.Dot(points[i].localPosition, new Vector3(0, -1, 0)) > 0.99f) Gizmos.color = new Color32(109, 189, 57, 255); // y, b
+            else if (Vector3.Dot(points[i].localPosition, new Vector3(0, 0, 1)) > 0.99f || Vector3.Dot(points[i].localPosition, new Vector3(0, 0, -1)) > 0.99f) Gizmos.color = new Color32(67, 152, 217, 255); // z, b
 
             Gizmos.DrawSphere(gizmoPos, .1f);
         }
@@ -214,12 +228,12 @@ public class Walkable : MonoBehaviour
             if (!adj) continue;
             for(int i = 0; i < 6; i++)
             {
-                if (points[i] != null && adj.points[i] != null && points[i].isEnabled && adj.points[i].isEnabled)
+                if (points[i] != null && adj.points[i] != null && points[i].isEnabled && adj.points[i].isEnabled && Vector3.Dot(transform.TransformDirection(points[i].localPosition), adj.transform.TransformDirection(adj.points[i].localPosition)) > 0.99f)
                 {
-                    if (i == 0 || i == 1) Gizmos.color = new Color32(255, 86, 74, 255); // x, r
+                    // if (i == 0 || i == 1) Gizmos.color = new Color32(255, 86, 74, 255); // x, r
+                    // else if (i == 2 || i == 3) Gizmos.color = new Color32(109, 189, 57, 255); // y, b
+                    // else if (i == 4 || i == 5) Gizmos.color = new Color32(67, 152, 217, 255); // z, b
                     
-                    else if (i == 2 || i == 3) Gizmos.color = new Color32(109, 189, 57, 255); // y, b
-                    else if (i == 4 || i == 5) Gizmos.color = new Color32(67, 152, 217, 255); // z, b
                     Gizmos.DrawLine(points[i].worldPosition, adj.points[i].worldPosition);
                 }
             }

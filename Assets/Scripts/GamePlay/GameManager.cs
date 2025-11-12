@@ -1,3 +1,6 @@
+using System.Linq;
+using Unity.VisualScripting;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -5,7 +8,8 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager instance;
     public UIManager uiManager;
-    AudioSource? audioSource;
+    
+    AudioSource audioSource;
 
 
     public bool isPlatformRotating = false;
@@ -51,17 +55,27 @@ public class GameManager : MonoBehaviour
     void FixedUpdate()
     {
         MovePlatform();
+    
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            Debug.LogAssertion("R pressed");
+            
+            SceneManager.LoadScene("PlayStage");
+        }
     }
 
     void MovePlatform()
     {
         if (isRunning)
         {
-            GameObject[] platforms = GameObject.FindGameObjectsWithTag("Platform");
+            GameObject[] normalPlatforms = GameObject.FindGameObjectsWithTag("Platform");
+            GameObject[] fixedPlatforms = GameObject.FindGameObjectsWithTag("Fixed Platform");
+            GameObject[] platforms = normalPlatforms.Concat(fixedPlatforms).ToArray();
 
+            // platformSpeed += GetSpeedFactor();
             foreach (GameObject p in platforms)
             {
-                p.transform.position += platformSpeed * Time.fixedDeltaTime * -Vector3.forward * GetSpeedFactor();
+                p.transform.position += platformSpeed * Time.fixedDeltaTime * -Vector3.forward;
             }
         }
         else
@@ -72,8 +86,9 @@ public class GameManager : MonoBehaviour
 
     float GetSpeedFactor()
     {
-        if (score % 3 < 2) return 1;
-        return ( 1 + score * 0.1f );       
+        if (score < 5) return 1;
+        Debug.Log($"Speed factor: {1 + score * 0.1f}");
+        return 1 + score * 0.1f;       
     }
 
     public void AddScore()

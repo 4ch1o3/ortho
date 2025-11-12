@@ -13,12 +13,19 @@ public class Platform : MonoBehaviour
 
     public List<Walkable> cubes = new List<Walkable>();
     public Bounds bounds;
+    AudioSource turnSfx;
 
     void Awake()
     {
         cubes.Clear();
         GetWalkableList();
         // CalculateBounds();
+        if (!isFixed)
+        {
+            turnSfx = GetComponent<AudioSource>();
+            turnSfx.playOnAwake = false;
+            turnSfx.loop = false;
+        }
     }
 
     void GetWalkableList()
@@ -57,5 +64,9 @@ public class Platform : MonoBehaviour
         // Gizmos.DrawWireCube(transform.position, new Vector3(9f, 9f, 9f));
     }
 
-    
+    public void PlayTurnSound()
+    {
+        if (isFixed) return;
+        turnSfx.PlayDelayed(0.2f);
+    }
 }

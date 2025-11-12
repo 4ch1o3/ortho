@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 4100965242924762322}
   - component: {fileID: 3138649908323634503}
   - component: {fileID: 3394897002514771571}
-  - component: {fileID: 1680730991406537724}
+  - component: {fileID: 402544617383725649}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -94,7 +94,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f425fb346acc84fcc9b81845a349e673, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 0.5
+  moveSpeed: 7
   player: {fileID: 724484799362747351}
   target:
     cube: {fileID: 0}
@@ -229,7 +229,7 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!82 &1680730991406537724
+--- !u!82 &402544617383725649
 AudioSource:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -238,11 +238,11 @@ AudioSource:
   m_GameObject: {fileID: 7084634116368238134}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 24300002, guid: 13b0d864318314efba09d7c36d40f9a1, type: 2}
+  OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 41fecd649074b47298fe846560e1923f, type: 3}
+  m_Resource: {fileID: 8300000, guid: 64911e05922244671aaef8b21bfd86f8, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 0.5
+  m_Volume: 1
   m_Pitch: 1
   Loop: 1
   Mute: 0

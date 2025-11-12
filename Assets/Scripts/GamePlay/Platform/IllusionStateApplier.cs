@@ -112,22 +112,48 @@ public class IllusionStateApplier : MonoBehaviour
             Walkable fromCube = platform.cubes.FirstOrDefault(c => c.name == connection.fromCube.name);
             Walkable toCube = platform.cubes.FirstOrDefault(c => c.name == connection.toCube.name);
 
-            if (fromCube != null && toCube != null)
-            {
+            // if (!fromCube)
+            // {
+            //     // try
+            //     // {
+            //         GameObject candidate = GameObject.FindGameObjectsWithTag($"Fixed Platform")[0];
+            //         Platform candidatePlatform = candidate.GetComponent<Platform>();
+            //         fromCube = candidatePlatform.cubes.FirstOrDefault(c => c.name == connection.fromCube.name); 
+
+            //     // } catch (Exception e) {
+            //     //     Debug.Log($"[IllusionStateApplier] Not found: {fromCube}, {toCube}");
+            //     // }
+            // }
+            // else if (!toCube)
+            // {
+            //     // try
+            //     // {
+            //         GameObject candidate = GameObject.FindGameObjectsWithTag($"Fixed Platform")[0];
+            //         Platform candidatePlatform = candidate.GetComponent<Platform>();
+            //         toCube = candidatePlatform.cubes.FirstOrDefault(c => c.name == connection.toCube.name);
+            //     Debug.Log($"toCube: {toCube}");
+            //     // } catch (Exception e) {
+            //     //     Debug.Log($"[IllusionStateApplier] Not found: {fromCube}, {toCube}");
+            //     // }
+            // }
+
                 fromCube.adjacentCubes[connection.axis] = toCube;
-                // Debug.Log($"result: {fromCube.name}, {fromCube.adjacentCubes[connection.axis]} on {connection.axis}");
+                fromCube.points[connection.axis].isEnabled = false;
+                Debug.Log($"result: {fromCube.name}, {fromCube.adjacentCubes[connection.axis]} on {connection.axis}");
 
                 if (connection.axis % 2 == 0) // Positive axis
                 {
                     toCube.adjacentCubes[connection.axis + 1] = fromCube;
+                    toCube.points[connection.axis + 1].isEnabled = false;
                     Debug.Log($"result: {toCube.name}, {toCube.adjacentCubes[connection.axis + 1]} on {connection.axis+1}");
                 }
                 else // Negative axis
                 {
                     toCube.adjacentCubes[connection.axis - 1] = fromCube;
+                    toCube.points[connection.axis - 1].isEnabled = false;
                     Debug.Log($"result: {toCube.name}, {toCube.adjacentCubes[connection.axis - 1]} on {connection.axis-1}");
                 }
-            }
+            
         }
     }
 
