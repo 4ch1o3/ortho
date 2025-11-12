@@ -58,7 +58,7 @@ public class GameManager : MonoBehaviour
     
         if (Input.GetKeyDown(KeyCode.R))
         {
-            Debug.LogAssertion("R pressed");
+            Debug.Log("R pressed");
             
             SceneManager.LoadScene("PlayStage");
         }

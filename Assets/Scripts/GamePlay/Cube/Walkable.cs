@@ -196,7 +196,7 @@ public class Walkable : MonoBehaviour
 
         if (other.gameObject.CompareTag("PastDeadzone"))
         {
-            Destroy(gameObject);
+            Destroy(transform.parent.gameObject);
             return;
         }
     }

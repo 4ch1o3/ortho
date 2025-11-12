@@ -76,6 +76,10 @@ public class TargetSelector : MonoBehaviour
                 if (hitCube != null)
                 {
                     target = SetTarget(hitCube, mouseHit.normal);
+                    if (target.cube == null | target.point == null)
+                    {
+                        Debug.Log($"{target.cube}, {target.axis}, {target.point.worldPosition}");
+                    }
                     Debug.Log($"{target.cube}, {target.axis}, {target.point.worldPosition}");
                     if (!currentSetter.SelectCurrent(target, mouseHit.normal))
                     {

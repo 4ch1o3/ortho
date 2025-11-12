@@ -67,7 +67,18 @@ public class CurrentSetter : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning("[CurrentSetter] Failed to find any walkable ground.");
+            if (player.currentPoint != null)
+            {
+                try
+                {
+                    player.transform.position = player.currentPoint.worldPosition;
+                    return true;
+                }
+                catch (NullReferenceException e)
+                {
+                    Debug.LogWarning("[CurrentSetter] Failed to find any walkable ground.");
+                }
+            }
             return false;
 
         }

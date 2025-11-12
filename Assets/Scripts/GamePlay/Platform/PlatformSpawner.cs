@@ -32,7 +32,7 @@ public class PlatformSpawner : MonoBehaviour
         // TEST
         // int index = Random.Range(0, 2);
         // BUILD
-        int index = Random.Range(0, 4);
+        int index = Random.Range(0, 6);
         return platforms[index];
     }
     
@@ -87,6 +87,21 @@ public class PlatformSpawner : MonoBehaviour
                         }
                         rotation = Quaternion.Euler(0, 0, 90 * zRandomRotationFactor);
                         break;
+                    case 4:
+                        while (yRandomRotationFactor == 0)
+                        {
+                            yRandomRotationFactor += Random.Range(-1, 2) % 3;
+                        }
+                        rotation = Quaternion.Euler(0, 0, 90 * yRandomRotationFactor);
+                        break;
+                    case 5:
+                        while (zRandomRotationFactor == 0)
+                        {
+                            zRandomRotationFactor += Random.Range(-1, 2) % 3;
+                        }
+                        rotation = Quaternion.Euler(0, -90, 90 * zRandomRotationFactor);
+                        break;
+ 
                     default:
                         while (yRandomRotationFactor == 0 && zRandomRotationFactor == 0)
                         {

@@ -145,6 +145,10 @@ public class PlatformController : MonoBehaviour
                 if (platformQueue.Count > 0)
                 {
                     currentPlatform = platformQueue.Peek();
+                    if (currentPlatform.GetComponent<IllusionStateApplier>())
+                    {
+                        currentPlatform.GetComponent<IllusionStateApplier>().OnRotationFinished();
+                    }
                     
                     if (currentPlatform.GetComponentInChildren<RotationInfoUI>() != null)
                     {
@@ -182,8 +186,10 @@ public class PlatformController : MonoBehaviour
 
     void DropPastPlatform(Platform platform)
     {
-        platform.transform.DOMoveY(-40f, 1.4f).SetEase(Ease.InSine).WaitForCompletion();
-        Destroy(platform);
+        if (platform != null)
+        {
+            platform.transform.DOMoveY(-19f, 0.7f).SetEase(Ease.InSine).WaitForCompletion();
+        }
     }
 
     public void DropPastPlatform()
@@ -197,11 +203,11 @@ public class PlatformController : MonoBehaviour
         {
             plane.SetActive(false);
         }
-        
-        pastPlatform.transform.DOMoveY(-40f, 1.4f).SetEase(Ease.InSine).WaitForCompletion();
-        Destroy(pastPlatform);
+
+        pastPlatform.transform.DOMoveY(-19f, 0.7f).SetEase(Ease.InSine).WaitForCompletion();
         pastPlatform = null;
     }
+    
 
     public IEnumerator RotateY()
     {

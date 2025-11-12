@@ -64,6 +64,7 @@ public class Platform : MonoBehaviour
         // Gizmos.DrawWireCube(transform.position, new Vector3(9f, 9f, 9f));
     }
 
+
     public void PlayTurnSound()
     {
         if (isFixed) return;
