@@ -281,6 +281,7 @@ public class PlatformController : MonoBehaviour
         GameManager.instance.isPlatformRotating = false;
     }
 
+    #if UNITY_EDITOR
     void OnDrawGizmos()
     {
         if (EditorApplication.isPlaying)
@@ -292,4 +293,5 @@ public class PlatformController : MonoBehaviour
             }
         }
     }
+    #endif
 }

@@ -45,10 +45,12 @@ public class Walkable : MonoBehaviour
 
     void Update()
     {
+        #if UNITY_EDITOR
         if (EditorApplication.isPlaying)
         {
             SceneView.RepaintAll();
         }
+        #endif
 
         foreach (Walkpoint p in points)
         {
@@ -105,12 +107,10 @@ public class Walkable : MonoBehaviour
         {
             if (adjacentCubes[i] && points[i].isEnabled)
             {
-                // EditorApplication.isPaused = true;
                 points[i].isEnabled = false;
             }
             else if (!adjacentCubes[i] && !points[i].isEnabled)
             {
-                // EditorApplication.isPaused = true;
                 points[i].isEnabled = true;
             }
             else
@@ -201,6 +201,7 @@ public class Walkable : MonoBehaviour
         }
     }
 
+    #if UNITY_EDITOR
     void OnDrawGizmos()
     {
         // DRAW GIZMO ONLY WHEN PLAYING
@@ -241,4 +242,5 @@ public class Walkable : MonoBehaviour
         // DRAW RAY
 
     }
+    #endif
 }

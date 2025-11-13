@@ -1,4 +1,6 @@
+#if UNITY_EDITOR
 using UnityEditor;
+#endif
 using UnityEngine;
 
 public class TestController : MonoBehaviour
@@ -10,7 +12,9 @@ public class TestController : MonoBehaviour
         if (!player)
         {
             Debug.LogError("Null Player. Stopping Editor Application");
+            #if UNITY_EDITOR
             EditorApplication.isPlaying = false;
+            #endif
         }
     }
 

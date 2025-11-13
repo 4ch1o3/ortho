@@ -1,7 +1,6 @@
-
- 
-
+#if UNITY_EDITOR
 using UnityEditor;
+#endif
 using UnityEngine;
 
 public class Detector : MonoBehaviour
@@ -82,7 +81,9 @@ public class Detector : MonoBehaviour
         if (isAllNull)
         {
             Debug.LogWarning("Detection are all null");
+            #if UNITY_EDITOR
             EditorApplication.isPlaying = false;
+            #endif
         }
     }
 

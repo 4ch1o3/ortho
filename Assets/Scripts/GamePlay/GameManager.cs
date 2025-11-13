@@ -54,9 +54,9 @@ public class GameManager : MonoBehaviour
     {
         MovePlatform();
     
-        if (Input.GetKeyDown(KeyCode.R))
+        if (Input.GetKeyDown(KeyCode.P))
         {
-            Debug.Log("R pressed");
+            Debug.Log("P pressed");
             
             SceneManager.LoadScene("PlayStage");
         }
@@ -120,6 +120,7 @@ public class GameManager : MonoBehaviour
         // disable all overlay cameras and then show panel
         CameraStackController.instance.planeCamera.enabled = false;
         CameraStackController.instance.playerCamera.enabled = false;
+        CameraStackController.instance.RotationInfoCamera.enabled = false;
         uiManager.ShowGameOverPanel(isHigh);
     }
 

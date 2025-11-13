@@ -13,9 +13,4 @@ public class Deadzone : MonoBehaviour
             isTriggered = true;
         }
     }
-
-    void OnGUI()
-    {
-        GUI.Box(new Rect(0, 0, 200, 40), "deadzone triggered");
-    }
 }

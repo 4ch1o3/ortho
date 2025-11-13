@@ -23,7 +23,6 @@ public class PlatformSpawner : MonoBehaviour
         if (fixedPlatform == null)
         {
             // Debug.LogError("fixedplatform not found");
-            EditorApplication.isPlaying = false;
         }
     }
 

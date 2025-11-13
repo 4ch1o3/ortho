@@ -45,7 +45,6 @@ public class Walkpoint
         {
             // Debug.LogWarning("Invalid point exist");
             isEnabled = false;
-            EditorApplication.isPlaying = false;
         }
     }
 }

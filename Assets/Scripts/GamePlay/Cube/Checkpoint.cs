@@ -16,7 +16,6 @@ public class Checkpoint : MonoBehaviour
         if (!gameManager)
         {
             // Debug.LogError("Game manager not found.");
-            EditorApplication.isPlaying = false;
         }
     }
 

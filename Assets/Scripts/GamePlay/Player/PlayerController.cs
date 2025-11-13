@@ -103,6 +103,7 @@ public class PlayerController : MonoBehaviour
         tpEffect.Play();
     }
 
+    #if UNITY_EDITOR
     void OnDrawGizmos()
     {
         if (EditorApplication.isPlaying)
@@ -130,6 +131,7 @@ public class PlayerController : MonoBehaviour
         Gizmos.color = Color.cyan;
         Gizmos.DrawLine(gameObject.transform.position + gameObject.transform.up * 1.5f, gameObject.transform.position + gameObject.transform.forward + gameObject.transform.up * 1.5f);
     }
+    #endif
 
     public void PlayWalkingSound()
     {
@@ -139,6 +141,7 @@ public class PlayerController : MonoBehaviour
     public void StopWalkingSound()
     {
         walkingAudio.Pause();
+
     }
-    
 }
+

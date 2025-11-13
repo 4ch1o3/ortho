@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+#if UNITY_EDITOR
 using UnityEditor;
+#endif
 using UnityEngine;
 
 public class Pathfinder : MonoBehaviour
@@ -24,7 +26,9 @@ public class Pathfinder : MonoBehaviour
         if (startCube != player.currentCube)
         {
             print("current Cube not successfully updated. stopping");
+            #if UNITY_EDITOR
             EditorApplication.isPaused = true;
+            #endif
         }
 
         dist = 0;

@@ -47,7 +47,7 @@ public class CameraController : MonoBehaviour
     {
         ToggleInterface(false);
         yield return mainCamera.transform
-            .DOMove(new Vector3(0, -40, 0), 2f)
+            .DOMove(new Vector3(0, -60, 0), 2f)
             .SetEase(Ease.InQuad)
             .WaitForCompletion(); 
     } 

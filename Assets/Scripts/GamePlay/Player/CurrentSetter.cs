@@ -1,10 +1,9 @@
  
-
 using System;
+#if UNITY_EDITOR
 using UnityEditor;
+#endif
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using UnityEngine.SocialPlatforms;
 
 public class CurrentSetter : MonoBehaviour
 {
@@ -60,7 +59,9 @@ public class CurrentSetter : MonoBehaviour
             else
             {
                 Debug.Log($"let's stop here");
+                #if UNITY_EDITOR
                 EditorApplication.isPaused = true;
+                #endif
                 return false;
             }
         }
