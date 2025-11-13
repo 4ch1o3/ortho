@@ -58,7 +58,7 @@ public class TargetSelector : MonoBehaviour
         // currentCube null
         else
         {
-            
+
         }
 
         if (Input.GetMouseButtonDown(0) && !player.isMoving)
@@ -67,6 +67,7 @@ public class TargetSelector : MonoBehaviour
             RaycastHit mouseHit;
             Debug.Log("click catch");
 
+            // mouse ray hits
             if (Physics.Raycast(mouseRay, out mouseHit))
             {
                 Walkable hitCube = mouseHit.transform.GetComponent<Walkable>();
@@ -74,22 +75,15 @@ public class TargetSelector : MonoBehaviour
                 if (hitCube != null)
                 {
                     target = SetTarget(hitCube, mouseHit.normal);
-                    if (target.cube == null || target.point == null)
-                    {
-                        
-                    }
-
+                    if (target.cube == null || target.point == null) return;
+                    if (!currentSetter.SelectCurrent(target, mouseHit.normal)) return;
                     Debug.Log($"{target.cube}, {target.axis}, {target.point}");
-                    if (!currentSetter.SelectCurrent(target, mouseHit.normal))
-                    {
-                        Debug.Log("[TargetSelector] SelectCurrent Failed.");
-                        return;
-                    }
 
+                    // target cube and points are not null at this point, and also current properties are set properly.
+                    // GUARD
                     if (player.currentCube != null && target.cube != null && target.point != null)
                     {
                         bool pathFound = pathfinder.Bfs(player.currentCube, target.cube, player.currentAxis);
-                        // // Debug.Log(player.currentAxis);
                         if (pathFound)
                         {
                             mover.AlignToTarget();
@@ -97,32 +91,25 @@ public class TargetSelector : MonoBehaviour
 
                             if (player.currentAxis == target.axis)
                             {
-                                
                                 player.mover.MovePlayer(pathfinder.shortestPath);
-
-                                // currentSetter.SelectCurrent();
+                                // clear
                                 mover.target = null;
                                 target = null;
                             }
                             else
                             {
-                                Debug.Log("axis");
+                                // target axis and player's axis aren't aligned
                             }
-
                         }
 
+                        // path not found
                         else
                         {
-                            print("failed");
+                            // clear
                             pathfinder.Clear();
                             mover.target = null;
                             target = null;
                         }
-                    }
-                    else
-                    {
-                        // something is null
-                        print($"{player.currentCube}, {target.cube}, {target.point}");
                     }
                 }
                 else
@@ -135,20 +122,26 @@ public class TargetSelector : MonoBehaviour
             else
             {
                 // DEBUG: clicked but no collider detected
-                print("ray hit nothing");
+                // print("ray hit nothing");
             }
         }
         else if (Input.GetMouseButton(0) && player.isMoving)
         {
-            Debug.Log($"[TargetSelector] is Moving: {player.isMoving}");
+            // Debug.Log($"[TargetSelector] is Moving: {player.isMoving}");
         }
-        
     }
 
-    // MAKE TARGET WITH GIVEN HITINFO (WORLD DIR)
+    /// <summary>
+    /// Make target with clicked cube, *world* direction axis. Target point is set here 
+    ///
+    /// </summary>
+    /// <param name="cube"></param>
+    /// <param name="dir"></param>
+    /// <returns></returns>
     Target SetTarget(Walkable cube, Vector3 dir)
     {
         Vector3 cubeLocalAxis = cube.transform.InverseTransformDirection(dir);
+        // target point can be null
         Target target = new Target(cube, dir, cube.GetPoint(cubeLocalAxis));
 
         return target;
