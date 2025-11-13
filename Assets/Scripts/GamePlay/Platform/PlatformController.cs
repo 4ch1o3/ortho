@@ -205,11 +205,6 @@ public class PlatformController : MonoBehaviour
 
         Debug.Log($"[DisablePast] current platform: {currentPlatform}");
 
-        foreach (var plane in pastPlatform.illusionPlane)
-        {
-            plane.SetActive(false);
-        }
-
         pastPlatform.transform.DOMoveY(-27f, 0.7f).SetEase(Ease.InSine).WaitForCompletion();
         pastPlatform = null;
     }

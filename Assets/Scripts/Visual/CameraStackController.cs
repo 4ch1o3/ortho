@@ -10,6 +10,7 @@ public class CameraStackController : MonoBehaviour
     public Camera planeCamera;
     public Camera playerCamera;
     public Camera RotationInfoCamera;
+    public Camera UICamera;
 
     List<Camera> cameraStack;
     UniversalAdditionalCameraData cameraData;
@@ -31,6 +32,8 @@ public class CameraStackController : MonoBehaviour
         // always keep rotation info camera on top
         cameraStack.Remove(RotationInfoCamera);
         cameraStack.Add(RotationInfoCamera);
+        cameraStack.Remove(UICamera);
+        cameraStack.Add(UICamera);
     }
 
     public void RenderPlayerAsTop()
@@ -42,6 +45,8 @@ public class CameraStackController : MonoBehaviour
         // always keep rotation info camera on top
         cameraStack.Remove(RotationInfoCamera);
         cameraStack.Add(RotationInfoCamera);
+        cameraStack.Remove(UICamera);
+        cameraStack.Add(UICamera);
     }
 
     public void RenderPlanesAsTop()
@@ -52,5 +57,7 @@ public class CameraStackController : MonoBehaviour
         // always keep rotation info camera on top
         cameraStack.Remove(RotationInfoCamera);
         cameraStack.Add(RotationInfoCamera);
+        cameraStack.Remove(UICamera);
+        cameraStack.Add(UICamera);
     }
 }
