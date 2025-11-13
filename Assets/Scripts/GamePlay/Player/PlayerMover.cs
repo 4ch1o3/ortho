@@ -23,7 +23,6 @@ public class PlayerMover : MonoBehaviour {
         pathfinder = player.GetComponent<Pathfinder>();
         currentSetter = player.GetComponent<CurrentSetter>();
         detector = player.GetComponent<Detector>();
-
     }
 
     public void AlignToTarget()

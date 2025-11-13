@@ -6,7 +6,7 @@ public class RotationInfoUI : MonoBehaviour
 
     void Awake()
     {
-        transform.position = transform.parent.transform.position + new Vector3(-3, 2, 1);
+        transform.position = transform.parent.transform.position + new Vector3(-5, 4, 1);
         transform.rotation = new Quaternion(0.5f, 0.5f, -0.5f, 0.5f);
     }
 

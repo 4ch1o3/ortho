@@ -92,7 +92,7 @@ public class PlatformSpawner : MonoBehaviour
                         {
                             yRandomRotationFactor += Random.Range(-1, 2) % 3;
                         }
-                        rotation = Quaternion.Euler(0, 0, 90 * yRandomRotationFactor);
+                        rotation = Quaternion.Euler(0, 90 * yRandomRotationFactor, 0);
                         break;
                     case 5:
                         while (zRandomRotationFactor == 0)
