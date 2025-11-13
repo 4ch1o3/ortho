@@ -30,9 +30,9 @@ public class PlatformSpawner : MonoBehaviour
     Platform SelectRandomPlatform()
     {
         // TEST
-        // int index = Random.Range(0, 2);
+        int index = Random.Range(2, 4);
         // BUILD
-        int index = Random.Range(0, 6);
+        // int index = Random.Range(0, 6);
         return platforms[index];
     }
     

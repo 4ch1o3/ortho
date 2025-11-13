@@ -94,12 +94,6 @@ public class PlatformController : MonoBehaviour
         }
     }
 
-    public bool ForceUpdatePlatform()
-    {
-        UpdateCurrentPlatform();
-        return true;
-    }
-
     void UpdateCurrentPlatform()
     {
         // Debug.Log($"[UpdateCurrentPlatform] Update(): current: {currentPlatform}");
@@ -111,20 +105,25 @@ public class PlatformController : MonoBehaviour
         }
 
         Platform playerDetectedPlatform = PlayerController.instance.currentCube.transform.parent.gameObject.GetComponent<Platform>();
+        
+        // GUARD
         if (playerDetectedPlatform == null)
         {
             Debug.LogWarning("[PlatformController/UpdateCurrentPlatform] Cannot find parent platform");
         }
 
+        // when player arrive at next platform; coming back to normal platform
         if (playerDetectedPlatform == currentPlatform)
         {
             if (hasPlayerLeftCurrent)
             {
                 Debug.Log("Player has returned to current controllable platform");
                 hasPlayerLeftCurrent = false;
+                // already called when finishing jumping. consider removing line below
                 playerCurrentSetter.SelectCurrent();
 
                 DropPastPlatform(pastFixedPlatform);
+                DropPastPlatform();
                 pastFixedPlatform = null;
             }
             return;
@@ -184,14 +183,21 @@ public class PlatformController : MonoBehaviour
         return pastPlatform != null;
     }
 
+    /// <summary>
+    /// Drop specific platform. Use for fixed platforms.
+    /// </summary>
+    /// <param name="platform"></param>
     void DropPastPlatform(Platform platform)
     {
         if (platform != null)
         {
-            platform.transform.DOMoveY(-19f, 0.7f).SetEase(Ease.InSine).WaitForCompletion();
+            platform.transform.DOMoveY(-27f, 0.7f).SetEase(Ease.InSine).WaitForCompletion();
         }
     }
 
+    /// <summary>
+    /// Drop empty past normal platform.
+    /// </summary>
     public void DropPastPlatform()
     {
         Debug.Log($"disable {pastPlatform}");
@@ -204,7 +210,7 @@ public class PlatformController : MonoBehaviour
             plane.SetActive(false);
         }
 
-        pastPlatform.transform.DOMoveY(-19f, 0.7f).SetEase(Ease.InSine).WaitForCompletion();
+        pastPlatform.transform.DOMoveY(-27f, 0.7f).SetEase(Ease.InSine).WaitForCompletion();
         pastPlatform = null;
     }
     

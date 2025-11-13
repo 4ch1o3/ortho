@@ -15,7 +15,7 @@ public class Detector : MonoBehaviour
     [Header("Detection")]
     public Walkable[] detectedCube = new Walkable[6]; // default: null
     /// <summary>
-    /// Stores world-space direction axis by detected world normal.
+    /// Stores world-space direction axis by detected *world* normal.
     /// Each index corresponds to directions of player local space.
     /// </summary>
     public Vector3[] detectedAxis = new Vector3[6]; // default: Vector3.zero

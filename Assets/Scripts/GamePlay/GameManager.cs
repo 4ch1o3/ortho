@@ -20,8 +20,6 @@ public class GameManager : MonoBehaviour
     int score = 0;
     int highScore = 0;
 
-
-    // singleton gamemanager
     void Awake()
     {
         if (instance != null)
@@ -94,6 +92,7 @@ public class GameManager : MonoBehaviour
     public void AddScore()
     {
         score += 1;
+        platformSpeed += 0.01f;
         uiManager.UpdateScore();
     }
 

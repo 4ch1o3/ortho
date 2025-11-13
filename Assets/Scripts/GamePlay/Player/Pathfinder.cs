@@ -12,8 +12,10 @@ public class Pathfinder : MonoBehaviour
     List<Walkable> visited = new List<Walkable>();
 
 
-    // search path with given axis direction
-    // dir is world direction
+    /// <summary>
+    /// Find shortest path made with `Walkable`, sharing same direction in world direction.
+    /// </summary>
+
     public bool Bfs(Walkable startCube, Walkable targetCube, Vector3 dir)
     {
         Clear();
@@ -55,7 +57,7 @@ public class Pathfinder : MonoBehaviour
         {
             Walkable node;
             (node, dir, dist) = q.Dequeue();
-            print($"({node}, {dir}, {dist})");
+            // print($"({node}, {dir}, {dist})");
 
             localDir = node.transform.InverseTransformDirection(dir);
             Walkpoint point = node.GetPoint(localDir); // find walkpoint on the same direction
@@ -88,7 +90,7 @@ public class Pathfinder : MonoBehaviour
         }
         // didn't find avaliable route
         Debug.Log("[Pathfinder] queue empty");
-        Clear();
+        // Clear();
         return false;
     }
 

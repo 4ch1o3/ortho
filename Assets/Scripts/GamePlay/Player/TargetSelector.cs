@@ -61,8 +61,6 @@ public class TargetSelector : MonoBehaviour
             
         }
 
-        
-
         if (Input.GetMouseButtonDown(0) && !player.isMoving)
         {
             Ray mouseRay = Camera.main.ScreenPointToRay(Input.mousePosition);
@@ -76,11 +74,12 @@ public class TargetSelector : MonoBehaviour
                 if (hitCube != null)
                 {
                     target = SetTarget(hitCube, mouseHit.normal);
-                    if (target.cube == null | target.point == null)
+                    if (target.cube == null || target.point == null)
                     {
-                        Debug.Log($"{target.cube}, {target.axis}, {target.point.worldPosition}");
+                        
                     }
-                    Debug.Log($"{target.cube}, {target.axis}, {target.point.worldPosition}");
+
+                    Debug.Log($"{target.cube}, {target.axis}, {target.point}");
                     if (!currentSetter.SelectCurrent(target, mouseHit.normal))
                     {
                         Debug.Log("[TargetSelector] SelectCurrent Failed.");

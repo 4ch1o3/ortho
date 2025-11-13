@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -117,7 +118,7 @@ public class PlayerMover : MonoBehaviour {
                         transform.rotation = Quaternion.LookRotation(newForward, transform.up);
                     }
                 }
-                
+
                 transform.position = Vector3.MoveTowards(transform.position, nextPointPos, Time.deltaTime * moveSpeed * segmentDist);
 
                 player.currentCube = shortestPath[i].parent;
@@ -138,70 +139,60 @@ public class PlayerMover : MonoBehaviour {
         yield return new WaitForEndOfFrame();
     }
 
-    public bool ForceQuitMoving()
+    void ForceStopMoving()
     {
-        Debug.Log("[Jump] coroutine called");
-        if (moveCoroutine != null)
+        Debug.Log($"[Mover] Stopping");
+        try
         {
-            Debug.Log("[PlayerMover] previous coroutine is not finished. force quitting.");
-            
             StopCoroutine(moveCoroutine);
+            player.isMoving = false;
+            player.animator.SetBool("isWalking", false);
             player.StopWalkingSound();
-            moveCoroutine = null;
             pathfinder.Clear();
-            return true;
-        }
 
-        return false;
+            return;
+        }
+        catch (NullReferenceException e)
+        {
+            Debug.LogWarning($"{e}: moveCoroutine is null");
+        }
     }
 
-    public IEnumerator JumpToNextPlatform()
+    public IEnumerator StartJumpingToNext()
     {
-        if (!PlatformController.instance.isPastPlatformAlive())
-        {
-            Debug.LogWarning("[JumpNext] past platform invalid");
-        }
+        Debug.Log($"[Mover] Jump starting");
+        ForceStopMoving();        
 
-        (Walkable cube, Vector3 localDirection) = PlatformController.instance.GetStartingPoint();
-
-        Walkable nextCube = PlatformController.instance.currentPlatform.cubes.FirstOrDefault(c => c.name == cube.name);
-        Vector3 nextAxis = localDirection;
-        Walkpoint nextPoint = nextCube.GetPoint(nextAxis);
-
-        // Debug.Log($"{ PlatformController.instance.isPastPlatformAlive() }");
-
-        player.EmitTpParticle();
-
-
-        Debug.Log("[Jump] player leaving...");
-        
-        Debug.Log($"[Jump] next | cube: {nextCube.name}, axis: {nextAxis}, point: {nextPoint.worldPosition}");
-        Debug.Log("[Jump] yield return finished");
-
-        player.animator.SetBool("isLeaving", true);
         player.animator.SetBool("isWalking", false);
+        player.animator.SetBool("isLeaving", true);
+        player.animator.SetBool("isArriving", false);
         yield return new WaitForSeconds(0.25f);
 
-        player.currentCube = nextCube;
-        player.currentAxis = nextAxis;
+        // GetStartingPoint returns local direction of starting cube
+        (Walkable cube, Vector3 dir) =  PlatformController.instance.GetStartingPoint();
+        Walkable nextCube = PlatformController.instance.currentPlatform.cubes.FirstOrDefault(c => c.name == cube.name);
 
-        AlignToTarget(player.currentCube.transform.TransformDirection(player.currentAxis));
-        
-        player.currentPoint = nextPoint;
-        player.transform.position = player.currentPoint.worldPosition;
-        
+        // do not transform direction (local)
+        Debug.Log($"[Mover] next direction: {dir}");
+        Walkpoint nextPoint = nextCube.GetPoint(dir);
+        AlignToTarget(nextCube.transform.TransformDirection(dir));
+        player.EmitTpParticle();
+
+        // move to position of this frame
+        player.transform.position = nextPoint.worldPosition;
+        yield return new WaitForSeconds(0.25f);
+    }
+
+    public IEnumerator FinishJumpingToNext()
+    {
+        Debug.Log($"[Mover] Jump finishing");
+
         player.animator.SetBool("isLeaving", false);
         player.animator.SetBool("isArriving", true);
-        yield return new WaitForSeconds(0.75f);
-        player.animator.SetBool("isArriving", false);
-
+        yield return new WaitForSeconds(0.25f);
 
         player.currentSetter.SelectCurrent();
-
-        // at last, disable past platform
-        PlatformController.instance.DropPastPlatform();
-        player.isMoving = false;
-
+        player.animator.SetBool("isArriving", false);
         yield return null;
     }
 }

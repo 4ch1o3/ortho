@@ -103,15 +103,6 @@ public class PlayerController : MonoBehaviour
         tpEffect.Play();
     }
 
-    void OnTriggerEnter(Collider other)
-    {
-        Debug.Log("[PlayerController] trigger");
-        if (other.gameObject.CompareTag("Deadzone"))
-        {
-            Debug.Log("Deadzone detected");
-            GameManager.instance.EndGame();
-        }        
-    }
     void OnDrawGizmos()
     {
         if (EditorApplication.isPlaying)

@@ -20,7 +20,6 @@ public class CurrentSetter : MonoBehaviour
 
     public bool SelectCurrent()
     {
-        // player.animator.SetBool("isArriving", false);
         detector.Detect();
 
         Walkable bestCube = null;
@@ -38,13 +37,14 @@ public class CurrentSetter : MonoBehaviour
                     bestScore = alignmentScore;
                     bestCube = detector.detectedCube[i];
                     bestAxis = detector.detectedAxis[i];
+
+                    break;
                 }
             }
         }
 
         if (bestCube != null)
         {
-
             player.currentCube = bestCube;
             player.currentAxis = bestAxis;
             Vector3 localAxis = transform.InverseTransformDirection(bestAxis);
@@ -63,7 +63,6 @@ public class CurrentSetter : MonoBehaviour
                 EditorApplication.isPaused = true;
                 return false;
             }
-            
         }
         else
         {
@@ -76,9 +75,11 @@ public class CurrentSetter : MonoBehaviour
                 }
                 catch (NullReferenceException e)
                 {
-                    Debug.LogWarning("[CurrentSetter] Failed to find any walkable ground.");
+                    Debug.LogWarning($"{e}: [CurrentSetter] Failed to find any walkable ground.");
+                    return false;
                 }
             }
+            Debug.Log("[SelectCurrent] currentPoint is null");
             return false;
 
         }
@@ -90,6 +91,8 @@ public class CurrentSetter : MonoBehaviour
         detector.Detect();
 
         Vector3 cubeLocalTargetAxis;
+
+        // Case: no target
         if (target == null || player.currentCube == null)
         {
             Debug.Log($"[SelectCurrent] target: {target}, currentCube: {player.currentCube}");
@@ -97,6 +100,8 @@ public class CurrentSetter : MonoBehaviour
         }
 
         cubeLocalTargetAxis = target.cube.transform.InverseTransformDirection(targetAxis);
+
+        // Case: no point exists on the direction
         if (target.cube.GetPoint(cubeLocalTargetAxis) == null)
         {
             Debug.Log($"[SelectCurrent] there is no point on {target.cube}, {cubeLocalTargetAxis}");
@@ -131,6 +136,7 @@ public class CurrentSetter : MonoBehaviour
             return true;
         }
 
+        Debug.Log("[SelectCurrent] targetAxisIndex is not changed from -1");
         return false;
     }
 }
