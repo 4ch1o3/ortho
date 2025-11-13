@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
@@ -30,8 +31,9 @@ public class PlatformSpawner : MonoBehaviour
     {
         // TEST
         // int index = Random.Range(2, 4);
+        int index = 5;
         // BUILD
-        int index = Random.Range(0, 6);
+        // int index = Random.Range(0, 6);
         return platforms[index];
     }
     
@@ -82,23 +84,21 @@ public class PlatformSpawner : MonoBehaviour
                     case 2: // Z only
                         while (zRandomRotationFactor == 0)
                         {
-                            zRandomRotationFactor += Random.Range(-1, 2) % 3;
+                            zRandomRotationFactor += Random.Range(-1, 4) % 4;
                         }
                         rotation = Quaternion.Euler(0, 0, 90 * zRandomRotationFactor);
                         break;
                     case 4:
                         while (yRandomRotationFactor == 0)
                         {
-                            yRandomRotationFactor += Random.Range(-1, 2) % 3;
+                            yRandomRotationFactor += Random.Range(-1, 4) % 4;
                         }
                         rotation = Quaternion.Euler(0, 90 * yRandomRotationFactor, 0);
                         break;
                     case 5:
-                        while (zRandomRotationFactor == 0)
-                        {
-                            zRandomRotationFactor += Random.Range(-1, 2) % 3;
-                        }
-                        rotation = Quaternion.Euler(0, -90, 90 * zRandomRotationFactor);
+                        List<Quaternion> rotations = new List<Quaternion>() {new Quaternion(0,-0.707106829f,0,0.707106829f), new Quaternion(-0.5f,0.5f,-0.5f,-0.5f), new Quaternion(-0.707106769f,0,-0.707106769f,0), new Quaternion(0.50000006f,0.49999997f,0.49999997f,-0.50000006f)};
+                        zRandomRotationFactor = Random.Range(0, 4) % 3;
+                        rotation = rotations[zRandomRotationFactor];
                         break;
  
                     default:

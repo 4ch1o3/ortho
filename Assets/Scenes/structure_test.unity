@@ -994,8 +994,11 @@ MonoBehaviour:
   finalScoreText: {fileID: 781621875}
   highScoreText: {fileID: 1155263136}
   gameOverPanel: {fileID: 867945131}
+  pausePanel: {fileID: 0}
   playAgainButton: {fileID: 983173050}
+  continueButton: {fileID: 0}
   mainTitleButton: {fileID: 395234594}
+  pauseMainTitleButton: {fileID: 0}
 --- !u!114 &843236670
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1659,6 +1662,8 @@ MonoBehaviour:
   baseCamera: {fileID: 1116708678}
   planeCamera: {fileID: 2139596976}
   playerCamera: {fileID: 800686329}
+  RotationInfoCamera: {fileID: 0}
+  UICamera: {fileID: 0}
 --- !u!4 &1162453888
 Transform:
   m_ObjectHideFlags: 0
