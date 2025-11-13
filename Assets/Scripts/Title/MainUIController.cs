@@ -67,7 +67,7 @@ public class MainUIController : MonoBehaviour
     {
         toggleButtons(false);
         panelTitle.text = "CREDIT";
-        panelContent.text = "Designed & Developed by po7ato";
+        panelContent.text = "Designed & Developed by po7ato\n\nMusic: \"Galactic Whisper\" created with SUNO AI";
 
         PlayClickSound();
         panel.SetActive(true);
