@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37508694a2e1f4ada9e9469a737c5bfe, type: 3}
+  m_Name: PlatformData2
+  m_EditorClassIdentifier: 
+  platformId: 3
+  platformType: 1
+  illusionStates:
+  - illusionAngles:
+    - {x: 0.70710677, y: -0.70710677, z: -0.00000003090862, w: 0.00000003090862}
+    - {x: 0.70710677, y: -0.00000003090862, z: 0.70710677, w: -0.00000003090862}
+    - {x: 0.49999997, y: 0.49999997, z: -0.49999997, w: -0.49999997}
+    - {x: 0.00000003090862, y: 0.70710677, z: 0.70710677, w: -0.00000003090862}
+    walkableConnections:
+    - fromCube: {fileID: 2621768421783969595, guid: 1faef2f5612a7475882b8164ca8b7841, type: 3}
+      toCube: {fileID: 1813662796178074293, guid: 3d06ff0ea5dc6484b9678cc4ff0dc481, type: 3}
+      axis: 1
+    illusionPlaneSet: []
+  - illusionAngles:
+    - {x: 0, y: 0, z: 0, w: 1}
+    - {x: -0.49999997, y: -0.49999997, z: 0.49999997, w: -0.49999997}
+    walkableConnections:
+    - fromCube: {fileID: 2621768421783969595, guid: 1faef2f5612a7475882b8164ca8b7841, type: 3}
+      toCube: {fileID: 1813662796178074293, guid: 3d06ff0ea5dc6484b9678cc4ff0dc481, type: 3}
+      axis: 1
+    illusionPlaneSet: []
+  - illusionAngles:
+    - {x: 0, y: 0.70710677, z: 0, w: 0.70710677}
+    - {x: 0.70710677, y: 0.70710677, z: -0.00000003090862, w: -0.00000003090862}
+    - {x: -0.70710677, y: 0, z: 0, w: 0.70710677}
+    walkableConnections:
+    - fromCube: {fileID: 2960479205700206625, guid: b8d40e0c6f9a14ba5b7300f44df5c5bc, type: 3}
+      toCube: {fileID: 5149266434468600711, guid: c89333688b9b549709f472ef4f06ce0b, type: 3}
+      axis: 5
+    illusionPlaneSet:
+    - {fileID: 6466285410059570762, guid: a8080ed13ccb44664ba4597fa54f3267, type: 3}
+    - {fileID: 2146204718917436472, guid: fc61204d2b90d4d1dad0df7b31a879a6, type: 3}
+    - {fileID: 6861243353892797116, guid: 680b0c10a4bd74f678c5bdbd9c5cef80, type: 3}
+    - {fileID: 8933328925612019853, guid: af4e8ef0e63f04db2bc030d094e71268, type: 3}
+  - illusionAngles:
+    - {x: 0.49999997, y: -0.49999997, z: -0.49999997, w: 0.49999997}
+    - {x: 0, y: 0, z: 1, w: -0.00000004371139}
+    - {x: -0.49999997, y: 0.49999997, z: -0.49999997, w: -0.49999997}
+    walkableConnections:
+    - fromCube: {fileID: 2960479205700206625, guid: b8d40e0c6f9a14ba5b7300f44df5c5bc, type: 3}
+      toCube: {fileID: 5149266434468600711, guid: c89333688b9b549709f472ef4f06ce0b, type: 3}
+      axis: 5
+    illusionPlaneSet:
+    - {fileID: 4392113724075925539, guid: 78deb0f26f92a4ac8826e7ed592ea37b, type: 3}
+    - {fileID: 3550114778413920575, guid: f3de0c4eb3120456994715c91f344efd, type: 3}
+  canRotateY: 1
+  canRotateZ: 1
+  startCube: {fileID: 6321710463301040091, guid: abc3d335b30764017b334818851805df, type: 3}
+  startLocalAxis: {x: 0, y: 0, z: -1}
